@@ -1,8 +1,8 @@
 # Nervoire — Stage 06D quality assurance and final consolidation
-2026-12-17 | Final documentation review; awaiting owner sign-off | No production changes
+2026-12-17 | Owner-approved official documentation | No production changes
 
 ## Review outcome
-Creative direction approved through Stage 06C. The consolidated brandbook, source Markdown, tokens, original asset inventory and interactive specimens are prepared for final review. This is not a production release or an accessibility certification.
+Creative direction approved through Stage 06C. The consolidated brandbook, source Markdown, tokens, original asset inventory and interactive specimens are approved by the owner on 2026-12-17. This is not a production release or an accessibility certification.
 
 | Area | Result | Evidence / remaining work |
 |---|---|---|
@@ -23,4 +23,4 @@ Creative direction approved through Stage 06C. The consolidated brandbook, sourc
 Visual PDF brandbook, Markdown source chapters and JSON design tokens, original logo assets and transparent raster exports, three HTML interactive specimens, QA verification record. Font binaries are not redistributed. The PDF and HTML specimens are reference materials, not production component code. Current website is intentionally unchanged.
 
 ## Handoff criteria
-After owner approves final documentation: declare the design direction official and audit the existing website selectively. Do not rewrite frozen sections, migrate old colors, change social presence, install fonts or deploy until implementation scope is authorized. Track unresolved browser, accessibility, print and rights tests as acceptance gates; do not imply compliance.
+Owner approved final documentation on 2026-12-17. Design direction is official; the next phase is a selective website audit. Do not rewrite frozen sections, migrate old colors, change social presence, install fonts or deploy until implementation scope is authorized. Track unresolved browser, accessibility, print and rights tests as acceptance gates; do not imply compliance.
