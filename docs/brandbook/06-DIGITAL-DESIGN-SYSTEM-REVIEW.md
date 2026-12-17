@@ -1,5 +1,5 @@
 # Nervoire Digital Design System
-Version 1.0 — Consolidated reference for final owner approval
+Version 1.0 — Owner-approved official reference, 2026-12-17
 Companion to the approved brand foundations and visual identity (Stages 01–05). Existing website, logo and public social channels are not modified. This document extends the Stage 06 component specifications; reference values and choices reflect the reviewed direction; validate application-specific details before separately authorized implementation.
 
 ## 1. Design languages
@@ -93,3 +93,5 @@ The [approved business artifact design language](06B-BUSINESS-ARTIFACTS.md) adds
 
 
 [Stage 06D QA record](06D-QUALITY-ASSURANCE.md) documents the final consolidation and unresolved verification gates.
+
+Final owner approval recorded 2026-12-17. Implementation validation and production authorization remain separate.
