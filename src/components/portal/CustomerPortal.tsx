@@ -24,9 +24,9 @@ let cueSpent = false;
 export function CustomerPortal() {
   const [s, d] = useReducer(reducer, initialState);
   const [engaged, setEngaged] = useState(false);
-  // A quiet cue on "View order", the first meaningful action on the Overview: three finite pulses once it
-  // is fully in view, then it settles. It stops on the first meaningful interaction and never restarts.
-  // Under reduced motion the tab carries a steady accent instead, until the first interaction.
+  // A quiet cue on "View order", the first meaningful action on the Overview: it gently shows its hover state, repeatedly, once it
+  // is fully in view. It stops on the first meaningful interaction and never restarts.
+  // Under reduced motion there is no cue: the button is already the clear primary action.
   const [hint, setHint] = useState<'waiting' | 'on' | 'static' | 'done'>(() => (cueSpent ? 'done' : 'waiting'));
   const portal = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLDivElement>(null);
@@ -44,7 +44,7 @@ export function CustomerPortal() {
     if (!el || typeof IntersectionObserver === 'undefined' || cueSpent) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { cueSpent = true; setHint((h) => (h === 'waiting' ? (reduce ? 'static' : 'on') : h)); io.disconnect(); }
+      if (entries.some((e) => e.isIntersecting)) { cueSpent = true; setHint((h) => (h === 'waiting' ? (reduce ? 'done' : 'on') : h)); io.disconnect(); }
     }, { threshold: 1, rootMargin: '0px 0px -15% 0px' });
     io.observe(el);
     return () => io.disconnect();
@@ -72,7 +72,6 @@ export function CustomerPortal() {
 
       <div
         className={`cp${hintClass}`}
-        onAnimationEnd={(e) => { if (e.animationName === 'cp-hint') setHint('done'); }}
         ref={portal}
         role="region"
         aria-label="Customer Portal demonstration for Northgate Clinic"
