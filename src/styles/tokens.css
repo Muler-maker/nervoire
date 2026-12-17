@@ -21,9 +21,9 @@
   --elev: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 1px rgba(23, 44, 58, 0.05), 0 2px 4px -2px rgba(23, 44, 58, 0.12);
   --elev-hover: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(23, 44, 58, 0.07), 0 4px 10px -5px rgba(23, 44, 58, 0.2);
   --elev-press: inset 0 1px 2px rgba(23, 44, 58, 0.12);
-  /* filled controls (ink, terracotta): a softer top light and a faint lower edge */
-  --elev-fill: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(15, 30, 40, 0.16), 0 3px 8px -4px rgba(15, 30, 40, 0.3);
-  --elev-fill-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 3px rgba(15, 30, 40, 0.16), 0 6px 14px -6px rgba(15, 30, 40, 0.36);
+  /* filled controls (ink, terracotta): shadow only — a light rim reads as a stray edge on coloured panels */
+  --elev-fill: 0 1px 1px rgba(15, 30, 40, 0.18), 0 4px 10px -4px rgba(15, 30, 40, 0.38);
+  --elev-fill-hover: 0 2px 3px rgba(15, 30, 40, 0.18), 0 8px 16px -6px rgba(15, 30, 40, 0.42);
   --elev-fill-press: inset 0 1px 2px rgba(23, 44, 58, 0.22);
   --lift: translateY(-1px);
 }
