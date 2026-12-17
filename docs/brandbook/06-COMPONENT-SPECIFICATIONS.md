@@ -7,14 +7,14 @@ Use `design-tokens.json`: primitive → semantic → component. Never use the fo
 ## Required states and acceptance
 | Component | Specification | Required behavior |
 |---|---|---|
-| Primary buttons | Ink/Porcelain; radius 6; Satoshi 500–700, 14–16; padding 8–16 | Rest, hover, pressed, visible keyboard focus, disabled, loading. Clear verb; one dominant action per task. Confirm or support undo for consequential actions. |
+| Primary buttons | Ink/Porcelain; radius 4; Satoshi 500–700, 14–16; padding 8–16 | Rest, hover, pressed, visible keyboard focus, disabled, loading. Clear verb; one dominant action per task. Confirm or support undo for consequential actions. |
 | Secondary buttons | Porcelain/Ink, Slate border | Same interaction states; no fake affordance. |
 | Emphasis buttons | Terracotta/Ink, Ink essential border | Use only for a meaningful focal action, not as status. |
 | Destructive buttons | Risk/white | Explain consequence, confirm or offer undo as appropriate. |
-| Input/select/text area | Satoshi, durable label, accessible boundary and 6px radius | Empty, filled, focused, invalid with explanation, disabled, read-only; error associated with field. |
+| Input/select/text area | Satoshi, durable label, accessible boundary and 4px radius | Empty, filled, focused, invalid with explanation, disabled, read-only; error associated with field. |
 | Status | Success/risk foreground with supporting tint or neutral Ink/Glacier; icon and text | Never color alone. Precise labels: completed vs in progress vs provisional vs needs review. |
 | Table | Scope headers; left-align labels, right-align comparable numbers, tabular figures where supported | Visible units, currency, scope and status; preserve critical fields on responsive layout; avoid fake controls. |
-| Panel/card | 8px radius, 16–24px padding | Group related data, not decorative nested boxes. Main surfaces 12–14px radius; depth only if meaningful. |
+| Panel/card | 0–2px radius, 16–24px padding | Group related data, not decorative nested boxes. Main surfaces square (0px); depth only if meaningful. |
 | Navigation | Clear current state, predictable placement | Keyboard and touch; active state not color alone. |
 | Dialog/drawer | Hierarchy, concise decision and recoverable action | Accessible name, focus management, keyboard escape where appropriate, return focus. |
 | Alert/notification | Specific issue, implication and next action | Severity label, accessible announcement for relevant live updates, no invented status. |
@@ -34,3 +34,7 @@ Intelligence with transparency: present evidence, explain meaningful reasons, di
 
 ## Existing logo assets and usage
 Use original master assets, not reconstructed graphics. See repository [full lockup](../../src/assets/nervoire-full.svg), [compact lockup](../../src/assets/nervoire-header.svg), [favicon](../../public/favicon.svg), and existing favicon PNGs, Apple icon and OG image under public/. Raster export package includes unmodified vector masters plus derived transparent PNGs for convenience. No font binaries redistributed. Obtain fonts from Fontshare and verify use/licensing before embedding or self-hosting.
+
+
+## Approved geometry
+**Approved geometry (2026-12-17): Sharp in structure. Softened in interaction.** Structural surfaces, navigation and product shells: 0 px; information panels: 0–2 px; buttons and inputs: 4 px; dropdowns, dialogs and popovers: 4–6 px. Use 2 px for compact rectangular status labels; circles only for functional signals, status dots and avatars. Prefer spacing, alignment and dividers to nested cards. Do not use pill controls by default. Accessibility and task needs take precedence.
