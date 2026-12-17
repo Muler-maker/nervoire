@@ -121,6 +121,11 @@
 .cp-btn--block { width: 100%; }
 .cp-link { all: unset; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--link); font-weight: 600; cursor: pointer; }
 .cp-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Arrows lean forward on hover, as on the hero CTA */
+.cp-btn svg, .cp-link svg { flex: none; transition: transform 0.2s ease; }
+.cp-btn:hover svg, .cp-link:hover svg { transform: translateX(3px); }
+.cp-back svg { flex: none; transition: transform 0.2s ease; }
+.cp-back:hover svg { transform: translateX(-3px); }
 .cp-back { all: unset; display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 32px; color: var(--link); font-weight: 600; cursor: pointer; }
 .cp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .cp-actions--stack { flex-direction: column; }
@@ -155,8 +160,8 @@
 .cp-quick button:hover { border-color: color-mix(in srgb, var(--slate) 50%, transparent); background: var(--glacier); box-shadow: var(--elev-hover); transform: var(--lift); }
 .cp-quick button:active { box-shadow: var(--elev-press); transform: none; }
 .cp-quick svg { color: var(--slate); flex: none; margin-top: 1px; }
-.cp-quick svg:last-child { margin: auto 0 auto auto; color: var(--link); transition: transform 0.15s ease; }
-.cp-quick button:hover svg:last-child { transform: translateX(2px); }
+.cp-quick svg:last-child { margin: auto 0 auto auto; color: var(--link); transition: transform 0.2s ease; }
+.cp-quick button:hover svg:last-child { transform: translateX(3px); }
 .cp-quick span { display: flex; flex-direction: column; line-height: 1.35; color: var(--ink-soft); font-size: 13px; }
 .cp-quick b { color: var(--ink); font-weight: 700; font-size: 14px; }
 .cp-known { padding-left: 12px; border-left: 3px solid var(--glacier); color: var(--ink-soft); font-size: 13px; }
@@ -328,6 +333,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cp-btn svg, .cp-link svg, .cp-back svg { transition: none; }
+  .cp-btn:hover svg, .cp-link:hover svg, .cp-back:hover svg, .cp-quick button:hover svg:last-child { transform: none; }
   .cp-main-in, .cp-paper { animation: none; }
   .cp-nav button, .cp-quick svg:last-child, .cp-btn, .cp-quick button { transition: none; }
 }

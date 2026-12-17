@@ -394,7 +394,10 @@ html { scroll-behavior: smooth; }
 }
 .t2-more:active { box-shadow: var(--elev-press); transform: none; }
 .t2-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.t2-more svg { transition: transform 0.2s ease; }
+.t2-more:hover svg { transform: translateY(2px); }
 .t2-more[aria-expanded='true'] svg { transform: rotate(180deg); }
+.t2-more[aria-expanded='true']:hover svg { transform: rotate(180deg) translateY(2px); }
 .t2-details { padding-top: 0.2em; }
 .t2-details[hidden] { display: none; }
 .t2-lines { width: 100%; margin-top: 0.3em; border-collapse: collapse; }
@@ -451,6 +454,9 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   .t2-sigs path, .t2-node, .t2-out-sig, .t2-ws-bar::after { animation: none !important; }
+  .t2-more svg { transition: none; }
+  .t2-more:hover svg { transform: none; }
+  .t2-more[aria-expanded='true']:hover svg { transform: rotate(180deg); }
 }
 
 /* ——— Narrow: the same three-to-one architecture, composed for the phone ——— */

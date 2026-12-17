@@ -47,7 +47,10 @@
 .t4-more { all: unset; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 16px; font-size: 13px; font-weight: 600; color: #3B6275; cursor: pointer; }
 .t4-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .t4-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+.t4-more svg { transition: transform 0.2s ease; }
+.t4-more:hover svg { transform: translateY(2px); }
 .t4-more[aria-expanded='true'] svg { transform: rotate(180deg); }
+.t4-more[aria-expanded='true']:hover svg { transform: rotate(180deg) translateY(2px); }
 .t4-details { margin-top: 6px; }
 .t4-details[hidden] { display: none; }
 .t4-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -154,4 +157,7 @@
 @media (prefers-reduced-motion: reduce) {
   .t4-range.is-cue .t4-thumb::after { animation: none; }
   .t4-fill, .t4-thumb, .t4-run, .t4-thumb::before { transition: none; }
+  .t4-more svg { transition: none; }
+  .t4-more:hover svg { transform: none; }
+  .t4-more[aria-expanded='true']:hover svg { transform: rotate(180deg); }
 }
