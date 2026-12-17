@@ -139,7 +139,7 @@
 }
 .hero-link:hover { color: color-mix(in srgb, var(--ink) 70%, var(--terracotta)); }
 
-.hero-cta:focus-visible, .hero-link:focus-visible, .hero-wordmark:focus-visible, .sts button:focus-visible {
+.hero-cta:focus-visible, .hero-link:focus-visible, .hero-wordmark:focus-visible, .sts-act:focus-visible {
   outline: 3px solid var(--terracotta);
   outline-offset: 3px;
   border-radius: 6px;
@@ -196,7 +196,7 @@
   animation: sts-fade 0.45s ease both;
 }
 .sts-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); flex: none; }
-.sts-notes { display: grid; margin-top: 10px; }
+.sts-notes { display: grid; margin-top: 6px; }
 .sts-notes > .sts-note { grid-area: 1 / 1; }
 .sts-note--ghost { visibility: hidden; animation: none !important; }
 .sts-note {
@@ -211,31 +211,37 @@
   animation: sts-fade 0.6s ease both;
 }
 @keyframes sts-fade { from { opacity: 0; } to { opacity: 1; } }
-.sts-row { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); margin-top: clamp(12px, 1.2vw, 18px); }
-.sts-segs { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex: 1; min-width: 0; max-width: 520px; }
-.sts-segs li { flex: 1; min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ——— Header: chapter label + compact chapter navigator, and one playback action ——— */
+.sts-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+.sts-where { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.sts-where .sts-label { min-width: 15.6em; } /* longest name ("02 — Understanding"): the segments never shift as chapters change */
+
+/* Five short, equal segments. Each is a real button; the stroke is 3px, the hit area around it is not. */
+.sts-segs { --seg: 20px; --gap: 5px; list-style: none; margin: 0; padding: 0; display: flex; }
+.sts-segs li { flex: none; }
 .sts-segs button {
   all: unset;
   box-sizing: border-box;
   position: relative;
   display: flex;
   align-items: center;
-  width: 100%;
-  height: 44px; /* the touch area; the line itself is 3px */
+  justify-content: center;
+  width: calc(var(--seg) + var(--gap)); /* adjoining, never overlapping: the gap is shared between neighbours */
+  height: 32px;
   cursor: pointer;
 }
-.sts-seg { position: relative; display: block; width: 100%; height: 3px; border-radius: 2px; background: var(--glacier); overflow: hidden; transition: background-color 0.3s ease, height 0.2s ease; }
-.sts-segs li.is-done .sts-seg { background: var(--slate); }
-.sts-segs li.is-current .sts-seg { background: color-mix(in srgb, var(--terracotta) 38%, var(--glacier)); }
-.sts-fill { display: none; position: absolute; inset: 0; background: var(--terracotta); transform-origin: 0 50%; transform: scaleX(0); }
-.sts-segs li.is-current .sts-fill { display: block; }
+.sts-seg { display: block; width: var(--seg); height: 3px; border-radius: 2px; background: var(--glacier); transition: background-color 0.25s ease, height 0.2s ease; }
+.sts-segs li.is-before .sts-seg { background: var(--slate); }
+.sts-segs li.is-current .sts-seg { background: var(--terracotta); height: 4px; } /* a touch heavier: position is not told by colour alone */
 .sts-segs button:hover .sts-seg { height: 5px; }
 .sts-segs button:focus-visible { outline: none; }
-.sts-segs button:focus-visible .sts-seg { outline: 2px solid var(--terracotta); outline-offset: 4px; }
+.sts-segs button:focus-visible .sts-seg { outline: 2px solid var(--ink); outline-offset: 4px; }
 .sts-tip {
   position: absolute;
   left: 50%;
-  bottom: calc(100% - 6px);
+  bottom: calc(100% - 2px);
   transform: translate(-50%, 4px);
   padding: 4px 9px;
   border-radius: 5px;
@@ -243,6 +249,7 @@
   color: var(--porcelain);
   font-size: 0.75rem;
   font-weight: 500;
+  letter-spacing: 0;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -251,23 +258,32 @@
 .sts-segs button:hover .sts-tip, .sts-segs button:focus-visible .sts-tip { opacity: 1; transform: translate(-50%, 0); }
 /* Only one name at a time: while the pointer is over the row, a keyboard-focused segment's tip steps aside. */
 .sts-segs:hover button:not(:hover) .sts-tip { opacity: 0; transform: translate(-50%, 4px); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.sts-controls { display: flex; gap: 8px; }
-.sts-btn {
+
+/* One contextual action: an icon and a word, in ink, with no surface of its own. */
+.sts-act {
   all: unset;
-  cursor: pointer;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  margin-right: -10px; /* the label aligns with the column edge; the padding is only hit area */
+  border-radius: 6px;
   color: var(--ink);
-  background: #fff;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), var(--elev);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.sts-btn:hover { background: #fff; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent), var(--elev-hover); transform: var(--lift); }
-.sts-btn:active { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent), var(--elev-press); transform: none; }
+.sts-act svg { color: var(--slate); transition: color 0.2s ease; }
+.sts-act:hover { background: color-mix(in srgb, var(--glacier) 60%, transparent); }
+.sts-act:hover svg { color: var(--ink); }
+.sts-act span { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
+.sts-act:hover span { text-decoration-color: currentColor; }
 
 /* ——— Tablet and phone: words first, then the film edge to edge ——— */
 @media (max-width: 1023px) {
@@ -304,13 +320,17 @@
   .sts-index::before { inset: -14px 0 0; }
   .sts-notes { margin-top: 8px; }
   .sts-note { font-size: 1.0625rem; line-height: 1.42; }
-  .sts-row { gap: 14px; margin-top: 8px; }
-  .sts-segs { gap: 5px; }
+  /* phones: a second row for the navigator keeps every target a comfortable size */
+  .sts-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+  .sts-where { display: contents; }
+  .sts-where .sts-label { grid-column: 1 / -1; min-width: 0; }
+  .sts-segs { --seg: 24px; --gap: 10px; margin-left: -5px; }
+  .sts-segs button { height: 40px; }
   .sts-tip { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-cta, .hero-cta svg, .hero-link, .sts-btn, .sts-seg, .sts-tip { transition: none; }
+  .hero-cta, .hero-cta svg, .hero-link, .sts-act, .sts-act svg, .sts-seg, .sts-tip { transition: none; }
   .hero-cta:hover svg { transform: none; }
   .sts-note, .sts-label { animation: none; }
 }

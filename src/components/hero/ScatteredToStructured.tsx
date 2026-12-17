@@ -94,12 +94,15 @@ export function ScatteredToStructured({
 }: ScatteredToStructuredProps) {
   const viewRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
-  const fillRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const player = useRef<FilmPlayer | null>(null);
   const time = useRef(0);
-  const [playing, setPlaying] = useState(false);
+  // Playback is modelled explicitly so the one control always says what it will do:
+  // idle → "Play" (not started, or the reduced-motion poster), playing → "Pause",
+  // paused → "Resume" (keeps its place), ended → "Replay" (only after a natural finish).
+  const [mode, setMode] = useState<'idle' | 'playing' | 'paused' | 'ended'>('idle');
+  const playing = mode === 'playing';
   const [stage, setStage] = useState(0);
-  const userPaused = useRef(false);
+  const sought = useRef(false); // the visitor picked a chapter before starting: Play keeps that place
   const visible = useRef(true);
   const reduced = useRef(false);
   const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches);
@@ -126,9 +129,7 @@ export function ScatteredToStructured({
     if (!p) return;
     const i = p.render(t);
     if (mobileRef.current) frame(t);
-    setStage((s) => (s === i ? s : i));
-    const local = (((t % DURATION) + DURATION) % DURATION) - STARTS[i];
-    fillRefs.current.forEach((f, j) => { if (f) f.style.transform = `scaleX(${j === i ? Math.min(1, local / SCENES[i].dur).toFixed(4) : 0})`; });
+    setStage((s) => (s === i ? s : i)); // the indicator moves per chapter only, never with elapsed time
   }, [frame]);
 
   // Build the film once.
@@ -144,8 +145,8 @@ export function ScatteredToStructured({
     reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     time.current = reduced.current || !autoPlay ? posterTime : 0;
     draw(time.current);
-    setPlaying(autoPlay && !reduced.current);
-    if (import.meta.env.DEV) (window as any).__stsSeek = (t: number) => { setPlaying(false); time.current = t; draw(t); };
+    setMode(autoPlay && !reduced.current ? 'playing' : 'idle');
+    if (import.meta.env.DEV) (window as any).__stsSeek = (t: number) => { setMode('paused'); time.current = t; draw(t); };
     return () => { player.current?.destroy(); player.current = null; };
   }, [autoPlay, posterTime, draw]);
 
@@ -174,7 +175,7 @@ export function ScatteredToStructured({
       if (visible.current && !document.hidden) {
         time.current = Math.min(END, time.current + dt * speed);
         draw(time.current);
-        if (time.current >= END) { setPlaying(false); return; }
+        if (time.current >= END) { setMode('ended'); return; }
       }
       raf = requestAnimationFrame(tick);
     };
@@ -191,55 +192,53 @@ export function ScatteredToStructured({
     return () => io.disconnect();
   }, []);
 
-  const toggle = () => {
-    userPaused.current = playing;
-    if (!playing && time.current >= END - 0.01) { time.current = 0; draw(0); }
-    setPlaying(!playing);
+  // The single contextual control.
+  const act = () => {
+    if (mode === 'playing') { setMode('paused'); return; }
+    if (mode === 'paused') { setMode('playing'); return; }                         // Resume: same place
+    if (mode === 'ended' || (mode === 'idle' && !sought.current)) { time.current = 0; draw(0); } // Replay, or Play from the poster: from the start
+    sought.current = false;
+    setMode('playing');
   };
-  const replay = () => {
-    time.current = 0;
-    draw(0);
-    userPaused.current = false;
-    setPlaying(true);
-  };
+  // Chapter navigation: the film, caption and indicator move together, immediately.
+  // While playing it keeps playing from there; otherwise it waits. Seeking clears the finished state.
   const goTo = (i: number) => {
     time.current = STARTS[i] + 0.01;
     draw(time.current);
+    if (mode === 'ended' || mode === 'idle') { sought.current = true; setMode('idle'); }
   };
+  const control = { idle: ['play', 'Play'], playing: ['pause', 'Pause'], paused: ['play', 'Resume'], ended: ['replay', 'Replay'] }[mode] as ['play' | 'pause' | 'replay', string];
+  const controlName = { idle: 'Play the story', playing: 'Pause the story', paused: 'Resume the story', ended: 'Replay the story from the start' }[mode];
 
   return (
     <figure className={`sts ${captions ? '' : 'sts--no-captions'} ${grid ? '' : 'sts--no-grid'} ${className}`}>
       {/* The story and its controls come first: chapter, sentence, progress; then the film they describe. */}
       <figcaption className="sts-index" style={mobile ? undefined : { paddingInline: `${(Math.max(0, 100 - crop.x) / crop.w) * 100}%` }}>
-        {/* Level 1: the chapter, quietly. */}
-        <p className="sts-label" key={`l${stage}`} aria-hidden="true">
-          <i className="sts-dot" />{String(stage + 1).padStart(2, '0')} — {SCENES[stage].name}
-        </p>
-        {/* Level 2: the story. Every caption sits in the same cell, so the area always fits the longest one. */}
+        {/* Header: the chapter and where it sits in the story, then one quiet playback action. */}
+        <div className="sts-head">
+          <div className="sts-where">
+            <p className="sts-label" key={`l${stage}`} aria-hidden="true">
+              <i className="sts-dot" />{String(stage + 1).padStart(2, '0')} — {SCENES[stage].name}
+            </p>
+            <ol className="sts-segs" aria-label="Story chapters">
+              {SCENES.map((s, i) => (
+                <li key={s.id} className={i === stage ? 'is-current' : i < stage ? 'is-before' : ''}>
+                  <button type="button" onClick={() => goTo(i)} aria-label={`Chapter ${i + 1} of 5: ${s.name}`} aria-current={i === stage ? 'step' : undefined}>
+                    <span className="sts-seg" aria-hidden="true" />
+                    <span className="sts-tip" aria-hidden="true">{s.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <button type="button" className="sts-act" onClick={act} aria-label={controlName}>
+            <Icon name={control[0]} /><span aria-hidden="true">{control[1]}</span>
+          </button>
+        </div>
+        {/* The story. Every caption sits in the same cell, so the area always fits the longest one. */}
         <div className="sts-notes">
           {NOTES.map((n, i) => <p key={i} className="sts-note sts-note--ghost" aria-hidden="true">{n}</p>)}
           <p className="sts-note" key={stage}><span className="sr-only">Chapter {stage + 1} of 5, {SCENES[stage].name}: </span>{NOTES[stage]}</p>
-        </div>
-        {/* Level 3: progress and playback. */}
-        <div className="sts-row">
-          <ol className="sts-segs" aria-label="Animation chapters">
-            {SCENES.map((s, i) => (
-              <li key={s.id} className={i === stage ? 'is-current' : i < stage ? 'is-done' : ''}>
-                <button type="button" onClick={() => goTo(i)} aria-label={`Chapter ${i + 1} of 5: ${s.name}`} aria-current={i === stage ? 'step' : undefined}>
-                  <span className="sts-seg" aria-hidden="true"><span className="sts-fill" ref={(el) => { fillRefs.current[i] = el; }} /></span>
-                  <span className="sts-tip" aria-hidden="true">{s.name}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className="sts-controls">
-            <button type="button" className="sts-btn" onClick={toggle} aria-label={playing ? 'Pause animation' : 'Play animation'}>
-              <Icon name={playing ? 'pause' : 'play'} />
-            </button>
-            <button type="button" className="sts-btn" onClick={replay} aria-label="Replay animation from the start">
-              <Icon name="replay" />
-            </button>
-          </div>
         </div>
       </figcaption>
       <div className="sts-view" ref={viewRef} role="img" aria-label={label} style={{ aspectRatio: mobile ? `${MOBILE_ASPECT}` : `${crop.w} / ${crop.h}` }}>
