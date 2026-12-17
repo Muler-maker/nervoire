@@ -1,8 +1,8 @@
 # Nervoire — Component specifications and usage reference
-Version 1.0 review | Stage 06 consolidation | Not deployed. Approved Stages 01–05 govern; technical token names, darker derived slate, elevation values and 150 ms interaction timing are implementation defaults proposed for final review.
+Version 1.0 review | Stage 06 consolidation | Not deployed. Approved Stages 01–05 and reviewed Stage 06 creative direction govern; technical token names, derived slate, elevation and timing are reference defaults. See Stage 06D for implementation verification.
 
 ## Architecture
-Use `design-tokens.json`: primitive → semantic → component. Never use the former success green #2F6249. #37596A is a proposed accessible derived slate for small text; use Ink if a combination does not pass contrast. Tints #E1EBE5 and #F3E4DF are supporting functional surfaces. No arbitrary palette additions. Token references use {path.to.token}; resolve to platform values at implementation, not as raw CSS. Range values are responsive recommendations, not fixed values. Keep brand and application-specific layers separate.
+Use `design-tokens.json`: primitive → semantic → component. Never use the former success green #2F6249. #37596A is the accessible derived slate reference for small text; use Ink if a combination does not pass contrast. Tints #E1EBE5 and #F3E4DF are supporting functional surfaces. No arbitrary palette additions. Token references use {path.to.token}; resolve to platform values at implementation, not as raw CSS. Range values are responsive recommendations, not fixed values. Keep brand and application-specific layers separate.
 
 ## Required states and acceptance
 | Component | Specification | Required behavior |
@@ -38,3 +38,6 @@ Use original master assets, not reconstructed graphics. See repository [full loc
 
 ## Approved geometry
 **Approved geometry (2026-12-17): Sharp in structure. Softened in interaction.** Structural surfaces, navigation and product shells: 0 px; information panels: 0–2 px; buttons and inputs: 4 px; dropdowns, dialogs and popovers: 4–6 px. Use 2 px for compact rectangular status labels; circles only for functional signals, status dots and avatars. Prefer spacing, alignment and dividers to nested cards. Do not use pill controls by default. Accessibility and task needs take precedence.
+
+
+See [Stage 06B artifacts](06B-BUSINESS-ARTIFACTS.md), [Stage 06C motion](06C-MOTION-REVIEW.md) and [Stage 06D QA](06D-QUALITY-ASSURANCE.md).
