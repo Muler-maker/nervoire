@@ -1,6 +1,6 @@
 {
-  "version": "1.0-review",
-  "status": "Approved foundations; consolidated for final Stage 06 review. Reference specification only, not deployed.",
+  "version": "1.0-final-review",
+  "status": "Approved creative direction; consolidated reference awaiting final owner sign-off. Not deployed; browser verification pending.",
   "primitive": {
     "color": {
       "ink": "#172C3A",
@@ -65,7 +65,33 @@
     },
     "motion": {
       "interactionMs": 150,
-      "reducedMotion": "none"
+      "reducedMotion": "omit nonessential transitions; meaningful final state, manual navigation retained",
+      "controlFeedbackMs": [
+        120,
+        150
+      ],
+      "disclosureMs": [
+        180,
+        240
+      ],
+      "artifactRevealMs": [
+        350,
+        450
+      ],
+      "evidenceFocusMs": [
+        250,
+        400
+      ],
+      "signalMs": [
+        800,
+        1200
+      ],
+      "beforeAfterMs": [
+        800,
+        1200
+      ],
+      "editorialEasing": "cubic-bezier(.2,.7,.2,1)",
+      "signalEasing": "ease-in-out"
     }
   },
   "semantic": {
