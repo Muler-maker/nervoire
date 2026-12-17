@@ -1,0 +1,369 @@
+{
+  "_about": "Master data for the fictional Meridian Medical business universe. Synthetic. 'established' = visible in the hero film (source of truth); 'extension' = added later and must stay consistent. 'seenIn' lists where each value appears on the website.",
+  "company": {
+    "name": "Meridian Medical",
+    "nameStatus": "working name, not shown publicly",
+    "industry": "Medical device distribution and technical services",
+    "founded": 2014,
+    "employees": 65,
+    "status": "extension"
+  },
+  "customers": [
+    {
+      "id": "westbrook",
+      "name": "Westbrook Hospital",
+      "relationship": "Key account since 2021",
+      "agreement": "SA-17",
+      "status": "established",
+      "seenIn": [
+        "hero: email, record, customer card, dashboards",
+        "transformation-01",
+        "transformation-02 (order list only)"
+      ]
+    },
+    {
+      "id": "northgate",
+      "name": "Northgate Clinic",
+      "status": "established",
+      "seenIn": [
+        "hero: Clarity dashboard (desktop)",
+        "transformation-02"
+      ],
+      "relationship": "Regular customer",
+      "agreement": "SA-24",
+      "preferredDeliveryWindow": "Monday morning (a preference, not a confirmed appointment)",
+      "customerNote": "Include product codes on delivery documents.",
+      "extensionStatus": "extension (contact, agreement, preference and note added for transformation-02)"
+    },
+    {
+      "id": "brookfield",
+      "name": "Brookfield Labs",
+      "status": "established",
+      "seenIn": [
+        "hero: Clarity dashboard (desktop)",
+        "transformation-02 (order list only)"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Mara Lindqvist",
+      "customer": "westbrook",
+      "role": "Requests the delivery change",
+      "status": "established",
+      "seenIn": [
+        "hero: email",
+        "transformation-01"
+      ]
+    },
+    {
+      "name": "Daniel Okafor",
+      "customer": "westbrook",
+      "role": "Procurement",
+      "status": "extension",
+      "seenIn": [
+        "hero: Complexity, earlier email"
+      ]
+    },
+    {
+      "name": "Elena Fischer",
+      "customer": "northgate",
+      "role": "Procurement Coordinator",
+      "status": "extension",
+      "seenIn": [
+        "transformation-02"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "sku": "IP-200",
+      "name": "Infusion pump",
+      "status": "established"
+    },
+    {
+      "sku": "PS-12",
+      "name": "Pump stand",
+      "status": "extension"
+    },
+    {
+      "sku": "VM-40",
+      "name": "Vital signs monitor",
+      "status": "extension"
+    },
+    {
+      "sku": "SP-10",
+      "name": "Syringe pump",
+      "status": "extension"
+    },
+    {
+      "sku": "IS-120",
+      "name": "Infusion set, 20-pack",
+      "status": "extension"
+    },
+    {
+      "sku": "BP-05",
+      "name": "Battery pack",
+      "status": "extension"
+    }
+  ],
+  "inventory": {
+    "_about": "Stock at the start of the day, before MD-2048 is reserved. Reserved = held for open orders; reserving never changes physical stock.",
+    "startOfDay": [
+      {
+        "sku": "IP-200",
+        "inStock": 52,
+        "reserved": 0,
+        "available": 52,
+        "status": "established (52 in stock)"
+      },
+      {
+        "sku": "PS-12",
+        "inStock": 18,
+        "reserved": 4,
+        "available": 14,
+        "reservedFor": "MD-1187",
+        "status": "extension"
+      },
+      {
+        "sku": "VM-40",
+        "inStock": 9,
+        "reserved": 2,
+        "available": 7,
+        "reservedFor": "MD-0932",
+        "status": "extension"
+      },
+      {
+        "sku": "SP-10",
+        "inStock": 14,
+        "reserved": 0,
+        "available": 14,
+        "status": "extension"
+      },
+      {
+        "sku": "IS-120",
+        "inStock": 260,
+        "reserved": 80,
+        "available": 180,
+        "reservedFor": "MD-1187",
+        "status": "extension"
+      },
+      {
+        "sku": "BP-05",
+        "inStock": 6,
+        "reserved": 6,
+        "available": 0,
+        "reservedFor": "MD-0932",
+        "status": "extension"
+      }
+    ],
+    "afterReservation": [
+      {
+        "sku": "IP-200",
+        "inStock": 52,
+        "reserved": 40,
+        "available": 12,
+        "reservedFor": "MD-2048",
+        "status": "established (40 reserved, 12 free)"
+      }
+    ]
+  },
+  "orders": [
+    {
+      "id": "MD-2048",
+      "customer": "westbrook",
+      "items": "40 × IP-200 infusion pump",
+      "delivery": {
+        "original": "Thursday",
+        "requested": "Friday"
+      },
+      "route": "Route 3",
+      "originalSchedule": "Truck 2, 08:00",
+      "requestedLocation": "New surgical wing",
+      "status": "Needs review",
+      "workflow": "3 of 4 complete",
+      "statusSource": "established"
+    },
+    {
+      "id": "MD-1187",
+      "customer": "northgate",
+      "items": "4 × PS-12 pump stand, 80 × IS-120 infusion set",
+      "delivery": "Monday",
+      "route": "Route 1",
+      "status": "On track",
+      "statusSource": "established (items are an extension)",
+      "contact": "Elena Fischer",
+      "agreement": "SA-24",
+      "paymentTerms": "Net 30 days",
+      "lines": [
+        {
+          "sku": "PS-12",
+          "ordered": 4,
+          "reserved": 4,
+          "unit": "each"
+        },
+        {
+          "sku": "IS-120",
+          "ordered": 80,
+          "reserved": 80,
+          "unit": "20-pack"
+        }
+      ],
+      "totals": {
+        "_about": "Derived, never stored separately: list = sum(ordered × list price); discount = 10% of list on PS-12 and IS-120; net = sum(ordered × agreed price). VAT excluded.",
+        "list": 4320.0,
+        "discount": 432.0,
+        "net": 3888.0
+      },
+      "extensionStatus": "established: customer, delivery, route, status, items · extension: contact, agreement, terms, prices, totals",
+      "seenIn": [
+        "hero: Clarity dashboard (desktop)",
+        "transformation-02"
+      ]
+    },
+    {
+      "id": "MD-0932",
+      "customer": "brookfield",
+      "items": "2 × VM-40 monitor, 6 × BP-05 battery pack",
+      "delivery": "Friday",
+      "route": "Route 3",
+      "status": "Scheduled",
+      "statusSource": "established (items are an extension)"
+    }
+  ],
+  "agreements": [
+    {
+      "id": "SA-17",
+      "customer": "westbrook",
+      "approvedSites": [
+        "Main building, Dock B",
+        "Outpatient centre, Gate 2"
+      ],
+      "otherSites": "Need written approval",
+      "leadTime": "2 working days",
+      "service": "Installation and annual maintenance",
+      "status": "established: two approved sites · extension: site names, lead time, service clause"
+    },
+    {
+      "id": "SA-24",
+      "customer": "northgate",
+      "currency": "EUR",
+      "paymentTerms": "Net 30 days",
+      "discount": {
+        "percent": 10,
+        "appliesTo": [
+          "PS-12",
+          "IS-120"
+        ],
+        "note": "Applies only to these products for Northgate Clinic"
+      },
+      "pricesExcludeVat": true,
+      "status": "extension",
+      "seenIn": [
+        "transformation-02"
+      ]
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "PO-5512",
+      "type": "Restock",
+      "sku": "BP-05",
+      "awaiting": "Approval, due Friday",
+      "status": "established (restock, Fri) · extension: BP-05"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "INV-207",
+      "customer": "brookfield",
+      "state": "Overdue",
+      "status": "established (overdue) · extension: customer"
+    }
+  ],
+  "dashboard": {
+    "openOrders": 38,
+    "workflows": 6,
+    "dueToday": 14,
+    "toReview": 1,
+    "insight": "Two Friday orders share Route 3 (MD-2048 and MD-0932)",
+    "insightAction": "Combine",
+    "status": "established"
+  },
+  "events": [
+    {
+      "time": "earlier",
+      "event": "Daniel Okafor emails about IS-120 pricing ('Yesterday 16:20'); reminder 'Call Westbrook back'",
+      "status": "extension"
+    },
+    {
+      "time": "09:42",
+      "event": "Mara Lindqvist emails: move MD-2048 to Friday, 40 infusion pumps, deliver to the new surgical wing",
+      "status": "established"
+    },
+    {
+      "time": "—",
+      "event": "Inventory validated, 40 × IP-200 reserved (12 free)",
+      "status": "established"
+    },
+    {
+      "time": "09:43",
+      "event": "Route 3 updated: delivery provisionally moved to Friday",
+      "status": "established"
+    },
+    {
+      "time": "09:44",
+      "event": "Logistics notified",
+      "status": "established"
+    },
+    {
+      "time": "open",
+      "event": "Exception: new surgical wing is not an approved site under SA-17. Human review outstanding.",
+      "status": "established"
+    }
+  ],
+  "internalMessages": [
+    {
+      "from": "Dispatch (logistics)",
+      "to": "Operations",
+      "text": "Is MD-2048 moving to Friday? Please confirm before we plan Route 3.",
+      "context": "Manual (Before) state of Transformation 01 only; no timestamp, because the manual world is a counterfactual of the established timeline",
+      "status": "extension",
+      "seenIn": [
+        "transformation-01"
+      ]
+    }
+  ],
+  "pricing": {
+    "_about": "Fictional commercial prices, EUR, excluding VAT. IS-120 is priced per 20-pack.",
+    "currency": "EUR",
+    "list": [
+      {
+        "sku": "PS-12",
+        "unit": "each",
+        "listPrice": 180.0
+      },
+      {
+        "sku": "IS-120",
+        "unit": "20-pack",
+        "listPrice": 45.0
+      }
+    ],
+    "agreed": [
+      {
+        "agreement": "SA-24",
+        "sku": "PS-12",
+        "agreedPrice": 162.0
+      },
+      {
+        "agreement": "SA-24",
+        "sku": "IS-120",
+        "agreedPrice": 40.5
+      }
+    ],
+    "status": "extension",
+    "seenIn": [
+      "transformation-02"
+    ]
+  }
+}

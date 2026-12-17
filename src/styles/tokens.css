@@ -1,0 +1,31 @@
+/* Brand tokens */
+@font-face { font-family: 'Clash Display'; src: url('/fonts/ClashDisplay-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --ink: #172C3A;
+  --slate: #527D91;
+  --glacier: #DCE8EC;
+  --terracotta: #DE8067;
+  --porcelain: #F7F6F2;
+  --ink-soft: color-mix(in srgb, #172C3A 82%, #527D91);
+  --ink-quiet: color-mix(in srgb, #172C3A 45%, #527D91);
+  /* Brand faces first; the bundled Familjen Grotesk and Figtree stand in until the licensed files are in /public/fonts. */
+  --font-display: 'Clash Display', 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Satoshi', 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--porcelain);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

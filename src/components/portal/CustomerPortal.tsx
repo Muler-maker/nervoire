@@ -1,0 +1,109 @@
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { Icon } from './icons';
+import { Documents, NewOrder, Orders, Overview, Requests } from './screens';
+import { initialState, reducer, type Screen } from './state';
+import './portal.css';
+
+/*
+ * Transformation 03 — an interactive Customer Portal for Northgate Clinic.
+ * Fully client-side and self-contained: no accounts, no network, no storage. Nothing a visitor does here
+ * leaves the page or changes the canonical business data.
+ */
+
+const NAV: { key: Screen; label: string; short: string }[] = [
+  { key: 'overview', label: 'Overview', short: 'Overview' },
+  { key: 'orders', label: 'My orders', short: 'Orders' },
+  { key: 'new', label: 'New order', short: 'New order' },
+  { key: 'documents', label: 'Documents', short: 'Documents' },
+  { key: 'requests', label: 'Requests', short: 'Requests' },
+];
+
+export function CustomerPortal() {
+  const [s, d] = useReducer(reducer, initialState);
+  const [engaged, setEngaged] = useState(false);
+  // A quiet cue on the "View order" button: it starts when the button is in view and keeps breathing until the visitor's first click, tap or key press.
+  const [hint, setHint] = useState<'waiting' | 'on' | 'done'>('waiting');
+  const portal = useRef<HTMLDivElement>(null);
+  const main = useRef<HTMLDivElement>(null);
+
+  // After a navigation, move keyboard focus to the new screen's heading without jumping the page.
+  useEffect(() => {
+    if (s.focusKey === 0) return;
+    (main.current?.querySelector('[data-focus-target]') as HTMLElement | null)?.focus({ preventScroll: true });
+  }, [s.focusKey, s.screen, s.order]);
+
+  useEffect(() => {
+    // Watch the "View order" button itself, and wait until it is fully on screen and clear of the bottom edge,
+    // so the cue plays where the visitor is actually looking rather than while they are still scrolling.
+    const el = portal.current?.querySelector('[data-hint]');
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setHint('done'); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setHint((h) => (h === 'waiting' ? 'on' : h)); io.disconnect(); }
+    }, { threshold: 1, rootMargin: '0px 0px -15% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const hinting = hint === 'on' && !engaged;
+
+  // On phones the screens differ in height: after switching, bring the new screen's top back into view
+  // (just below the sticky tab bar) if the visitor had scrolled past it, without leaving the portal.
+  useEffect(() => {
+    if (s.focusKey === 0 || !main.current || !portal.current) return;
+    const top = main.current.getBoundingClientRect().top;
+    const bar = (portal.current.querySelector('.cp-side') as HTMLElement).getBoundingClientRect();
+    const sticky = getComputedStyle(portal.current.querySelector('.cp-side')!).position === 'sticky';
+    if (sticky && top < bar.height) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollBy({ top: top - bar.height - 4, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }, [s.focusKey]);
+
+  const Screen = { overview: Overview, orders: Orders, new: NewOrder, documents: Documents, requests: Requests }[s.screen];
+
+  return (
+    <div className="t3">
+      <div className="t3-invite">
+        <p className="t3-k"><i className={`t3-dot ${engaged ? '' : 'is-pulsing'}`} aria-hidden="true" />Interactive demonstration</p>
+        <p className="t3-say">Step into your customer’s shoes.</p>
+        <p className="t3-sub">Check a delivery, place an order or submit a request.</p>
+      </div>
+
+      <div
+        className={`cp${hinting ? ' is-hinting' : ''}`}
+        ref={portal}
+        role="region"
+        aria-label="Customer Portal demonstration for Northgate Clinic"
+        onClickCapture={() => setEngaged(true)}
+        onKeyDownCapture={(e) => { if (e.key !== 'Tab') setEngaged(true); }}
+        onInput={() => setEngaged(true)}
+      >
+        <aside className="cp-side">
+          <p className="cp-brand"><i aria-hidden="true" />Customer Portal</p>
+          <nav className="cp-nav" aria-label="Customer Portal">
+            <ul>
+              {NAV.map((n) => (
+                <li key={n.key}>
+                  <button type="button" aria-current={s.screen === n.key ? 'page' : undefined} onClick={() => d({ type: 'go', screen: n.key, ...(n.key === 'orders' ? { order: null } : {}) })}>
+                    {Icon[n.key]()}<span className="cp-nav-long">{n.label}</span><span className="cp-nav-short">{n.short}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="cp-me">
+            <span className="cp-av" aria-hidden="true">EF</span>
+            <p><b>Elena Fischer</b><span>Northgate Clinic</span></p>
+          </div>
+          <button type="button" className="cp-reset" onClick={() => d({ type: 'reset' })}>Reset demo</button>
+        </aside>
+        <div className="cp-main" ref={main}>
+          <div className="cp-main-in" key={`${s.screen}-${s.order ?? ''}-${s.draft.stage}`}>
+            <Screen s={s} d={d} />
+          </div>
+        </div>
+      </div>
+      <p className="t1-note">Illustrative scenario · Synthetic data</p>
+    </div>
+  );
+}
