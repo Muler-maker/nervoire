@@ -1,6 +1,6 @@
 # Nervoire — Official Brandbook and Design System
-Version 1.0 | Stage 06 consolidated review | 2026-12-17
-Stages 01–05 and Stage 06 creative direction approved. Final consolidated documentation is available for owner sign-off; technical verification gaps are tracked in Stage 06D; website and public social channels are unchanged. Social activation is deferred until explicitly authorized.
+Version 1.0 | Owner-approved official reference | 2026-12-17
+Stages 01–05 and Stage 06 creative direction approved. Final consolidated documentation approved by Dan Amit on 2026-12-17; technical verification gaps are tracked in Stage 06D; website and public social channels are unchanged. Social activation is deferred until explicitly authorized.
 
 ## Authoritative chapters
 1. [Brand foundations](01-BRAND-FOUNDATIONS.md)
@@ -33,3 +33,6 @@ One source of truth: user-approved chapter decisions; more recent approved decis
 - [Motion and animation](06C-MOTION-REVIEW.md): motion direction approved 2026-12-17; see Stage 06D verification record.
 
 - [Stage 06D quality assurance and final consolidation](06D-QUALITY-ASSURANCE.md): document checks completed; browser and implementation gates remain open.
+
+## Final approval
+2026-12-17 — Owner approved Nervoire Brandbook v1.0 and its consolidated design system. Brandbook development is closed. Browser/accessibility, print and usage-rights checks remain implementation acceptance gates. Website brand-compliance audit is the next phase; no website or social changes authorized by this sign-off.
