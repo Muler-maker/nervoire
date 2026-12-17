@@ -123,7 +123,7 @@
 }
 .cp-btn:hover { border-color: var(--slate); box-shadow: var(--elev-hover); transform: var(--lift); }
 .cp-btn:active { box-shadow: var(--elev-press); transform: none; }
-.cp-btn--primary { background: var(--terracotta); border-color: var(--terracotta); color: var(--ink); box-shadow: var(--elev-fill); }
+.cp-btn--primary { background: var(--terracotta); border-color: transparent; color: var(--ink); box-shadow: var(--elev-fill); } /* no border: the light and shadow alone shape it */
 .cp-btn--primary:hover { background: color-mix(in srgb, var(--terracotta) 92%, var(--ink)); border-color: transparent; box-shadow: var(--elev-fill-hover); }
 .cp-btn--primary:active { box-shadow: var(--elev-fill-press); }
 .cp-btn--small { min-height: 36px; padding: 0 14px; }
