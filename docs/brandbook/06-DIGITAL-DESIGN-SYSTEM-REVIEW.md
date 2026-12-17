@@ -86,3 +86,7 @@ Default product transitions 150 ms; limit animation to opacity/transform where p
 
 ## 6. Governance and approval
 Keep approved brandbook authoritative; this is a detailed companion proposal, not a code deployment. Examples use only illustrative synthetic data and cannot change actual orders. Technical default decisions newly proposed here: explicit typography breakpoints, button sizing, interaction recipes, icon size family, spacing/dimensions and motion recipes. Validate with actual browser and user tasks before implementation. If approved, integrate specific token changes into a versioned reference without rewriting the approved website or public social presence.
+
+
+## Artifact and motion extensions
+The [approved business artifact design language](06B-BUSINESS-ARTIFACTS.md) adds a scoped third palette for source recognition, not brand or status. [Stage 06C motion review](06C-MOTION-REVIEW.md) develops the motion chapter and remains proposed. The approved website remains unchanged.
