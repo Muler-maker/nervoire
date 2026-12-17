@@ -102,7 +102,7 @@ export function ConnectedSystems() {
 
             <button type="button" ref={more} className={`t2-more${hint ? ' is-hint' : ''}`} onFocus={stopHint} onPointerDown={stopHint} onAnimationEnd={(e) => { if (e.animationName === 't2-more-hint') stopHint(); }} aria-expanded={open} aria-controls="t2-details" onClick={() => { stopHint(); setOpen((v) => !v); }}>
               {open ? 'Hide order details' : 'Order details'}
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
             <div id="t2-details" className="t2-details" hidden={!open}>
               <table className="t2-lines">

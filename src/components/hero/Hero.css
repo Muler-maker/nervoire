@@ -259,6 +259,23 @@
 /* Only one name at a time: while the pointer is over the row, a keyboard-focused segment's tip steps aside. */
 .sts-segs:hover button:not(:hover) .sts-tip { opacity: 0; transform: translate(-50%, 4px); }
 
+/* ——— Travelling-signal prototype (review variant, selected with #signal) ———
+   One continuous line driven by the film's own clock: a quiet Glacier track, the completed part in Slate, and a small
+   Terracotta endpoint — the outgoing signal of the Nervoire mark. Chapter starts are fine ticks; each chapter's span is a button. */
+.sts-signal { --sig-w: 168px; position: relative; flex: none; width: var(--sig-w); height: 32px; }
+.sts-sig-track { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--glacier); }
+.sts-sig-done { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--sp, 0) * 100%); background: var(--slate); }
+.sts-sig-dot { position: absolute; top: 50%; left: calc(var(--sp, 0) * 100%); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--terracotta); box-shadow: 0 0 0 2px var(--porcelain); }
+.sts-sig-stops { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.sts-sig-stops li { position: absolute; top: 0; bottom: 0; }
+.sts-sig-stops button { all: unset; box-sizing: border-box; position: absolute; inset: 0; cursor: pointer; }
+.sts-sig-tick { position: absolute; left: 0; top: 50%; width: 1px; height: 8px; margin-top: -4px; background: color-mix(in srgb, var(--slate) 55%, var(--porcelain)); }
+.sts-sig-stops button:hover::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: color-mix(in srgb, var(--slate) 22%, transparent); }
+.sts-sig-stops button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sts-signal .sts-segs, .sts--signal .sts-segs { display: none; }
+.sts-sig-stops button:hover .sts-tip, .sts-sig-stops button:focus-visible .sts-tip { opacity: 1; transform: translate(-50%, 0); }
+.sts-sig-stops:hover button:not(:hover) .sts-tip { opacity: 0; transform: translate(-50%, 4px); }
+
 /* One contextual action: an icon and a word, in ink, with no surface of its own. */
 .sts-act {
   all: unset;
@@ -267,10 +284,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  position: relative;
+  min-height: 36px;
   min-width: 44px;
-  padding: 0 10px;
-  margin-right: -10px; /* the label aligns with the column edge; the padding is only hit area */
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--slate); /* a quiet secondary-control outline: clearly a control, never a CTA */
   border-radius: var(--r-control);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -280,10 +298,11 @@
   transition: background-color var(--dur-feedback) ease-out, color var(--dur-feedback) ease-out;
 }
 .sts-act svg { color: var(--slate-text); transition: color var(--dur-feedback) ease-out; }
-.sts-act:hover { background: color-mix(in srgb, var(--glacier) 60%, transparent); }
+.sts-act::after { content: ''; position: absolute; inset: -5px -1px; } /* 44px touch target around the 36px outline */
+.sts-act:hover { background: var(--glacier); border-color: var(--ink); }
 .sts-act:hover svg { color: var(--ink); }
 .sts-act span { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur-feedback) ease-out; }
-.sts-act:hover span { text-decoration-color: currentColor; }
+.sts-act:hover span { text-decoration-color: transparent; } /* the outline and fill carry the hover now */
 
 /* ——— Tablet and phone: words first, then the film edge to edge ——— */
 @media (max-width: 1023px) {
@@ -311,7 +330,7 @@
   .hero-bar { padding-block: 18px 0; }
   .hero-bar--full { --logo-h: 44px; }
   .hero-grid { row-gap: 14px; padding-block: 22px 24px; }
-  .hero-title { font-size: clamp(2.25rem, 1.5rem + 3.4vw, 2.5rem); line-height: 1.1; }
+  .hero-title { font-size: clamp(2.25rem, 13.333vw - 0.75rem, 2.5rem); line-height: 1.1; } /* continuous: 36px at 360 → 40px from 390 (no fifth line at 360) */
   .hero-lede { margin-top: 14px; font-size: 1rem; line-height: 1.5; }
   .hero-actions { margin-top: 22px; flex-direction: column; align-items: stretch; gap: 2px; }
   .hero-cta { justify-content: space-between; min-height: 50px; padding: 0 22px; }
@@ -326,6 +345,7 @@
   .sts-where .sts-label { grid-column: 1 / -1; min-width: 0; }
   .sts-segs { --seg: 24px; --gap: 10px; margin-left: -5px; }
   .sts-segs button { height: 40px; }
+  .sts-signal { width: 100%; max-width: 260px; height: 40px; }
   .sts-tip { display: none; }
 }
 

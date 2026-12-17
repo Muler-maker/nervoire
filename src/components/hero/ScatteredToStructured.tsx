@@ -21,6 +21,9 @@ export type ScatteredToStructuredProps = {
   label?: string;
   onGeometry?: (g: FilmGeometry) => void;
   className?: string;
+  /** Progress indicator. 'segments' is the approved baseline; 'signal' is the travelling-signal prototype under review.
+   *  When omitted, the page URL can select the prototype with #signal (review only). */
+  indicator?: 'segments' | 'signal';
 };
 
 const DEFAULT_CROP: Crop = { x: 0, y: 190, w: 1920, h: 830 }; // trims empty film space above the content now the captions sit above it
@@ -91,7 +94,10 @@ export function ScatteredToStructured({
   label = 'Animation: scattered emails, notes, spreadsheets and documents are read, turned into structured records, connected, acted on automatically and finally brought together in a clear operations dashboard.',
   onGeometry,
   className = '',
+  indicator,
 }: ScatteredToStructuredProps) {
+  const [variant] = useState<'segments' | 'signal'>(() => indicator ?? (typeof window !== 'undefined' && window.location.hash === '#signal' ? 'signal' : 'segments'));
+  const signalRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const player = useRef<FilmPlayer | null>(null);
@@ -129,6 +135,8 @@ export function ScatteredToStructured({
     if (!p) return;
     const i = p.render(t);
     if (mobileRef.current) frame(t);
+    // Travelling signal: progress comes straight from the film's own clock (0 at the start, 100% on the settled Clarity frame)
+    signalRef.current?.style.setProperty('--sp', Math.min(1, Math.max(0, t / POSTER)).toFixed(4));
     setStage((s) => (s === i ? s : i)); // the indicator moves per chapter only, never with elapsed time
   }, [frame]);
 
@@ -211,7 +219,7 @@ export function ScatteredToStructured({
   const controlName = { idle: 'Play the story', playing: 'Pause the story', paused: 'Resume the story', ended: 'Replay the story from the start' }[mode];
 
   return (
-    <figure className={`sts ${captions ? '' : 'sts--no-captions'} ${grid ? '' : 'sts--no-grid'} ${className}`}>
+    <figure className={`sts sts--${variant} ${captions ? '' : 'sts--no-captions'} ${grid ? '' : 'sts--no-grid'} ${className}`}>
       {/* The story and its controls come first: chapter, sentence, progress; then the film they describe. */}
       <figcaption className="sts-index" style={mobile ? undefined : { paddingInline: `${(Math.max(0, 100 - crop.x) / crop.w) * 100}%` }}>
         {/* Header: the chapter and where it sits in the story, then one quiet playback action. */}
@@ -220,16 +228,35 @@ export function ScatteredToStructured({
             <p className="sts-label" key={`l${stage}`} aria-hidden="true">
               <i className="sts-dot" />{String(stage + 1).padStart(2, '0')} — {SCENES[stage].name}
             </p>
-            <ol className="sts-segs" aria-label="Story chapters">
-              {SCENES.map((s, i) => (
-                <li key={s.id} className={i === stage ? 'is-current' : i < stage ? 'is-before' : ''}>
-                  <button type="button" onClick={() => goTo(i)} aria-label={`Chapter ${i + 1} of 5: ${s.name}`} aria-current={i === stage ? 'step' : undefined}>
-                    <span className="sts-seg" aria-hidden="true" />
-                    <span className="sts-tip" aria-hidden="true">{s.name}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
+            {variant === 'segments' ? (
+              <ol className="sts-segs" aria-label="Story chapters">
+                {SCENES.map((s, i) => (
+                  <li key={s.id} className={i === stage ? 'is-current' : i < stage ? 'is-before' : ''}>
+                    <button type="button" onClick={() => goTo(i)} aria-label={`Chapter ${i + 1} of 5: ${s.name}`} aria-current={i === stage ? 'step' : undefined}>
+                      <span className="sts-seg" aria-hidden="true" />
+                      <span className="sts-tip" aria-hidden="true">{s.name}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <div className="sts-signal" ref={signalRef} role="group" aria-label="Story chapters">
+                <span className="sts-sig-track" aria-hidden="true"><span className="sts-sig-done" /><span className="sts-sig-dot" /></span>
+                <ol className="sts-sig-stops">
+                  {SCENES.map((s, i) => {
+                    const a = STARTS[i] / POSTER, z = i < 4 ? STARTS[i + 1] / POSTER : 1; // each chapter's real share of the timeline
+                    return (
+                      <li key={s.id} style={{ left: `${a * 100}%`, width: `${(z - a) * 100}%` }} className={i === stage ? 'is-current' : i < stage ? 'is-before' : ''}>
+                        <button type="button" onClick={() => goTo(i)} aria-label={`Chapter ${i + 1} of 5: ${s.name}`} aria-current={i === stage ? 'step' : undefined}>
+                          {i > 0 && <span className="sts-sig-tick" aria-hidden="true" />}
+                          <span className="sts-tip" aria-hidden="true">{s.name}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            )}
           </div>
           <button type="button" className="sts-act" onClick={act} aria-label={controlName}>
             <Icon name={control[0]} /><span aria-hidden="true">{control[1]}</span>

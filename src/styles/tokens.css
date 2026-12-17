@@ -39,6 +39,7 @@
   --font-display: 'Clash Display', 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --font-sans: 'Satoshi', 'Figtree', 'Helvetica Neue', Arial, sans-serif;
   --display-tracking: -0.025em;
+  --display-tracking-sm: -0.015em; /* Clash below ~32px: optically eased so word shapes stay distinct */
 
   /* Geometry — sharp in structure, softened in interaction */
   --r-structural: 0;
