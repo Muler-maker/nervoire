@@ -385,7 +385,13 @@ html { scroll-behavior: smooth; }
 
 /* Details: a real disclosure inside the workspace */
 .t2-more { all: unset; display: inline-flex; align-items: center; gap: 0.45em; min-height: 34px; margin-top: 0.6em; padding: 0 0.85em; border-radius: 0.5em; border: 1px solid color-mix(in srgb, var(--slate) 35%, #fff); background: #fff; font-weight: 700; color: var(--ink); cursor: pointer; box-shadow: var(--elev); transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease; }
-.t2-more:hover { border-color: var(--slate); box-shadow: var(--elev-hover); transform: var(--lift); }
+.t2-more:hover { border-color: var(--slate); background: color-mix(in srgb, var(--glacier) 40%, #fff); box-shadow: var(--elev-hover); transform: var(--lift); }
+/* First-view cue: it repeats its own hover state (colour and shadow only, never moving) until the first interaction */
+.t2-more.is-hint { animation: t2-more-hint 2.4s ease-in-out infinite; }
+@keyframes t2-more-hint {
+  0%, 100% { border-color: color-mix(in srgb, var(--slate) 35%, #fff); background: #fff; box-shadow: var(--elev); }
+  50%      { border-color: var(--slate); background: color-mix(in srgb, var(--glacier) 40%, #fff); box-shadow: var(--elev-hover); }
+}
 .t2-more:active { box-shadow: var(--elev-press); transform: none; }
 .t2-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .t2-more[aria-expanded='true'] svg { transform: rotate(180deg); }
