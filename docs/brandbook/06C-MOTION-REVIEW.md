@@ -1,10 +1,10 @@
 # Nervoire — Motion & Animation (Stage 06C)
-Proposed for review | 2026-12-17 | No website implementation authorized
+Motion direction approved | 2026-12-17 | No website implementation authorized
 
 ## Principle
 Animate the presentation of business information, never the business facts themselves. Calm, precise, directional, meaningful. Each move needs a reason: orientation, recognition, relationship, state transition or feedback. Keep stable final states.
 
-| Motion | Proposed timing | Behavior |
+| Motion | Approved reference timing | Behavior |
 |---|---|---|
 | Control feedback | 120–150 ms | Color, subtle inset, immediate response; no bounce |
 | Disclosure | 180–240 ms | Small opacity/position change; keep context visible |
@@ -14,7 +14,7 @@ Animate the presentation of business information, never the business facts thems
 | Before → after | 800–1200 ms | Complete coherent initial and final states; do not tween factual numbers/status |
 | Hold | 2–4 s or enough for reading | Content-dependent; manual chapter navigation and pause for longer demonstrations |
 
-Proposed editorial easing cubic-bezier(.2,.7,.2,1); signal ease-in-out. Product motion typically ≤150 ms except purposeful disclosures. Avoid bounce, glow, scroll-jacking, parallax, generic loading and decorative infinity loops. Do not hide or remove sources to imply replacement, unless the narrative truly describes replacement. No reverse directional motion for forward signal flow.
+Approved editorial easing cubic-bezier(.2,.7,.2,1); signal ease-in-out. Product motion typically ≤150 ms except purposeful disclosures. Avoid bounce, glow, scroll-jacking, parallax, generic loading and decorative infinity loops. Do not hide or remove sources to imply replacement, unless the narrative truly describes replacement. No reverse directional motion for forward signal flow.
 
 ## Artifact choreography
 Spreadsheet: grid/record reveal, then focus a relevant row only when the system is interpreting it. PDF: readable clause excerpt, focus after interpretation. Email: arrival of the actual request; avoid typing invented prose. Calendar: show existing schedule and new provisional schedule as separate facts, not interpolated dates. Note/task: demonstrate context, not decorative flutter; no completion without evidence. Notifications: show factual event, timestamp if known, no fabricated urgency.
@@ -28,4 +28,4 @@ Spreadsheet: grid/record reveal, then focus a relevant row only when the system 
 These stages are a new specimen, not replacement chapters for the frozen hero or current demonstrations. Hold times intentionally reviewable. Reduced motion shows final meaningful state immediately on Play; manual chapter selection remains possible without transitions. For longer demonstrations provide play/pause/replay, chapter selection, no auto-start when reduced motion is requested, keyboard access, no focus traps and visible focus. Pause retains position. Ensure mobile reading and screen-reader equivalent. Verify actual animation and font behavior in browser before production.
 
 ## Approval gate
-Review movement, pacing, direction, readability and factual fidelity. Detailed timing/easing is proposed; user approval is needed before Stage 06D and production use. No public site or social changes.
+Review movement, pacing, direction, readability and factual fidelity. Motion direction and reference timing approved 2026-12-17. Actual rendering, pacing, keyboard access, reduced motion and responsive behavior remain subject to Stage 06D verification; production implementation requires separate authorization. No public site or social changes.
