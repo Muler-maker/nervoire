@@ -410,35 +410,13 @@ html { scroll-behavior: smooth; }
 
 .t2-under { position: relative; display: flex; align-items: center; justify-content: center; margin-top: 10px; min-height: 32px; }
 .t2-k--under { color: color-mix(in srgb, var(--slate) 85%, var(--ink)); }
-.t2-pause {
-  all: unset;
-  position: absolute;
-  right: 0;
-  top: 50%;
-  width: 32px;
-  height: 32px;
-  margin-top: -16px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--slate);
-  border: 1px solid var(--hair);
-  background: #fff;
-  box-shadow: var(--elev);
-  cursor: pointer;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-}
-.t2-pause:active { box-shadow: var(--elev-press); }
-.t2-pause::before { content: ''; position: absolute; inset: -6px; } /* 44 px touch area */
-.t2-pause:hover { color: var(--ink); border-color: var(--slate); box-shadow: var(--elev-hover); }
-.t2-pause:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* The recurring flow. Every part shares one cycle, so they stay in step; all paused unless .t2--live. */
-.t2-sigs path { animation: t2-sig var(--cycle) linear infinite paused; }
-.t2-node { animation: t2-node var(--cycle) linear infinite paused; }
-.t2-out-sig { animation: t2-out var(--cycle) linear infinite paused; }
-.t2-ws-bar::after { animation: t2-ws var(--cycle) linear infinite paused; }
-.t2--live .t2-sigs path, .t2--live .t2-node, .t2--live .t2-out-sig, .t2--live .t2-ws-bar::after { animation-play-state: running; }
+/* The flow. Every part shares one timeline so they stay in step. It runs once each time .t2--live is
+   added (the section comes into view): about 2.4 s of motion, then the quiet remainder of the cycle. */
+.t2--live .t2-sigs path { animation: t2-sig var(--cycle) linear 1 both; }
+.t2--live .t2-node { animation: t2-node var(--cycle) linear 1 both; }
+.t2--live .t2-out-sig { animation: t2-out var(--cycle) linear 1 both; }
+.t2--live .t2-ws-bar::after { animation: t2-ws var(--cycle) linear 1 both; }
 /* in: 0–1.2 s (0–18.75%), eased by hand */
 @keyframes t2-sig {
   0%     { opacity: 1; stroke-dashoffset: 0.14; animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }

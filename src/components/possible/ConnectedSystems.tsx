@@ -18,14 +18,10 @@ const SYSTEMS = [
 
 const tone = (status: string) => (status === 'Needs review' ? 'review' : status === 'On track' ? 'ok' : 'planned');
 
-function PauseIcon({ paused }: { paused: boolean }) {
-  return paused
-    ? <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor" /></svg>
-    : <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 2.2h2v7.6h-2zM6.8 2.2h2v7.6h-2z" fill="currentColor" /></svg>;
-}
-
 export function ConnectedSystems() {
-  const { ref, running, reduced, userPaused, togglePause } = useLoopWhileVisible<HTMLDivElement>(0.3);
+  // The flow plays once each time the section comes into view (about 2.5 s of motion), then rests.
+  // Short and finite, so it needs no pause control; never under reduced motion.
+  const { ref, running } = useLoopWhileVisible<HTMLDivElement>(0.3);
   const o = pricedOrder('MD-1187');
   const selected = o.id;
   const [open, setOpen] = useState(false);
@@ -125,11 +121,6 @@ export function ConnectedSystems() {
 
       <div className="t2-under">
         <p className="t2-k t2-k--under">Tailored digital product</p>
-        {!reduced && (
-          <button type="button" className="t2-pause" onClick={togglePause} aria-pressed={userPaused} aria-label={userPaused ? 'Play information flow animation' : 'Pause information flow animation'}>
-            <PauseIcon paused={userPaused} />
-          </button>
-        )}
       </div>
     </div>
   );
