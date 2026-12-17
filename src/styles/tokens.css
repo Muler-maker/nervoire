@@ -18,13 +18,13 @@
 
   /* Elevation for things you can press: a hairline top light, a close contact shadow and a soft ambient one.
      Light enough to read as quality, never as a skeuomorphic bevel. Used only on real controls. */
-  --elev: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 1px rgba(23, 44, 58, 0.08), 0 3px 8px -3px rgba(23, 44, 58, 0.22);
-  --elev-hover: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 3px rgba(23, 44, 58, 0.1), 0 8px 16px -8px rgba(23, 44, 58, 0.32);
-  --elev-press: inset 0 1px 2px rgba(23, 44, 58, 0.18);
-  /* filled controls (ink, terracotta): the top light is softer, a faint lower edge gives the depth */
-  --elev-fill: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(23, 44, 58, 0.14), 0 1px 1px rgba(23, 44, 58, 0.1), 0 4px 10px -4px rgba(23, 44, 58, 0.4);
-  --elev-fill-hover: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(23, 44, 58, 0.14), 0 2px 3px rgba(23, 44, 58, 0.12), 0 10px 18px -8px rgba(23, 44, 58, 0.45);
-  --elev-fill-press: inset 0 1px 3px rgba(23, 44, 58, 0.3);
+  --elev: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 1px rgba(23, 44, 58, 0.05), 0 2px 4px -2px rgba(23, 44, 58, 0.12);
+  --elev-hover: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(23, 44, 58, 0.07), 0 4px 10px -5px rgba(23, 44, 58, 0.2);
+  --elev-press: inset 0 1px 2px rgba(23, 44, 58, 0.12);
+  /* filled controls (ink, terracotta): a softer top light and a faint lower edge */
+  --elev-fill: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(23, 44, 58, 0.08), 0 1px 1px rgba(23, 44, 58, 0.06), 0 2px 6px -3px rgba(23, 44, 58, 0.25);
+  --elev-fill-hover: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(23, 44, 58, 0.08), 0 1px 2px rgba(23, 44, 58, 0.08), 0 5px 12px -6px rgba(23, 44, 58, 0.32);
+  --elev-fill-press: inset 0 1px 2px rgba(23, 44, 58, 0.22);
   --lift: translateY(-1px);
 }
 @media (prefers-reduced-motion: reduce) { :root { --lift: none; } }

@@ -55,7 +55,7 @@ kit.scene('close', {
         [['Items', '40 infusion pumps'], ['Delivery', 'Friday, provisional'], ['Route', 'Route 3']].map((r, i) => '<p class="close-fl close-fi" style="top:' + (170 + i * 48) + 'px">' + r[0] + '</p><p class="close-fv close-fi" style="top:' + (170 + i * 48) + 'px">' + r[1] + '</p>').join('') +
         '<div class="words close-fi" style="left:40px;top:342px;width:644px;flex-direction:row;justify-content:space-between"><p class="close-fl" style="position:static">Workflow</p><p style="font-size:30px;font-weight:500">3 of 4 complete</p></div>' + segsF +
         '<i class="close-xbar" style="left:40px;top:438px;width:7px;height:124px;background:var(--accent);border-radius:3px;transform-origin:50% 0"></i>' +
-        '<div class="words close-x" style="left:70px;top:434px;width:610px;gap:16px;align-items:flex-start"><p style="font-size:36px;font-weight:700;line-height:1.25">New wing is not an approved delivery site</p><span class="chip fill">Needs review</span></div></div></div>';
+        '<div class="words close-x" style="left:70px;top:434px;width:610px;gap:16px;align-items:flex-start"><p style="font-size:36px;font-weight:700;line-height:1.25">New wing is not an approved delivery site</p><span class="chip fill" style="align-self:flex-end">Needs review</span></div></div></div>';
     const segsM = [0, 1, 2, 3].map((i) => '<i><b class="cm-sf" style="background:' + (i === 3 ? 'var(--accent)' : 'var(--glacier)') + '"></b></i>').join('');
     const mobile = '<div class="close-mob">' +
       '<div class="cm-head cm-g"><p class="close-h" style="font-size:34px">Operations overview</p><span class="chip">Sample data</span></div>' +
@@ -65,7 +65,7 @@ kit.scene('close', {
         '<i class="cm-div cm-fi"></i>' +
         '<p class="cm-cust cm-fi">Westbrook Hospital</p><p class="cm-det cm-fi">40 infusion pumps · Friday, provisional</p>' +
         '<div class="cm-wf cm-fi"><span>Workflow</span><span>3 of 4 complete</span></div><div class="cm-segs cm-fi">' + segsM + '</div>' +
-        '<div class="cm-x"><i class="cm-xbar"></i><p class="cm-xt">New wing is not an approved delivery site</p><span class="chip fill cm-xt">Needs review</span></div></div></div>';
+        '<div class="cm-x"><i class="cm-xbar"></i><p class="cm-xt">New wing is not an approved delivery site</p><span class="chip fill cm-xt" style="align-self:flex-end">Needs review</span></div></div></div>';
     kit.stage.append(kit.h('<div class="ground">' + W.grid('close-grid') + '<div class="layer close-desk">' + frame + mobile +
       '<div class="close-old"><svg class="art close-art" viewBox="0 0 1920 1080">' + W.links('close') + '</svg>' + keys.map((k) => W.card('close-c', k)).join('') + W.record('close-rec') +
       '<div class="sheet close-flowbar"><div class="words" style="left:28px;top:12px;width:330px"><p class="c-title" style="font-size:28px">Delivery workflow</p></div><div class="words" style="right:28px;top:12px;align-items:flex-end"><p class="c-meta">3 of 4 complete</p></div>' +
