@@ -89,4 +89,4 @@ Keep approved brandbook authoritative; this is a detailed companion proposal, no
 
 
 ## Artifact and motion extensions
-The [approved business artifact design language](06B-BUSINESS-ARTIFACTS.md) adds a scoped third palette for source recognition, not brand or status. [Stage 06C motion review](06C-MOTION-REVIEW.md) develops the motion chapter and remains proposed. The approved website remains unchanged.
+The [approved business artifact design language](06B-BUSINESS-ARTIFACTS.md) adds a scoped third palette for source recognition, not brand or status. [Stage 06C motion review](06C-MOTION-REVIEW.md) develops the motion chapter and is approved in direction; Stage 06D verification pending. The approved website remains unchanged.
