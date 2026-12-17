@@ -13,8 +13,7 @@ const CL_CSS = '.close-frame p{margin:0}.close-frame{position:absolute;left:100p
   '.close-ok{width:48px;height:48px;border-radius:50%;background:var(--main);display:grid;place-items:center;flex:none;margin-top:2px}' +
   // The one decision: a dominant ink card
   '.close-focus{left:960px;top:104px;width:720px;height:596px;background:var(--second);color:var(--ground);border-radius:12px;box-shadow:0 30px 50px -30px rgba(23,44,58,.6);transform-origin:50% 50%}' +
-  '.close-focus > *{position:absolute}.close-fl{left:40px;width:170px;font-size:30px;font-weight:500;color:var(--onink);line-height:1.2}.close-fv{left:220px;font-size:30px;font-weight:500;line-height:1.2}' +
-  '.close-need{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;color:var(--accent);line-height:1.2}.close-need i{width:16px;height:16px;border-radius:50%;background:var(--accent);flex:none}';
+  '.close-focus > *{position:absolute}.close-fl{left:40px;width:170px;font-size:30px;font-weight:500;color:var(--onink);line-height:1.2}.close-fv{left:220px;font-size:30px;font-weight:500;line-height:1.2}';
 // Phones get their own composition of the same product: one column, only what carries the story.
 const CM_CSS = '.close-mob{position:absolute;left:550px;top:CMTOPpx;width:820px;box-sizing:border-box;padding:20px 28px 22px;background:var(--ground);border:1.5px solid var(--hair);border-radius:12px;box-shadow:0 40px 70px -44px rgba(23,44,58,.5);display:none;flex-direction:column;gap:14px;transform-origin:50% 50%}' +
   '.is-mobile .close-mob{display:flex}.is-mobile .close-frame{display:none}.close-mob p{margin:0}' +
@@ -52,22 +51,21 @@ kit.scene('close', {
         '<div class="words close-done" style="left:0;top:0;flex-direction:row"><i class="close-ok">' + TICK(26) + '</i><p><b>' + d[0] + '</b><span>' + d[1] + '</span></p></div></div>').join('') +
       '<div class="close-focus">' +
         '<div class="words close-fi" style="left:40px;top:30px;gap:4px"><p style="font-size:42px;font-weight:700;line-height:1.15">MD-2048</p><p style="font-size:29px;font-weight:500;color:var(--onink);line-height:1.3">Delivery change · Westbrook Hospital</p></div>' +
-        '<div class="words close-fi" style="right:32px;top:38px"><span class="chip fill">Needs review</span></div>' +
         '<i class="close-fi" style="left:40px;right:40px;top:146px;height:1.5px;background:color-mix(in srgb, var(--ground) 16%, var(--second))"></i>' +
         [['Items', '40 infusion pumps'], ['Delivery', 'Friday, provisional'], ['Route', 'Route 3']].map((r, i) => '<p class="close-fl close-fi" style="top:' + (170 + i * 48) + 'px">' + r[0] + '</p><p class="close-fv close-fi" style="top:' + (170 + i * 48) + 'px">' + r[1] + '</p>').join('') +
         '<div class="words close-fi" style="left:40px;top:342px;width:644px;flex-direction:row;justify-content:space-between"><p class="close-fl" style="position:static">Workflow</p><p style="font-size:30px;font-weight:500">3 of 4 complete</p></div>' + segsF +
         '<i class="close-xbar" style="left:40px;top:438px;width:7px;height:124px;background:var(--accent);border-radius:3px;transform-origin:50% 0"></i>' +
-        '<div class="words close-x" style="left:70px;top:434px;width:610px;gap:16px;align-items:flex-start"><p style="font-size:36px;font-weight:700;line-height:1.25">New wing is not an approved delivery site</p><p class="close-need"><i></i>Approval needed</p></div></div></div>';
+        '<div class="words close-x" style="left:70px;top:434px;width:610px;gap:16px;align-items:flex-start"><p style="font-size:36px;font-weight:700;line-height:1.25">New wing is not an approved delivery site</p><span class="chip fill">Needs review</span></div></div></div>';
     const segsM = [0, 1, 2, 3].map((i) => '<i><b class="cm-sf" style="background:' + (i === 3 ? 'var(--accent)' : 'var(--glacier)') + '"></b></i>').join('');
     const mobile = '<div class="close-mob">' +
       '<div class="cm-head cm-g"><p class="close-h" style="font-size:34px">Operations overview</p><span class="chip">Sample data</span></div>' +
       '<div class="cm-done cm-g">' + CL_DONE.map((d) => '<p><i class="cm-ok">' + TICK(20) + '</i>' + d[0] + '</p>').join('') + '</div>' +
       '<div class="cm-focus">' +
-        '<div class="cm-fh cm-fi"><p><b>MD-2048</b><small>Delivery change</small></p><span class="chip fill">Needs review</span></div>' +
+        '<div class="cm-fh cm-fi"><p><b>MD-2048</b><small>Delivery change</small></p></div>' +
         '<i class="cm-div cm-fi"></i>' +
         '<p class="cm-cust cm-fi">Westbrook Hospital</p><p class="cm-det cm-fi">40 infusion pumps · Friday, provisional</p>' +
         '<div class="cm-wf cm-fi"><span>Workflow</span><span>3 of 4 complete</span></div><div class="cm-segs cm-fi">' + segsM + '</div>' +
-        '<div class="cm-x"><i class="cm-xbar"></i><p class="cm-xt">New wing is not an approved delivery site</p><p class="close-need cm-xt"><i></i>Approval needed</p></div></div></div>';
+        '<div class="cm-x"><i class="cm-xbar"></i><p class="cm-xt">New wing is not an approved delivery site</p><span class="chip fill cm-xt">Needs review</span></div></div></div>';
     kit.stage.append(kit.h('<div class="ground">' + W.grid('close-grid') + '<div class="layer close-desk">' + frame + mobile +
       '<div class="close-old"><svg class="art close-art" viewBox="0 0 1920 1080">' + W.links('close') + '</svg>' + keys.map((k) => W.card('close-c', k)).join('') + W.record('close-rec') +
       '<div class="sheet close-flowbar"><div class="words" style="left:28px;top:12px;width:330px"><p class="c-title" style="font-size:28px">Delivery workflow</p></div><div class="words" style="right:28px;top:12px;align-items:flex-end"><p class="c-meta">3 of 4 complete</p></div>' +

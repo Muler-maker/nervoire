@@ -118,11 +118,14 @@
   color: var(--ink);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  box-shadow: var(--elev);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
-.cp-btn:hover { border-color: var(--slate); }
-.cp-btn--primary { background: var(--terracotta); border-color: var(--terracotta); color: var(--ink); }
-.cp-btn--primary:hover { background: color-mix(in srgb, var(--terracotta) 88%, var(--ink)); border-color: transparent; }
+.cp-btn:hover { border-color: var(--slate); box-shadow: var(--elev-hover); transform: var(--lift); }
+.cp-btn:active { box-shadow: var(--elev-press); transform: none; }
+.cp-btn--primary { background: var(--terracotta); border-color: var(--terracotta); color: var(--ink); box-shadow: var(--elev-fill); }
+.cp-btn--primary:hover { background: color-mix(in srgb, var(--terracotta) 92%, var(--ink)); border-color: transparent; box-shadow: var(--elev-fill-hover); }
+.cp-btn--primary:active { box-shadow: var(--elev-fill-press); }
 .cp-btn--small { min-height: 36px; padding: 0 14px; }
 .cp-btn--block { width: 100%; }
 .cp-link { all: unset; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--link); font-weight: 600; cursor: pointer; }
@@ -155,9 +158,11 @@
   background: color-mix(in srgb, var(--glacier) 70%, var(--porcelain));
   border: 1px solid color-mix(in srgb, var(--slate) 22%, transparent);
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  box-shadow: var(--elev);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
-.cp-quick button:hover { border-color: color-mix(in srgb, var(--slate) 50%, transparent); background: var(--glacier); }
+.cp-quick button:hover { border-color: color-mix(in srgb, var(--slate) 50%, transparent); background: var(--glacier); box-shadow: var(--elev-hover); transform: var(--lift); }
+.cp-quick button:active { box-shadow: var(--elev-press); transform: none; }
 .cp-quick svg { color: var(--slate); flex: none; margin-top: 1px; }
 .cp-quick svg:last-child { margin: auto 0 auto auto; color: var(--link); transition: transform 0.15s ease; }
 .cp-quick button:hover svg:last-child { transform: translateX(2px); }
@@ -207,7 +212,8 @@
 .cp-p-price { margin-top: 2px !important; font-size: 13px; color: var(--ink-soft); }
 .cp-p-list { text-decoration: line-through; }
 .cp-p-price b { color: var(--ink); font-size: 14px; }
-.cp-step { display: inline-flex; align-items: center; border: 1px solid var(--hair); border-radius: 8px; overflow: hidden; background: #fff; }
+.cp-step { display: inline-flex; align-items: center; border: 1px solid var(--hair); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: var(--elev); }
+.cp-step button:active { box-shadow: var(--elev-press); }
 .cp-step button { all: unset; width: 38px; height: 38px; display: grid; place-items: center; font-size: 18px; font-weight: 600; cursor: pointer; color: var(--ink); }
 .cp-step button:hover { background: var(--soft); }
 .cp-step input { width: 46px; height: 38px; border: 0; border-left: 1px solid var(--soft); border-right: 1px solid var(--soft); text-align: center; font: inherit; font-weight: 700; color: var(--ink); background: #fff; -moz-appearance: textfield; }
