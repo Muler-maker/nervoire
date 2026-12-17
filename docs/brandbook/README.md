@@ -26,3 +26,8 @@ One source of truth: user-approved chapter decisions; more recent approved decis
 
 
 **Approved geometry (2026-12-17): Sharp in structure. Softened in interaction.** Structural surfaces, navigation and product shells: 0 px; information panels: 0–2 px; buttons and inputs: 4 px; dropdowns, dialogs and popovers: 4–6 px. Use 2 px for compact rectangular status labels; circles only for functional signals, status dots and avatars. Prefer spacing, alignment and dividers to nested cards. Do not use pill controls by default. Accessibility and task needs take precedence.
+
+
+## Stage 06 detail
+- [Business artifact design language](06B-BUSINESS-ARTIFACTS.md): approved palette and direction, 2026-12-17.
+- [Motion and animation](06C-MOTION-REVIEW.md): proposal awaiting review.
