@@ -153,6 +153,8 @@ export function BusinessIntelligence() {
                   onChange={(e) => { stopCue(); setCost(Number(e.target.value)); }}
                 />
                 <span className="t4-track" aria-hidden="true" />
+                <span className="t4-ticks" aria-hidden="true">{Array.from({ length: Math.round(max - min) + 1 }, (_, i) => <i key={i} style={{ left: `${(i / Math.round(max - min)) * 100}%` }} />)}</span>
+                <span className="t4-run" aria-hidden="true" />
                 <span className="t4-thumb" aria-hidden="true" onAnimationEnd={(e) => { if (e.animationName === 't4-ring') setCue('done'); }} />
               </div>
               <div className="t4-ends" aria-hidden="true"><span>{money2(min)}</span><span>{money2(max)}</span></div>
