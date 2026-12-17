@@ -58,6 +58,8 @@
 /* First-view cue on "View order": it slowly moves between its resting and hover states, as if a pointer
    were resting on it, until the visitor's first interaction. No rings, no extra shapes. */
 .cp.is-hint [data-hint] { animation: cp-hint 2.4s ease-in-out infinite; }
+.cp.is-hint [data-hint] svg { animation: cp-arrow-nudge 2.4s ease-in-out infinite; }
+@keyframes cp-arrow-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 3px 0; } }
 @keyframes cp-hint {
   0%, 100% { background: var(--terracotta); box-shadow: var(--elev-fill); }
   50%      { background: color-mix(in srgb, var(--terracotta) 92%, var(--ink)); box-shadow: var(--elev-fill-hover); } /* colour and shadow only: the target itself never moves */

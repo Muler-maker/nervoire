@@ -124,8 +124,13 @@ function Workflow() {
 const rect = (el: Element) => el.getBoundingClientRect();
 const opacityOf = (el: Element) => parseFloat(getComputedStyle(el).opacity || '1');
 
+// The arrow invites the first switch; once the visitor has switched, it never comes back this visit
+let arrowCueSpent = false;
+
 export function Transformation() {
-  const [mode, setMode] = useState<Mode>('manual');
+  const [mode, setModeRaw] = useState<Mode>('manual');
+  const [cue, setCue] = useState(() => !arrowCueSpent);
+  const setMode = (m: Mode) => { arrowCueSpent = true; setCue(false); setModeRaw(m); };
   const canvas = useRef<HTMLDivElement>(null);
   const shownMode = useRef<Mode>('manual'); // the state currently on screen; animate only on a real change
   const workflow = mode === 'workflow';
@@ -201,7 +206,7 @@ export function Transformation() {
         <button
           type="button"
           role="switch"
-          className="t1-toggle"
+          className={`t1-toggle${cue ? ' is-cue' : ''}`}
           aria-checked={workflow}
           aria-label="Intelligent workflow"
           aria-describedby="t1-switch-desc"
