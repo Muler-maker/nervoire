@@ -79,3 +79,48 @@ export function priceQuantities(agreementId: string, qty: Record<string, number>
 
 /** €4,320.00 — always two decimals, for documents and order summaries. */
 export const money2 = (n: number) => eur(n, 2);
+
+/* ——— Commercial intelligence helpers (Transformation 04) ——— */
+
+/** Whole cents, so 80 × (40.50 − 29.25) is exactly 900 and never 899.9999. */
+const cents = (eurAmount: number) => Math.round(eurAmount * 100);
+
+function lineFigures(quantity: number, agreedPrice: number, unitCost: number) {
+  const value = quantity * cents(agreedPrice);
+  const profit = quantity * (cents(agreedPrice) - cents(unitCost));
+  return { quantity, agreedPrice, unitCost, value: value / 100, profit: profit / 100, margin: profit / value };
+}
+
+/**
+ * The IS-120 line of Northgate's open order MD-1187 against the previous completed IS-120 order under SA-24.
+ * Quantity and agreed price for MD-1187 come from the order and the agreement; only unit costs are new (extension).
+ * Previous figures are historical; current gross profit is an estimate (the order is open).
+ */
+export function is120Comparison() {
+  const h = master.commercialHistory;
+  const order = pricedOrder(h.currentOrder.orderId);
+  const line = order.lines.find((l) => l.sku === h.previousOrder.line.sku)!;
+  const previous = lineFigures(h.previousOrder.line.quantity, h.previousOrder.line.agreedPrice, h.previousOrder.line.unitCost);
+  const current = lineFigures(line.ordered, line.unitPrice, h.currentOrder.line.unitCost);
+  const change = (a: number, b: number) => (b - a) / a;
+  return {
+    sku: line.sku,
+    product: line.name,
+    orderId: order.id,
+    customer: order.customer,
+    agreement: order.agreement,
+    previous,
+    current,
+    valueChange: change(previous.value, current.value),
+    profitChange: change(previous.profit, current.profit),
+    scenario: h.scenario.costRange,
+  };
+}
+
+/** A hypothetical next order: same quantity and agreed price as MD-1187's line, only the unit cost varies. */
+export const scenarioLine = (quantity: number, agreedPrice: number, unitCost: number) => lineFigures(quantity, agreedPrice, unitCost);
+
+/** 37.0% — margins to one decimal. */
+export const pct1 = (r: number) => (Math.round(r * 1000) / 10).toFixed(1) + '%';
+/** +33% / −20% — relative changes, whole percent, with a true minus sign. */
+export const signedPct = (r: number) => (r >= 0 ? '+' : '−') + Math.round(Math.abs(r) * 100) + '%';

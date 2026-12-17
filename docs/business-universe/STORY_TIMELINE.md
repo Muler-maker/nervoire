@@ -48,10 +48,27 @@ Elena Fischer's view of Northgate Clinic's Customer Portal. Canonical data shown
 - **Visitor-generated records** (DEMO-n orders, REQ-DEMO-n requests) exist only in the visitor's browser session, are marked "Submitted — demo", never change MD-1187 and are not canonical events. Reset removes them.
 - **Not shown:** other customers' orders, internal CRM notes, Route 1 (an internal routing detail).
 
+## Transformation 04 — Business intelligence (website section; management view, same week)
+Management's commercial view of the IS-120 line of Northgate Clinic's open order MD-1187, compared with Northgate's previous completed IS-120 order under SA-24 (extension; no order ID and no calendar date, it simply happened earlier).
+
+| IS-120 line (EUR, excl. VAT) | Previous completed order | MD-1187 (open) |
+|---|---|---|
+| Quantity (packs) | 60 | 80 |
+| Agreed price per pack | 40.50 | 40.50 |
+| Unit procurement / assigned cost | 25.50 | 31.50 |
+| Line value | 2,430 | 3,240 (+33%) |
+| Line gross profit | 900 (historical) | 720 (estimated, −20%) |
+| Gross margin | 37.0% | 22.2% |
+
+- **Insight:** Northgate is ordering more infusion sets, but rising procurement costs are eroding profitability under the existing supply agreement.
+- **Sources shown:** Sales records · Procurement costs · SA-24 (synthetic records, not a live integration claim).
+- **Scenario (visitor-controlled, never canonical):** a hypothetical next order of 80 packs at €40.50; procurement cost from €25.50 to €31.50 in €0.25 steps. €29.25 restores the €900 benchmark (margin 27.8%, still below 37.0%). The suggested decision is to review supplier pricing or alternative sourcing and confirm feasibility; nothing is negotiated or approved.
+- **Unchanged:** MD-1187 is still open, stock reserved, delivery Monday; nothing is dispatched or delivered; Westbrook's site review stays open.
+
 ## Future perspectives (not built yet)
 1. **Operational efficiency** — built as Transformation 01.
 2. **Connected business systems** — e.g. ERP, CRM and logistics staying in step for MD-2048.
 3. **Digital customer experience** — e.g. Westbrook sees "Friday, provisional, site under review" in a customer portal.
-4. **Business intelligence** — e.g. Route 3 load combining, stock cover for BP-05.
+4. **Business intelligence** — built as Transformation 04 (Northgate IS-120 profitability).
 
 Candidate storylines: inventory replenishment (BP-05, PO-5512), purchase order approval (PO-5512), delivery optimisation (combine Route 3 Friday), customer self-service, service management (SA-17 annual maintenance), management reporting. Each new event must be added here with a time and its status.

@@ -35,6 +35,7 @@
 
 - **SA-24 — Northgate Clinic:** EUR, Net 30 days, 10% negotiated discount on PS-12 and IS-120 only, prices exclude VAT.
 - **List prices:** PS-12 €180.00 each · IS-120 €45.00 per 20-pack. **Agreed under SA-24:** PS-12 €162.00 · IS-120 €40.50.
+- **IS-120 procurement cost (extension, used in Transformation 04):** €25.50 per pack on Northgate's previous completed IS-120 order (historical) · €31.50 per pack estimated for the 80 packs reserved for MD-1187. The agreed selling price stays €40.50 under SA-24.
 - Northgate prefers Monday-morning deliveries (a preference, not a booked slot) and asks for product codes on delivery documents.
 
 ## Status labels

@@ -32,6 +32,9 @@ The same business and customers recur, but each demonstration tells a different 
 **Visitor-made records are never canonical.**
 Anything a visitor creates in an interactive demo (demo orders, requests) is temporary, clearly labelled as a demo, kept in the browser only and never changes established records.
 
+**Historical, estimated and hypothetical stay distinct.**
+Completed orders have historical figures; open orders have estimates; visitor scenarios are hypothetical and labelled as such. A scenario never changes a recorded or estimated value.
+
 ## Two levels
 - **At a glance:** the business benefit is obvious.
 - **Up close:** the details hold together as one coherent story.

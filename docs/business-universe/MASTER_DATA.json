@@ -27,7 +27,8 @@
       "status": "established",
       "seenIn": [
         "hero: Clarity dashboard (desktop)",
-        "transformation-02"
+        "transformation-02",
+        "transformation-04"
       ],
       "relationship": "Regular customer",
       "agreement": "SA-24",
@@ -363,7 +364,63 @@
     ],
     "status": "extension",
     "seenIn": [
-      "transformation-02"
+      "transformation-02",
+      "transformation-03",
+      "transformation-04"
     ]
+  },
+  "commercialHistory": {
+    "_about": "Synthetic extension for Transformation 04 (management's commercial view of Northgate Clinic). Compares the IS-120 line of MD-1187 with Northgate's previous completed IS-120 order under SA-24. Line values and gross profit are derived from these unit inputs, never stored. Simplified direct product cost only: no other costs, not net profit, not total order profit, not cash flow.",
+    "previousOrder": {
+      "label": "Previous completed order",
+      "id": null,
+      "idNote": "Deliberately has no order ID: the comparison needs only the line, and no new ID is invented.",
+      "customer": "northgate",
+      "agreement": "SA-24",
+      "period": "Earlier under SA-24; no calendar date is shown",
+      "state": "Completed (fictional)",
+      "line": {
+        "sku": "IS-120",
+        "quantity": 60,
+        "agreedPrice": 40.5,
+        "unitCost": 25.5,
+        "unitCostBasis": "historical direct procurement cost per pack"
+      },
+      "status": "extension",
+      "seenIn": [
+        "transformation-04"
+      ]
+    },
+    "currentOrder": {
+      "orderId": "MD-1187",
+      "state": "Open · stock reserved · not dispatched or delivered",
+      "line": {
+        "sku": "IS-120",
+        "unitCost": 31.5,
+        "unitCostBasis": "estimated assigned product cost of the 80 packs already reserved (synthetic estimate, not a supplier quote)"
+      },
+      "quantityAndPriceFrom": "orders[MD-1187].lines and pricing.agreed (80 packs at 40.50) — not duplicated here",
+      "profitState": "Estimated: MD-1187 is open, so its gross profit is not realised",
+      "status": "extension",
+      "seenIn": [
+        "transformation-04"
+      ]
+    },
+    "scenario": {
+      "label": "Hypothetical next Northgate order (visitor-controlled)",
+      "assumptions": "Same 80 packs, same SA-24 agreed price 40.50, only procurement cost varies; all else unchanged. Not a forecast that the order will happen or that a lower cost is achievable.",
+      "costRange": {
+        "min": 25.5,
+        "max": 31.5,
+        "step": 0.25,
+        "initial": 31.5
+      },
+      "benchmark": "Previous completed order's gross profit (derived)",
+      "canonical": false,
+      "status": "extension (interactive scenario; visitor inputs are never canonical)",
+      "seenIn": [
+        "transformation-04"
+      ]
+    }
   }
 }

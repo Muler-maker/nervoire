@@ -65,6 +65,7 @@ html { scroll-behavior: smooth; }
 /* T03 needs the full width: the portal is the evidence */
 .tf--t3 { display: block; margin-top: clamp(56px, 6vw, 96px); }
 .tf--t3 .tf-copy { position: static; max-width: 40rem; }
+.tf--t4 { margin-top: clamp(56px, 6vw, 96px); }
 .tf-title {
   margin: 16px 0 0;
   font-family: var(--font-display);

@@ -1,9 +1,10 @@
 import { Transformation } from './Transformation';
 import { ConnectedSystems } from './ConnectedSystems';
 import { CustomerPortal } from '../portal/CustomerPortal';
+import { BusinessIntelligence } from './BusinessIntelligence';
 import './WhatsPossible.css';
 
-/* Section 2 — What's possible. One business, seen from four angles; the first three are built. */
+/* Section 2 — What's possible. One business, seen from four angles. */
 export function WhatsPossible() {
   return (
     <section id="whats-possible" className="wp" aria-labelledby="wp-title" tabIndex={-1}>
@@ -45,6 +46,17 @@ export function WhatsPossible() {
             <p className="tf-lede">Give your customers direct access to the information and services they need, making every interaction simpler and more transparent.</p>
           </div>
           <CustomerPortal />
+        </article>
+
+        <article className="tf tf--t4" aria-labelledby="tf4-title">
+          <div className="tf-copy">
+            <p className="wp-label wp-label--quiet">04 — Business intelligence</p>
+            <h3 id="tf4-title" className="tf-title">See what needs your attention before it becomes a problem.</h3>
+            <p className="tf-lede">Turn everyday business information into actionable insights that help you anticipate risks, recognize opportunities and make better decisions.</p>
+          </div>
+          <div className="tf-demo">
+            <BusinessIntelligence />
+          </div>
         </article>
       </div>
     </section>

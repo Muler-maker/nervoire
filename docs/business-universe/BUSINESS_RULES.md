@@ -27,5 +27,12 @@ These rules keep every demonstration consistent. **All rules below are proposed*
 14. All prices and values exclude VAT unless stated otherwise.
 15. A customer's preferred delivery window is a preference; only the delivery day and route on the order are planned commitments.
 
+## Commercial intelligence (proposed, extension — Transformation 04)
+16. Line gross profit = quantity × (agreed price − unit cost); gross margin = line gross profit ÷ line value. Both are derived, never stored.
+17. Gross profit here is simplified direct product cost only. It is never called net profit, total order profit, cash flow or company performance.
+18. Profit on an open order is an *estimate*; only completed orders have historical (realised) figures. MD-1187 is open, so its gross profit is estimated.
+19. The cost assigned to reserved stock is not changed by a later supplier price. Scenarios about lower costs apply to a hypothetical *next* order only.
+20. Restoring absolute gross profit is not the same as restoring gross margin.
+
 ## The established outcome (do not change)
 The hero film ends with the site review **still outstanding**: the workflow is 3 of 4 complete and the order needs review. No demonstration may show the approval granted or the delivery confirmed unless a later, approved storyline adds it as a new, clearly dated event.
