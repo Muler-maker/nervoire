@@ -2,7 +2,7 @@
 
 /* ——— Invitation: quiet, editorial, subordinate to the headline ——— */
 .t3 { container: cpwrap / inline-size; margin-top: clamp(24px, 3vw, 36px); }
-.t3-invite { display: grid; gap: 4px; margin-bottom: 16px; }
+.t3-invite { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem); letter-spacing: -0.015em; line-height: 1.2; }
 .t3-k { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); }
 .t3-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); flex: none; }
 .t3-dot.is-pulsing::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--terracotta); animation: t3-pulse 2.4s ease-out infinite; }
@@ -20,7 +20,7 @@
   --err: #A2412A;
   display: grid;
   grid-template-columns: 216px minmax(0, 1fr);
-  min-height: 640px;
+  min-height: 560px;
   border-radius: 14px;
   overflow: clip; /* clip, not hidden, so the phone tab bar can stay sticky */
   background: var(--porcelain);
@@ -329,6 +329,9 @@
   .cp-steps li:nth-child(2)::before { display: none; }
 }
 @container cpwrap (max-width: 380px) {
+  /* five tabs at 360 px: allow two-line labels rather than letting them collide */
+  .cp-nav button { font-size: 11px; letter-spacing: -0.01em; line-height: 1.15; padding-inline: 0; }
+  .cp-nav-short { white-space: normal; }
   .cp-next-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 

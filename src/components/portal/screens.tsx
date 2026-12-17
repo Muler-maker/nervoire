@@ -71,10 +71,6 @@ export function Overview({ d }: P) {
           <div><p className="cp-k">Planned delivery</p><p className="cp-v">{MD.delivery}</p></div>
           <div><p className="cp-k">Your preferred window</p><p className="cp-v">Morning</p><p className="cp-hint">A preference, not a booked time slot</p></div>
         </div>
-        <ul className="cp-next-items">
-          <li><b>4</b> pump stands <span>PS-12</span></li>
-          <li><b>80 packs</b> of infusion sets <span>IS-120</span></li>
-        </ul>
         <button type="button" className="cp-btn cp-btn--primary" data-hint onClick={() => d({ type: 'go', screen: 'orders', order: MD.id })}>View order <Icon.arrow /></button>
       </section>
 
@@ -86,8 +82,6 @@ export function Overview({ d }: P) {
           <button type="button" onClick={() => d({ type: 'go', screen: 'requests' })}><Icon.requests /><span><b>Submit a request</b>Changes, deliveries, documents</span><Icon.arrow /></button>
         </div>
       </section>
-
-      <p className="cp-known"><b>Your agreement {AGREEMENT}:</b> 10% on pump stands and infusion sets · Net 30 days · prices excl. VAT. Delivery documents include product codes, as you asked.</p>
     </div>
   );
 }

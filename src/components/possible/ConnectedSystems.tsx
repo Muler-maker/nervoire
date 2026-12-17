@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { money, openOrders, pricedOrder } from '../../data/meridian';
 import { useLoopWhileVisible } from './useLoopWhileVisible';
 
@@ -29,6 +30,9 @@ export function ConnectedSystems() {
   const { ref, running, reduced, userPaused, togglePause } = useLoopWhileVisible<HTMLDivElement>(0.3);
   const o = pricedOrder('MD-1187');
   const selected = o.id;
+  const [open, setOpen] = useState(false);
+  const allReserved = o.lines.every((l) => l.reserved === l.ordered);
+  const others = openOrders.filter((r) => r.id !== selected);
 
   return (
     <div className={`t2 ${running ? 't2--live' : ''}`} ref={ref}>
@@ -38,7 +42,6 @@ export function ConnectedSystems() {
           <li key={s.key} className="t2-sys">
             <p className="t2-sys-name">{s.name}</p>
             <p className="t2-sys-what"><span className="t2-long">{s.what}</span><span className="t2-short">{s.short}</span></p>
-            <p className="t2-sys-detail">{s.detail}</p>
           </li>
         ))}
       </ul>
@@ -90,41 +93,53 @@ export function ConnectedSystems() {
           <div className="t2-detail">
             <div className="t2-d-top">
               <div>
-                <p className="t2-d-cust"><span className="t2-long">{o.customer}</span><span className="t2-short">{shortName[o.customer]} · {o.id}</span></p>
-                <p className="t2-d-meta"><span className="t2-long">{o.id} · </span>{o.contact}</p>
+                <p className="t2-d-cust">{o.customer}</p>
+                <p className="t2-d-meta">{o.id} · {o.contact} <span className="t2-st is-ok">{o.status}</span></p>
               </div>
               <div className="t2-d-value">
                 <p className="t2-d-net">{money(o.net)}</p>
                 <p className="t2-d-vat">Excl. VAT</p>
               </div>
             </div>
-            <p className="t2-terms">
-              <span><b>{o.agreement}</b></span>
-              <span className="t2-short">−{o.discountPercent}%</span>
-              <span>{o.paymentTerms}</span>
-            </p>
 
-            <table className="t2-lines">
-              <caption className="sr-only">Order lines for {o.id}, prices agreed under {o.agreement}, excluding VAT</caption>
-              <thead>
-                <tr><th scope="col">Product</th><th scope="col" className="t2-long-cell">Qty</th><th scope="col">Reserved</th><th scope="col"><span className="t2-long">Agreed unit price</span><span className="t2-short">Agreed price</span></th></tr>
-              </thead>
-              <tbody>
-                {o.lines.map((l) => (
-                  <tr key={l.sku}>
-                    <td><b>{l.sku}</b> · {l.sku === 'IS-120' ? <><span className="t2-long">Infusion sets (20-pack)</span><span className="t2-short">Infusion sets, 20-pk</span></> : l.name}</td>
-                    <td className="t2-long-cell">{l.ordered}</td>
-                    <td className={l.reserved === l.ordered ? 't2-full' : ''}>{l.reserved}/{l.ordered}</td>
-                    <td className="t2-price">{money(l.unitPrice)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="t2-disc t2-long-block"><span>Contractual discount · {o.agreement}</span><span>{o.discountPercent}% · −{money(o.discount)}</span></p>
+            {/* The high-signal summary: one line from each connected system */}
+            <dl className="t2-sum">
+              <div><dt>ERP</dt><dd><b>{allReserved ? 'All items reserved' : 'Partly reserved'}</b><span>{o.delivery} · {o.route}</span></dd></div>
+              <div><dt>CRM</dt><dd><b>Prefers {o.preference.toLowerCase()} delivery</b><span>{o.note.replace(/\.$/, '')}</span></dd></div>
+              <div><dt>Agreements</dt><dd><b>{o.agreement}</b><span>{o.discountPercent}% agreed discount · {o.paymentTerms}</span></dd></div>
+            </dl>
 
-            <div className="t2-foot">
-              <p className="t2-del"><b>{o.delivery} · {o.route}</b><span className="t2-long"> Preferred delivery: {o.preference}</span></p>
-              <p className="t2-note"><span className="t2-long">Customer note: </span>{o.note}</p>
+            <button type="button" className="t2-more" aria-expanded={open} aria-controls="t2-details" onClick={() => setOpen((v) => !v)}>
+              {open ? 'Hide order details' : 'Order details'}
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+            <div id="t2-details" className="t2-details" hidden={!open}>
+              <table className="t2-lines">
+                <caption className="sr-only">Order lines for {o.id}, prices agreed under {o.agreement}, excluding VAT</caption>
+                <thead>
+                  <tr><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Reserved</th><th scope="col">Agreed price</th></tr>
+                </thead>
+                <tbody>
+                  {o.lines.map((l) => (
+                    <tr key={l.sku}>
+                      <td><b>{l.sku}</b> · {l.sku === 'IS-120' ? 'Infusion sets (20-pack)' : l.name}</td>
+                      <td>{l.ordered}</td>
+                      <td className={l.reserved === l.ordered ? 't2-full' : ''}>{l.reserved}/{l.ordered}</td>
+                      <td className="t2-price">{money(l.unitPrice)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="t2-disc"><span>Contractual discount · {o.agreement}</span><span>{o.discountPercent}% · −{money(o.discount)}</span></p>
+              <p className="t2-disc"><span>Net order value</span><span>{money(o.net)} excl. VAT</span></p>
+              <div className="t2-others">
+                <p className="t2-note-k">Other open orders</p>
+                <ul>
+                  {others.map((r) => (
+                    <li key={r.id}><b>{r.id}</b> {r.customer} · {r.delivery} <span className={`t2-st is-${tone(r.status)}`}>{r.status}</span></li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

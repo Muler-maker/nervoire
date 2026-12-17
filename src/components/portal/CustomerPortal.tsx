@@ -63,11 +63,7 @@ export function CustomerPortal() {
 
   return (
     <div className="t3">
-      <div className="t3-invite">
-        <p className="t3-k"><i className={`t3-dot ${engaged ? '' : 'is-pulsing'}`} aria-hidden="true" />Interactive demonstration</p>
-        <p className="t3-say">Step into your customer’s shoes.</p>
-        <p className="t3-sub">Check a delivery, place an order or submit a request.</p>
-      </div>
+      <p className="t3-invite"><i className={`t3-dot ${engaged ? '' : 'is-pulsing'}`} aria-hidden="true" />Step into your customer’s shoes.</p>
 
       <div
         className={`cp${hinting ? ' is-hinting' : ''}`}

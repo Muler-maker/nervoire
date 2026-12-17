@@ -14,9 +14,9 @@ const PAIRS = ['mail', 'sheet', 'route', 'chat', 'contract'] as const;
 const DURATION = 1000;
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
-const CAPTIONS: Record<Mode, [string, string]> = {
-  manual: ['One request. Multiple manual tasks.', 'Your team must check stock, reschedule delivery, verify the contract and coordinate with logistics.'],
-  workflow: ['One request. One decision to make.', 'Routine work is handled automatically. Your team only needs to review the new delivery location.'],
+const CAPTIONS: Record<Mode, string> = {
+  manual: 'One request. Multiple manual tasks.',
+  workflow: 'One request. One decision to make.',
 };
 
 function Check() {
@@ -65,8 +65,6 @@ function ManualWork() {
             <tbody>
               <tr><td>IP-200</td><td>Infusion pump</td><td>52</td><td>0</td><td>52</td></tr>
               <tr><td>PS-12</td><td>Pump stand</td><td>18</td><td>4</td><td>14</td></tr>
-              <tr className="t1-extra"><td>VM-40</td><td>Vital signs monitor</td><td>9</td><td>2</td><td>7</td></tr>
-              <tr className="t1-extra"><td>SP-10</td><td>Syringe pump</td><td>14</td><td>0</td><td>14</td></tr>
             </tbody>
           </table>
         </article>
@@ -77,7 +75,6 @@ function ManualWork() {
           <p className="t1-doc-l">4.1 Main building, Dock B</p>
           <p className="t1-doc-l">4.2 Outpatient centre, Gate 2</p>
           <p className="t1-doc-l">Other sites require written approval.</p>
-          <div className="t1-doc-pair t1-doc-pair--lead"><p className="t1-doc-h">5. Lead time</p><p className="t1-doc-l">Standard delivery: 2 working days.</p></div>
         </article>
       </div>
     </div>
@@ -122,8 +119,6 @@ function Workflow() {
                 <p>Workflow · 3 of 4 complete</p>
                 <div className="t1-segs" aria-hidden="true"><i /><i /><i /><i className="is-open" /></div>
               </div>
-              <span className="t1-btn" aria-hidden="true">Review site</span>
-              <span className="sr-only">Illustrative review action, not interactive.</span>
             </div>
           </div>
         </div>
@@ -199,8 +194,6 @@ export function Transformation() {
 
   return (
     <div className="t1">
-      <h4 className="t1-name">Same request. Less manual work.</h4>
-
       <div className="t1-switch" role="group" aria-label="Compare working environments">
         <button type="button" className="t1-end" tabIndex={-1} aria-hidden="true" data-on={!workflow} onClick={() => setMode('manual')}>Manual work</button>
         <button
@@ -226,8 +219,7 @@ export function Transformation() {
       <div className="t1-say" aria-live="polite">
         {(Object.keys(CAPTIONS) as Mode[]).map((k) => (
           <div key={k} className={`t1-say-item ${k === mode ? 'is-on' : ''}`} aria-hidden={k !== mode}>
-            <p className="t1-say-h">{CAPTIONS[k][0]}</p>
-            <p className="t1-say-p">{CAPTIONS[k][1]}</p>
+            <p className="t1-say-h">{CAPTIONS[k]}</p>
           </div>
         ))}
       </div>

@@ -50,24 +50,52 @@ html { scroll-behavior: smooth; }
   text-wrap: pretty;
 }
 
-/* ——— Transformation 01 ——— */
+/* ——— Chapters ———
+   Every chapter opens on the same architectural rule: the numbered label, a fine slate line across the
+   full width, and a small terracotta endpoint (the Nervoire node). Space before the rule ends the previous
+   chapter; space after it starts the next. One continuous Porcelain ground throughout. */
 .tf {
   display: grid;
   grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
   column-gap: clamp(40px, 5vw, 96px);
   align-items: start;
-  margin-top: clamp(44px, 5vw, 80px);
-  padding-top: clamp(36px, 3.6vw, 56px);
-  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  margin-top: clamp(88px, 9vw, 152px);
 }
-.tf-copy { max-width: 30rem; padding-top: 2px; position: sticky; top: 32px; }
-.tf--t2 { margin-top: clamp(56px, 6vw, 96px); }
-/* T03 needs the full width: the portal is the evidence */
-.tf--t3 { display: block; margin-top: clamp(56px, 6vw, 96px); }
+.tf-chapter {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 clamp(32px, 3.4vw, 56px);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+  line-height: 1.4;
+}
+.tf-chapter span { flex: none; }
+.tf-chapter i { position: relative; flex: 1; height: 1px; background: color-mix(in srgb, var(--slate) 45%, var(--porcelain)); }
+.tf-chapter i::after { content: ''; position: absolute; right: 0; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; background: var(--terracotta); transform: rotate(45deg); }
+.tf-copy { max-width: 30rem; padding-top: 2px; }
+
+/* 02 mirrors 01: architecture on the left, words on the right (DOM order unchanged) */
+.tf--t2 { grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.74fr); }
+.tf--t2 .tf-copy { grid-column: 2; grid-row: 2; }
+.tf--t2 .tf-demo { grid-column: 1; grid-row: 2; }
+
+/* 03: intro above the full-width product */
+.tf--t3 { display: block; }
 .tf--t3 .tf-copy { position: static; max-width: 40rem; }
-.tf--t4 { margin-top: clamp(56px, 6vw, 96px); }
+
+/* 04: an editorial intro (headline left, copy right) above a wide decision view */
+.tf--t4 { grid-template-columns: minmax(0, 1fr); }
+.tf--t4 .tf-copy { position: static; max-width: none; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: clamp(40px, 5vw, 96px); align-items: end; }
+.tf--t4 .tf-title { max-width: 16em; }
+.tf--t4 .tf-lede { margin: 0 0 4px; max-width: 26em; }
+.tf--t4 .tf-demo { margin-top: clamp(28px, 3vw, 44px); }
 .tf-title {
-  margin: 16px 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.75rem, 1rem + 1.6vw, 2.625rem);
@@ -82,7 +110,7 @@ html { scroll-behavior: smooth; }
 .t1-name { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.005em; }
 
 /* The switch: an invitation, not a settings toggle */
-.t1-switch { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+.t1-switch { display: flex; align-items: center; gap: 4px; margin-top: 0; }
 .t1-end {
   all: unset;
   cursor: pointer;
@@ -356,10 +384,23 @@ html { scroll-behavior: smooth; }
 .t2-d-value { text-align: right; }
 .t2-d-net { font-size: 1.6em; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .t2-d-vat { margin-top: 0.15em !important; color: var(--slate); font-size: 0.85em; }
-.t2-terms { display: flex; flex-wrap: wrap; gap: 0.35em; margin-top: 0.6em !important; }
-.t2-terms span { padding: 0.1em 0.5em; border-radius: 0.3em; background: var(--soft); color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
-.t2-terms b { font-weight: 700; }
-.t2-lines { width: 100%; margin-top: 0.8em; border-collapse: collapse; }
+/* Summary: one high-signal line from each connected system */
+.t2-sum { margin: 0.75em 0 0; display: grid; gap: 0; }
+.t2-sum > div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 0.8em; padding: 0.5em 0; border-top: 1px solid var(--soft); }
+.t2-sum dt { padding-top: 0.12em; font-size: 0.78em; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
+.t2-sum dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.7em; }
+.t2-sum dd b { font-weight: 700; }
+.t2-sum dd span { color: var(--ink-soft); }
+.t2-d-meta .t2-st { margin-left: 0.35em; }
+
+/* Details: a real disclosure inside the workspace */
+.t2-more { all: unset; display: inline-flex; align-items: center; gap: 0.4em; min-height: 36px; margin-top: 0.35em; font-weight: 700; color: #3B6275; cursor: pointer; }
+.t2-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.t2-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+.t2-more[aria-expanded='true'] svg { transform: rotate(180deg); }
+.t2-details { padding-top: 0.2em; }
+.t2-details[hidden] { display: none; }
+.t2-lines { width: 100%; margin-top: 0.3em; border-collapse: collapse; }
 .t2-lines th { padding: 0 0.5em 0.4em; text-align: right; font-size: 0.82em; font-weight: 700; color: var(--slate); border-bottom: 1px solid var(--soft); white-space: nowrap; }
 .t2-lines td { padding: 0.5em; text-align: right; border-bottom: 1px solid var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .t2-lines th:first-child, .t2-lines td:first-child { padding-left: 0; text-align: left; white-space: normal; }
@@ -367,13 +408,14 @@ html { scroll-behavior: smooth; }
 .t2-lines td b { font-weight: 700; }
 .t2-lines td.t2-full { color: var(--ok); font-weight: 500; }
 .t2-lines td.t2-price { font-weight: 700; }
-.t2-disc { display: flex; justify-content: space-between; padding: 0.5em 0; border-bottom: 1px solid var(--soft); color: var(--ink-soft); }
-.t2-disc span:last-child { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-.t2-foot { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 1.2em; margin-top: 0.8em; }
-.t2-del b { font-weight: 700; display: block; }
-.t2-del .t2-long { color: var(--slate); }
-.t2-note { color: var(--ink); padding-left: 1.2em; border-left: 1px solid var(--soft); }
-.t2-note .t2-long { display: block; color: var(--slate); }
+.t2-disc { display: flex; justify-content: space-between; gap: 1em; padding: 0.5em 0; border-bottom: 1px solid var(--soft); color: var(--ink-soft); }
+.t2-disc span:last-child { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.t2-note { padding: 0.5em 0; border-bottom: 1px solid var(--soft); }
+.t2-others { display: none; margin-top: 0.7em; } /* shown only where the order list is hidden (narrow) */
+.t2-note-k { font-size: 0.8em; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
+.t2-others ul { list-style: none; margin: 0.3em 0 0; padding: 0; display: grid; gap: 0.2em; color: var(--ink-soft); }
+.t2-others b { color: var(--ink); font-weight: 700; margin-right: 0.3em; }
+.t2-others .t2-st { margin-left: 0.3em; }
 
 .t2-under { position: relative; display: flex; align-items: center; justify-content: center; margin-top: 10px; min-height: 32px; }
 .t2-k--under { color: color-mix(in srgb, var(--slate) 85%, var(--ink)); }
@@ -395,7 +437,6 @@ html { scroll-behavior: smooth; }
 .t2-pause::before { content: ''; position: absolute; inset: -6px; } /* 44 px touch area */
 .t2-pause:hover { color: var(--ink); border-color: var(--slate); }
 .t2-pause:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.t2-cap { margin: 16px 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.5rem); line-height: 1.2; letter-spacing: -0.015em; }
 
 /* The recurring flow. Every part shares one cycle, so they stay in step; all paused unless .t2--live. */
 .t2-sigs path { animation: t2-sig var(--cycle) linear infinite paused; }
@@ -435,7 +476,9 @@ html { scroll-behavior: smooth; }
 
 /* ——— Narrow: the same three-to-one architecture, composed for the phone ——— */
 @container (max-width: 520px) {
-  .t2-long, .t2-long-cell, .t2-long-block, .t2-sys-detail { display: none !important; }
+  .t2-long { display: none !important; }
+  .t2-list { display: none; } /* the workspace opens on the selected order; other orders sit under Order details */
+  .t2-others { display: block; }
   .t2-short { display: inline; }
   .t2-systems, .t2-ws { font-size: 13px; }
   .t2-sys-name { padding: 0.35em 0.6em; font-size: 0.8em; }
@@ -465,13 +508,9 @@ html { scroll-behavior: smooth; }
   .t2-d-cust { font-size: 1.08em; }
   .t2-d-net { font-size: 1.35em; }
   .t2-d-vat { font-size: 0.82em; }
-  .t2-terms { margin-top: 0.45em !important; }
-  .t2-lines { margin-top: 0.55em; }
+  .t2-sum > div { grid-template-columns: minmax(0, 1fr); gap: 0.1em; }
   .t2-lines th { font-size: 0.8em; padding: 0 0.3em 0.3em; }
   .t2-lines td { padding: 0.4em 0.3em; }
-  .t2-foot { display: block; margin-top: 0.5em; }
-  .t2-del b { display: inline; }
-  .t2-note { margin-top: 0.1em !important; padding-left: 0; border-left: 0; }
   .t2-under { margin-top: 8px; }
 }
 @container (max-width: 340px) {
@@ -481,8 +520,12 @@ html { scroll-behavior: smooth; }
 
 /* ——— Tablet and phone: stacked, words first ——— */
 @media (max-width: 1023px) {
-  .tf { grid-template-columns: minmax(0, 1fr); row-gap: clamp(28px, 5vw, 44px); }
+  .tf, .tf--t2 { grid-template-columns: minmax(0, 1fr); row-gap: clamp(24px, 4vw, 36px); }
   .tf-copy { max-width: 36rem; position: static; }
+  .tf--t2 .tf-copy, .tf--t2 .tf-demo { grid-column: 1; grid-row: auto; }
+  .tf--t4 .tf-copy { display: block; max-width: 36rem; }
+  .tf--t4 .tf-lede { margin-top: 18px; }
+  .tf--t4 .tf-demo { margin-top: 0; }
 }
 @media (max-width: 640px) {
   .t1-switch { gap: 0; }
@@ -492,8 +535,8 @@ html { scroll-behavior: smooth; }
   .t1-toggle[aria-checked='true'] .t1-thumb { transform: translateX(30px); }
   .wp-inner { padding-top: 36px; padding-bottom: 64px; }
   .wp-title { margin-top: 14px; }
-  .tf { margin-top: 36px; padding-top: 32px; }
-  .tf-title { margin-top: 12px; }
+  .tf { margin-top: 72px; }
+  .tf-chapter { margin-bottom: 24px; gap: 12px; font-size: 0.6875rem; }
   .tf-lede { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {

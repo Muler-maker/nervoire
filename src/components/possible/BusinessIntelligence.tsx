@@ -93,10 +93,12 @@ export function BusinessIntelligence() {
           </div>
         </header>
 
+        <div className="t4-body">
+        <div className="t4-evidence">
         {/* 1 · Surprise */}
         <section className="t4-block t4-surprise" aria-labelledby="t4-msg">
           <h4 id="t4-msg" className="t4-msg">More sales. Less profit.</h4>
-          <p className="t4-scope">IS-120 order line, excl. VAT: previous completed order vs open order {data.orderId}. Its gross profit is an estimate, not a realised result.</p>
+          <p className="t4-scope">IS-120 order line only, excl. VAT. {data.orderId} is open, so its gross profit is an estimate, not a realised result.</p>
           <div className="t4-modules">
             <figure className="t4-mod">
               <figcaption>
@@ -129,27 +131,20 @@ export function BusinessIntelligence() {
 
         {/* 2 · Understanding */}
         <section className="t4-block t4-cause" aria-label="Why it is happening">
-          <table className="t4-why">
-            <caption className="t4-sr">Per pack, previous order compared with {data.orderId}</caption>
-            <thead className="t4-sr"><tr><th scope="col">Per pack</th><th scope="col">Previous order</th><th scope="col">{data.orderId}</th><th scope="col">Change</th></tr></thead>
-            <tbody>
-              <tr>
-                <th scope="row">Agreed selling price</th>
-                <td>{money2(prev.agreedPrice)}</td>
-                <td><span className="t4-to" aria-hidden="true">→</span>{money2(cur.agreedPrice)}</td>
-                <td className="t4-flat">Unchanged</td>
-              </tr>
-              <tr className="t4-why-hit">
-                <th scope="row">Procurement cost</th>
-                <td>{money2(prev.unitCost)}</td>
-                <td><span className="t4-to" aria-hidden="true">→</span>{money2(cur.unitCost)} <em>est.</em></td>
-                <td className="t4-rise"><span><Arrow dir="up" />+{money2(cur.unitCost - prev.unitCost)}</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <dl className="t4-why">
+            <div>
+              <dt>Agreed price per pack</dt>
+              <dd><b>{money2(cur.agreedPrice)}</b> <span className="t4-flat">unchanged</span></dd>
+            </div>
+            <div className="t4-why-hit">
+              <dt>Procurement cost per pack</dt>
+              <dd>{money2(prev.unitCost)} <span className="t4-to" aria-label="to">→</span> <b>{money2(cur.unitCost)}</b> <em>est.</em> <span className="t4-rise"><Arrow dir="up" />+{money2(cur.unitCost - prev.unitCost)}</span></dd>
+            </div>
+          </dl>
           <p className="t4-insight">Northgate is ordering more infusion sets, but rising procurement costs are eroding profitability under the existing supply agreement.</p>
-          <p className="t4-sources"><span>Sales records</span><span>Procurement costs</span><span>{data.agreement}</span></p>
+          <p className="t4-sources">Sources: Sales records · Procurement costs · {data.agreement}</p>
         </section>
+        </div>
 
         {/* 3 · Action */}
         <section className="t4-block t4-act" aria-labelledby="t4-ask">
@@ -235,6 +230,7 @@ export function BusinessIntelligence() {
           )}
 
         </section>
+        </div>
       </div>
       <p className="t1-note">Illustrative scenario · Synthetic data</p>
     </div>
