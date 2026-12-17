@@ -20,12 +20,12 @@ const targetMargin = scenarioLine(cur.quantity, cur.agreedPrice, targetCost).mar
 
 type Status = 'below' | 'reached' | 'exceeded';
 
-function Bars({ rows, scale }: { rows: { label: string; note?: string; value: number; tone: string }[]; scale: number }) {
+function Bars({ rows, scale }: { rows: { label: string; short?: string; note?: string; value: number; tone: string }[]; scale: number }) {
   return (
     <ul className="t4-bars">
       {rows.map((r) => (
         <li key={r.label} className={`t4-bar t4-bar--${r.tone}`}>
-          <span className="t4-bar-label">{r.label}{r.note && <em><span className="t4-sep"> · </span>{r.note}</em>}</span>
+          <span className="t4-bar-label">{r.short ? <><span className="t4-long">{r.label}</span><span className="t4-short">{r.short}</span></> : r.label}{r.note && <em> · {r.note}</em>}</span>
           <span className="t4-bar-value">{money(r.value)}</span>
           <span className="t4-bar-track" aria-hidden="true"><span style={{ width: `${(r.value / scale) * 100}%` }} /></span>
         </li>
@@ -88,17 +88,18 @@ export function BusinessIntelligence() {
         <header className="t4-head">
           <p className="t4-kicker">Commercial intelligence</p>
           <div className="t4-head-row">
-            <p className="t4-who"><b>{data.customer}</b><span>{data.orderId} · Agreement {data.agreement}</span></p>
+            <p className="t4-who"><b>{data.customer}</b><span>{data.orderId} · <span className="t4-long">Agreement </span>{data.agreement}</span></p>
             <p className="t4-sku"><b>{data.sku}</b> · Infusion sets (20-pack)</p>
           </div>
         </header>
 
+        {/* Reading order (and the phone layout): problem → cause → decision → supporting detail.
+            On wide frames the grid places the evidence left and the decision right. */}
         <div className="t4-body">
-        <div className="t4-evidence">
         {/* 1 · Surprise */}
         <section className="t4-block t4-surprise" aria-labelledby="t4-msg">
-          <h4 id="t4-msg" className="t4-msg">More sales. Less profit.</h4>
-          <p className="t4-scope">IS-120 order line only, excl. VAT. {data.orderId} is open, so its gross profit is an estimate, not a realised result.</p>
+          <h4 id="t4-msg" className="t4-msg">Higher order value. Lower estimated profit.</h4>
+          <p className="t4-scope">IS-120 order line only, excl. VAT. {data.orderId} is open: its gross profit is estimated, not realised.</p>
           <div className="t4-modules">
             <figure className="t4-mod">
               <figcaption>
@@ -108,21 +109,21 @@ export function BusinessIntelligence() {
               <Bars
                 scale={Math.max(prev.value, cur.value)}
                 rows={[
-                  { label: 'Previous order', value: prev.value, tone: 'prev' },
+                  { label: 'Previous order', short: 'Previous', value: prev.value, tone: 'prev' },
                   { label: data.orderId, value: cur.value, tone: 'value' },
                 ]}
               />
             </figure>
             <figure className="t4-mod">
               <figcaption>
-                <span className="t4-mod-name">Gross profit</span>
+                <span className="t4-mod-name">Estimated gross profit</span>
                 <span className="t4-delta t4-delta--down"><Arrow dir="down" />{signedPct(data.profitChange)}</span>
               </figcaption>
               <Bars
                 scale={Math.max(prev.profit, cur.profit)}
                 rows={[
-                  { label: 'Previous order', note: 'historical', value: prev.profit, tone: 'prev' },
-                  { label: data.orderId, note: 'estimated', value: cur.profit, tone: 'profit' },
+                  { label: 'Previous order', short: 'Previous', note: 'historical', value: prev.profit, tone: 'prev' },
+                  { label: data.orderId, note: 'est.', value: cur.profit, tone: 'profit' },
                 ]}
               />
             </figure>
@@ -130,7 +131,7 @@ export function BusinessIntelligence() {
         </section>
 
         {/* 2 · Understanding */}
-        <section className="t4-block t4-cause" aria-label="Why it is happening">
+        <section className="t4-block t4-cause" aria-label="Why">
           <dl className="t4-why">
             <div>
               <dt>Agreed price per pack</dt>
@@ -141,13 +142,11 @@ export function BusinessIntelligence() {
               <dd>{money2(prev.unitCost)} <span className="t4-to" aria-label="to">→</span> <b>{money2(cur.unitCost)}</b> <em>est.</em> <span className="t4-rise"><Arrow dir="up" />+{money2(cur.unitCost - prev.unitCost)}</span></dd>
             </div>
           </dl>
-          <p className="t4-insight">Northgate is ordering more infusion sets, but rising procurement costs are eroding profitability under the existing supply agreement.</p>
-          <p className="t4-sources">Sources: Sales records · Procurement costs · {data.agreement}</p>
         </section>
-        </div>
 
         {/* 3 · Action */}
         <section className="t4-block t4-act" aria-labelledby="t4-ask">
+          <button type="button" className="t4-reset" disabled={!changed} onClick={() => { stopCue(); setCost(initial); }}>Reset</button>
           <div className="t4-invite">
             <h4 id="t4-ask" className="t4-ask">Can you recover the lost profit?</h4>
             <p className="t4-do">
@@ -184,10 +183,7 @@ export function BusinessIntelligence() {
                 <span className="t4-thumb" aria-hidden="true" onAnimationEnd={(e) => { if (e.animationName === 't4-ring') stopCue(); }} />
               </div>
               <div className="t4-ends" aria-hidden="true"><span>{money2(min)}</span><span>{money2(max)}</span></div>
-              <div className="t4-scn-row">
-                <p id="t4-scn" className="t4-scn"><span className="t4-tag">Hypothetical</span> Next order · {cur.quantity} packs at {money2(cur.agreedPrice)} · line value {money(s.value)}</p>
-                <button type="button" className="t4-reset" disabled={!changed} onClick={() => { stopCue(); setCost(initial); }}>Reset</button>
-              </div>
+              <p id="t4-scn" className="t4-scn"><span className="t4-tag">Hypothetical</span> Next order · {cur.quantity} packs at {money2(cur.agreedPrice)} · line value {money(s.value)}</p>
             </div>
 
             <div className="t4-out">
@@ -215,10 +211,8 @@ export function BusinessIntelligence() {
             </div>
           </div>
 
-          {/* Last in the frame: revealing the conclusion moves nothing above it, including the slider in use */}
-          {status === 'below' ? (
-            <p className="t4-hint">Projected figures respond to the slider. The recorded and estimated figures above stay as they are.</p>
-          ) : (
+          {/* Revealed under the slider: nothing above it moves, including the slider in use */}
+          {status !== 'below' && (
             <div className="t4-conclusion">
               <p className="t4-c-main">A cost of {money2(targetCost)} per pack would restore the previous order’s gross profit without changing Northgate’s agreed price.</p>
               <p className="t4-c-note">
@@ -229,6 +223,12 @@ export function BusinessIntelligence() {
             </div>
           )}
 
+        </section>
+
+        {/* Supporting detail: the full insight and where the figures come from */}
+        <section className="t4-block t4-more" aria-label="Insight and sources">
+          <p className="t4-insight">Northgate is ordering more infusion sets, but rising procurement costs are eroding profitability under the existing supply agreement.</p>
+          <p className="t4-sources">Sources: Sales records · Procurement costs · {data.agreement}</p>
         </section>
         </div>
       </div>

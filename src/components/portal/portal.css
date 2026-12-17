@@ -5,8 +5,6 @@
 .t3-invite { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem); letter-spacing: -0.015em; line-height: 1.2; }
 .t3-k { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); }
 .t3-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); flex: none; }
-.t3-dot.is-pulsing::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--terracotta); animation: t3-pulse 2.4s ease-out infinite; }
-@keyframes t3-pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .t3-say { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem); letter-spacing: -0.015em; line-height: 1.2; }
 .t3-sub { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
 
@@ -57,24 +55,21 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .cp-nav button:hover { background: rgba(220, 232, 236, 0.07); color: #fff; }
-/* First-view cue: a soft terracotta outline breathing out from the "View order" button until the first interaction */
-.cp [data-hint] { position: relative; }
-.cp.is-hinting [data-hint]::after {
+/* First-view cue on the active Overview tab: three soft terracotta rings, then it settles */
+.cp-nav button { position: relative; }
+.cp-nav button.is-hint::after, .cp-nav button.is-hint-static::after {
   content: '';
   position: absolute;
   inset: -2px;
-  /* a pale terracotta: the button itself is terracotta on a slate panel, so a lighter ring is what stays readable */
-  border: 1.5px solid color-mix(in srgb, var(--terracotta) 55%, var(--porcelain));
+  border: 1.5px solid color-mix(in srgb, var(--terracotta) 70%, var(--glacier));
   border-radius: 10px;
   pointer-events: none;
-  opacity: 0;
-  animation: cp-hint 2.6s cubic-bezier(0.3, 0.5, 0.4, 1) infinite;
 }
-/* a thin ring that breathes outward and dissolves, with a rest between breaths, until the first interaction */
+.cp-nav button.is-hint::after { opacity: 0; animation: cp-hint 2s cubic-bezier(0.3, 0.5, 0.4, 1) 3; }
 @keyframes cp-hint {
-  0%   { inset: -2px; opacity: 0.85; border-radius: 10px; }
-  60%  { inset: -9px; opacity: 0; border-radius: 15px; }
-  100% { inset: -9px; opacity: 0; border-radius: 15px; }
+  0%   { inset: -2px; opacity: 0.9; border-radius: 10px; }
+  65%  { inset: -8px; opacity: 0; border-radius: 14px; }
+  100% { inset: -8px; opacity: 0; border-radius: 14px; }
 }
 .cp-nav button[aria-current='page'] { background: rgba(220, 232, 236, 0.13); color: #fff; box-shadow: inset 3px 0 0 var(--terracotta); }
 .cp-nav button[aria-current='page'] svg { color: var(--terracotta); }
@@ -153,7 +148,7 @@
   min-height: 44px;
   box-sizing: border-box;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 11px;
   padding: 14px;
   border-radius: 10px;
@@ -336,8 +331,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .t3-dot.is-pulsing::after { animation: none; display: none; }
-  .cp.is-hinting [data-hint]::after { animation: none; display: none; }
   .cp-main-in, .cp-paper { animation: none; }
   .cp-nav button, .cp-quick svg:last-child, .cp-btn, .cp-quick button { transition: none; }
 }

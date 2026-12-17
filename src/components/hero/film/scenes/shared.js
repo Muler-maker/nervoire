@@ -50,34 +50,28 @@ Object.assign(W, {
       // An earlier email, read but not yet answered: the reason for "Call Westbrook back".
       b = '<rect width="' + w + '" height="56" style="fill:var(--glacier)"/><circle cx="30" cy="28" r="15" style="fill:var(--second)"/>' + T(30, 33, 'DO', { s: 12, wt: 700, c: 'var(--ground)', end: false }).replace('x="30"', 'x="21"') +
         T(56, 25, 'Daniel Okafor', { s: 15, wt: 700 }) + T(56, 44, 'Westbrook Hospital · Procurement', { s: 12.5, c: 'var(--main)' }) + T(w - 18, 25, 'Yesterday 16:20', { s: 12.5, c: 'var(--main)', end: true }) +
-        T(24, 86, 'Re: Infusion set pricing for 2027', { s: 15, wt: 700 }) +
-        T(24, 114, 'Hi, could you call me back about the', { s: 13.5, wt: 400 }) + T(24, 136, 'IS-120 infusion set pricing? I am in the', { s: 13.5, wt: 400 }) + T(24, 158, 'office until 17:00. Thanks, Daniel', { s: 13.5, wt: 400 }) +
+        T(24, 96, 'Re: Infusion set pricing', { s: 22, wt: 700 }) +
+        T(24, 134, 'Could you call me back?', { s: 20, wt: 400 }) +
         '<rect x="24" y="' + (h - 46) + '" width="84" height="28" rx="5" style="fill:var(--second)"/>' + T(66, h - 27, 'Reply', { s: 13, wt: 500, c: 'var(--ground)' }).replace('x="66"', 'x="49"');
     } else if (d.k === 'note') {
       // A working note from earlier this morning.
       b = '<rect x="' + (w / 2 - 42) + '" y="0" width="84" height="18" style="fill:var(--glacier)"/>' +
         T(24, 56, 'Today', { s: 21, wt: 700, rot: -1.5 }) +
-        T(24, 104, 'Review PO-5512', { s: 20, rot: -1 }) + T(24, 146, 'Follow up INV-207', { s: 20, rot: 0.6 }) + T(24, 188, 'Confirm MD-0932 Fri', { s: 20, rot: -0.8 }) +
-        '<ellipse cx="102" cy="97" rx="94" ry="25" transform="rotate(-4 102 97)" style="fill:none;stroke:var(--accent);stroke-width:3"/>';
+        T(24, 112, 'Review PO-5512', { s: 24, rot: -1 }) + T(24, 168, 'Confirm MD-0932 Fri', { s: 24, rot: -0.8 });
     } else if (d.k === 'sheet') {
       // Stock levels at the start of the day: nothing yet reserved for MD-2048.
-      const cols = [[14, 'SKU'], [96, 'Product'], [330, 'In stock', 1], [404, 'Reserved', 1], [470, 'Available', 1]];
-      const rows = [['IP-200', 'Infusion pump', '52', '0', '52'], ['PS-12', 'Pump stand', '18', '4', '14'], ['VM-40', 'Vital signs monitor', '9', '2', '7'],
-        ['SP-10', 'Syringe pump', '14', '0', '14'], ['IS-120', 'Infusion set, 20 pk', '260', '80', '180'], ['BP-05', 'Battery pack', '6', '6', '0']];
-      b = '<rect width="' + w + '" height="40" style="fill:var(--main)"/>' + cols.map((c) => T(c[0], 26, c[1], { s: 13.5, wt: 700, c: 'var(--ground)', end: c[2] })).join('');
-      b += '<rect x="408" y="41" width="' + (w - 409) + '" height="38" style="fill:var(--note)"/>';
-      rows.forEach((r, i) => { const y = 40 + i * 40 + 26;
-        b += T(14, y, r[0], { s: 14, wt: 700 }) + T(96, y, r[1], { s: 14, wt: 400 }) + [2, 3, 4].map((k) => T(cols[k][0], y, r[k], { s: 14, wt: k === 4 ? 700 : 400, end: 1, c: r[k] === '0' && k === 4 ? 'var(--accent)' : 'var(--second)' })).join(''); });
-      for (let r = 1; r < 7; r++) b += '<path d="M0 ' + (40 + r * 40) + 'H' + w + '" style="stroke:var(--hair);stroke-width:1"/>';
-      [86, 262, 338, 408].forEach((x) => { b += '<path d="M' + x + ' 40V' + h + '" style="stroke:var(--hair);stroke-width:1"/>'; });
+      const cols = [[18, 'SKU'], [128, 'Product'], [w - 18, 'In stock', 1]];
+      const rows = [['IP-200', 'Infusion pump', '52'], ['PS-12', 'Pump stand', '18'], ['SP-10', 'Syringe pump', '14']];
+      b = '<rect width="' + w + '" height="52" style="fill:var(--main)"/>' + cols.map((c) => T(c[0], 34, c[1], { s: 20, wt: 700, c: 'var(--ground)', end: c[2] })).join('');
+      rows.forEach((r, i) => { const y = 52 + i * 76 + 48;
+        b += T(18, y, r[0], { s: 22, wt: 700 }) + T(128, y, r[1], { s: 22, wt: 400 }) + T(w - 18, y, r[2], { s: 22, wt: 400, end: 1 }); });
+      for (let r = 1; r < 3; r++) b += '<path d="M0 ' + (52 + r * 76) + 'H' + w + '" style="stroke:var(--hair);stroke-width:1.5"/>';
     } else if (d.k === 'doc') {
       // The page of the supply agreement that will matter later: where deliveries may go.
-      b = T(28, 46, 'Supply agreement', { s: 20, wt: 700 }) + T(28, 70, 'SA-17 · Westbrook Hospital', { s: 13.5, c: 'var(--main)' }) +
-        '<path d="M28 88H' + (w - 28) + '" style="stroke:var(--hair);stroke-width:1.5"/>' +
-        T(28, 116, '4  Delivery sites', { s: 14.5, wt: 700 }) + T(28, 142, '4.1  Main building, Dock B', { s: 13, wt: 400 }) + T(28, 164, '4.2  Outpatient centre, Gate 2', { s: 13, wt: 400 }) +
-        '<rect x="22" y="178" width="' + (w - 44) + '" height="28" rx="3" style="fill:color-mix(in srgb, var(--accent) 30%, var(--ground))"/>' + T(28, 197, 'Other sites need written approval.', { s: 13, wt: 500 }) +
-        T(28, 240, '5  Lead time', { s: 14.5, wt: 700 }) + T(28, 266, 'Standard delivery: 2 working days', { s: 13, wt: 400 }) +
-        T(28, 308, '6  Technical service', { s: 14.5, wt: 700 }) + T(28, 334, 'Installation and annual maintenance', { s: 13, wt: 400 }) +
+      b = T(28, 54, 'Supply agreement', { s: 26, wt: 700 }) + T(28, 88, 'SA-17 · Westbrook', { s: 19, c: 'var(--main)' }) +
+        '<path d="M28 112H' + (w - 28) + '" style="stroke:var(--hair);stroke-width:1.5"/>' +
+        T(28, 156, '4  Delivery sites', { s: 21, wt: 700 }) + T(28, 196, 'Main building, Dock B', { s: 19, wt: 400 }) + T(28, 232, 'Outpatient centre, Gate 2', { s: 19, wt: 400 }) +
+        T(28, 284, 'Other sites need', { s: 19, wt: 400 }) + T(28, 312, 'written approval.', { s: 19, wt: 400 }) +
         '<path d="M' + (w - 36) + ' 0V36H' + w + '" style="fill:var(--glacier)"/>';
     }
     return '<svg class="lay" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' + b + '</svg>';

@@ -59,7 +59,7 @@ const demoPriced = (o: DemoOrder) => priceQuantities(AGREEMENT, o.qty);
 export function Overview({ d }: P) {
   return (
     <div className="cp-screen">
-      <Heading sub={<>Northgate Clinic · Agreement {AGREEMENT} · Net 30</>}>Welcome, Elena.</Heading>
+      <Heading sub={<>Northgate Clinic · Agreement {AGREEMENT}</>}>Welcome, Elena.</Heading>
 
       <section className="cp-next" aria-labelledby="cp-next-h">
         <div className="cp-next-top">
@@ -71,15 +71,15 @@ export function Overview({ d }: P) {
           <div><p className="cp-k">Planned delivery</p><p className="cp-v">{MD.delivery}</p></div>
           <div><p className="cp-k">Your preferred window</p><p className="cp-v">Morning</p><p className="cp-hint">A preference, not a booked time slot</p></div>
         </div>
-        <button type="button" className="cp-btn cp-btn--primary" data-hint onClick={() => d({ type: 'go', screen: 'orders', order: MD.id })}>View order <Icon.arrow /></button>
+        <button type="button" className="cp-btn cp-btn--primary" onClick={() => d({ type: 'go', screen: 'orders', order: MD.id })}>View order <Icon.arrow /></button>
       </section>
 
       <section aria-labelledby="cp-quick-h">
         <p className="cp-eyebrow cp-eyebrow--dark" id="cp-quick-h">Quick actions</p>
         <div className="cp-quick">
-          <button type="button" onClick={() => d({ type: 'go', screen: 'new' })}><Icon.new /><span><b>Place a new order</b>Your {AGREEMENT} prices applied</span><Icon.arrow /></button>
-          <button type="button" onClick={() => d({ type: 'go', screen: 'documents' })}><Icon.documents /><span><b>Access documents</b>Agreement and order records</span><Icon.arrow /></button>
-          <button type="button" onClick={() => d({ type: 'go', screen: 'requests' })}><Icon.requests /><span><b>Submit a request</b>Changes, deliveries, documents</span><Icon.arrow /></button>
+          <button type="button" onClick={() => d({ type: 'go', screen: 'new' })}><Icon.new /><span><b>Place a new order</b></span><Icon.arrow /></button>
+          <button type="button" onClick={() => d({ type: 'go', screen: 'documents' })}><Icon.documents /><span><b>Access documents</b></span><Icon.arrow /></button>
+          <button type="button" onClick={() => d({ type: 'go', screen: 'requests' })}><Icon.requests /><span><b>Submit a request</b></span><Icon.arrow /></button>
         </div>
       </section>
     </div>

@@ -16,8 +16,6 @@ const SYSTEMS = [
   { key: 'agr', name: 'Agreements', what: 'Commercial commitments', detail: 'Pricing · Discounts · Terms', short: 'Prices & terms' },
 ];
 
-const shortName: Record<string, string> = { 'Westbrook Hospital': 'Westbrook', 'Northgate Clinic': 'Northgate', 'Brookfield Labs': 'Brookfield' };
-const shortDelivery = (d: string) => d.replace('Friday, provisional', 'Fri · provisional');
 const tone = (status: string) => (status === 'Needs review' ? 'review' : status === 'On track' ? 'ok' : 'planned');
 
 function PauseIcon({ paused }: { paused: boolean }) {
@@ -70,26 +68,6 @@ export function ConnectedSystems() {
           <p>Operations Workspace</p>
         </header>
         <div className="t2-ws-body">
-          <div className="t2-list">
-            <p className="t2-h">Open orders</p>
-            <table className="t2-orders">
-              <caption className="sr-only">Open orders</caption>
-              <thead className="t2-mobile-only"><tr><th scope="col">Customer</th><th scope="col">Delivery</th><th scope="col">Status</th></tr></thead>
-              <tbody>
-                {openOrders.map((r) => (
-                  <tr key={r.id} className={r.id === selected ? 'is-selected' : ''} aria-current={r.id === selected ? 'true' : undefined}>
-                    <td>
-                      <span className="t2-o-id">{r.id}</span>
-                      <span className="t2-o-cust"><span className="t2-long">{r.customer}</span><span className="t2-short">{shortName[r.customer]}</span></span>
-                    </td>
-                    <td className="t2-o-del"><span className="t2-long">{r.delivery.split(',')[0]}</span><span className="t2-short">{shortDelivery(r.delivery)}</span></td>
-                    <td className="t2-o-st"><span className={`t2-st is-${tone(r.status)}`}>{r.status}</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
           <div className="t2-detail">
             <div className="t2-d-top">
               <div>

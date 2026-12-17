@@ -16,6 +16,11 @@
 
 **End state:** human review of the new site is outstanding. Nothing after this point is established.
 
+**Film presentation (visual clarity round 2, 2026-12-17).** Presentation only; no fact changed and no data was removed from `MASTER_DATA.json`.
+- Complexity shows fewer, larger fragments: stock sheet IP-200 / PS-12 / SP-10 (in stock only), SA-17 clause 4 only (no highlight on the raw page), Daniel Okafor's email reduced to its subject and request, the note to two items.
+- Intelligence: the rescheduled delivery reads "Route 3, Friday · Provisional"; Thursday's truck and departure time are no longer carried into Friday (consistent with Transformation 01).
+- Clarity leads with the three completed actions (stock reserved, delivery rescheduled provisionally, logistics notified) and the MD-2048 exception, shown as a plain "Approval needed" status rather than a "Review site" button. The dashboard figures (38 open orders · 6 workflows · 14 due today · 1 to review), the order list, the Route 3 insight, priority tasks and recent activity remain canonical but are no longer displayed in the film.
+
 ## Transformation 01 — Operational efficiency (website section; same moment)
 The same request from the employee's side, as two complete states behind one switch. No new events or data.
 

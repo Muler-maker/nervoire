@@ -48,7 +48,7 @@ kit.scene('operate', {
     Object.assign(this, { desk: q('.operate-desk'), runs: qa('.operate-run'), hot: q('.operate-hot'), st: q('.operate-rec-st'), flowbar: q('.operate-flowbar'), count: q('.operate-count'), fills: qa('.operate-fill'),
       toast: q('.operate-toast'), task: q('.operate-task'), box: q('.operate-box'), tick: q('.operate-tick'),
       chInv: q('.operate-chip-inv'), chSched: q('.operate-chip-sched'), chCon: q('.operate-chip-contract'),
-      invMeta: q('.operate-c-inv .operate-c-me'), schedTi: q('.operate-c-sched .operate-c-ti'), conMeta: q('.operate-c-contract .operate-c-me'), conFlag: q('.operate-c-contract .operate-c-flag'),
+      invMeta: q('.operate-c-inv .operate-c-me'), schedTi: q('.operate-c-sched .operate-c-ti'), schedMeta: q('.operate-c-sched .operate-c-me'), conMeta: q('.operate-c-contract .operate-c-me'), conFlag: q('.operate-c-contract .operate-c-flag'),
       cap: q('.operate-cap'), k: q('.operate-k'), l: q('.operate-l'), grid: q('.operate-grid') });
   },
   render(t) {
@@ -73,6 +73,8 @@ kit.scene('operate', {
     W.flip(this.invMeta, t, 1.7, '52 in stock', '40 reserved, 12 free');
     this.chSched.style.opacity = eo(seg(t, 2.55, 2.9));
     W.flip(this.schedTi, t, 2.8, 'Route 3, Thursday', 'Route 3, Friday');
+    // Rescheduled provisionally: no truck or departure time is established for Friday yet.
+    W.flip(this.schedMeta, t, 2.8, 'Truck 2, 08:00', 'Provisional');
     const fillAt = [1.5, 2.6, 3.3, 5.0];
     this.fills.forEach((f, i) => { f.style.transform = 'scaleX(' + eio(seg(t, fillAt[i], fillAt[i] + 0.35)).toFixed(4) + ')'; });
     W.flip(this.count, t, 3.7, 'Running', '3 of 4 complete');

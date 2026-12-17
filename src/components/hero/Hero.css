@@ -152,11 +152,7 @@
 .sts-view {
   position: relative;
   width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
-  mask-composite: intersect;
+  overflow: hidden; /* clips only off-stage motion; the product itself is never faded or masked */
 }
 .sts-host { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .sts-host .fs-stage { position: absolute; inset: 0; --display: var(--font-display); --sans: var(--font-sans); }
@@ -170,14 +166,14 @@
   position: relative;
   z-index: 0;
   display: grid;
-  margin-top: clamp(14px, 1.4vw, 22px);
+  margin-bottom: clamp(16px, 1.6vw, 26px);
 }
 /* A calm reading surface: the page grid fades out behind the words, with no visible edge. */
 .sts-index::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -24px -6% -16px;
+  inset: -20px -6% 0; /* ends where the film begins: never over the film */
   background: var(--porcelain);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 24px), transparent), linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-composite: source-in;
@@ -301,8 +297,8 @@
   .hero-actions { margin-top: 22px; flex-direction: column; align-items: stretch; gap: 2px; }
   .hero-cta { justify-content: space-between; min-height: 50px; padding: 0 22px; }
   .hero-link { align-self: flex-start; padding-block: 12px; }
-  .sts-index { margin-top: 12px; }
-  .sts-index::before { inset: -18px 0 -12px; }
+  .sts-index { margin-bottom: 12px; }
+  .sts-index::before { inset: -14px 0 0; }
   .sts-notes { margin-top: 8px; }
   .sts-note { font-size: 1.0625rem; line-height: 1.42; }
   .sts-row { gap: 14px; margin-top: 8px; }

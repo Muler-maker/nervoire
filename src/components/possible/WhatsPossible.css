@@ -179,9 +179,12 @@ html { scroll-behavior: smooth; }
 .t1-canvas[data-mode='manual'] .t1-ws { opacity: 0; visibility: hidden; }
 
 /* Manual work: separate tools, each on its own */
-.t1-desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); gap: 1.1em; align-items: start; }
-.t1-col { display: flex; flex-direction: column; gap: 1em; min-width: 0; }
-.t1-col--b { padding-top: 1.4em; }
+.t1-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1em; align-items: start; }
+/* the request leads; the four sources sit beneath it, smaller and scattered */
+.t1-srcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8em; align-items: start; }
+.t1-mail { font-size: 1.08em; max-width: 34em; justify-self: center; width: 100%; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--slate) 45%, transparent), 0 1.2em 2em -1.4em rgba(23, 44, 58, 0.45); }
+.t1-line { margin: 0.15em 0 0 !important; }
+.t1-line b { font-weight: 700; }
 .t1-doc {
   min-width: 0;
   padding: 0.8em 1em 0.9em;
@@ -191,7 +194,7 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 1.2em 1.8em -1.3em rgba(23, 44, 58, 0.42);
 }
 .t1-mail { transform: rotate(-0.8deg); }
-.t1-route { transform: rotate(0.6deg); margin-left: 1.2em; }
+.t1-route { transform: rotate(0.6deg); }
 .t1-chat { transform: rotate(-0.5deg); margin-right: 1.6em; }
 .t1-sheet { transform: rotate(0.9deg); }
 .t1-contract { transform: rotate(-0.6deg); margin-left: 0.8em; background: #fff; }
@@ -281,31 +284,16 @@ html { scroll-behavior: smooth; }
 /* ——— Narrow canvas: composed for the phone ——— */
 @container (max-width: 559px) {
   .t1-canvas { padding: 0.75em; font-size: 13px; }
-  .t1-desk { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 0.55em; }
+  .t1-desk { gap: 0.6em; }
   .t1-doc-pair { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.45em; }
   .t1-doc-pair--lead { margin-top: 0.5em; }
   .t1-doc-pair--lead .t1-doc-h, .t1-doc-pair--lead .t1-doc-l { margin-top: 0 !important; }
   .t1-body { line-height: 1.42; }
   .t1-doc-h { margin-top: 0.5em !important; }
-  .t1-route td:nth-child(4) { margin-top: 0.15em; }
-  .t1-route td:nth-child(1)::after { content: ' · '; font-weight: 400; color: var(--slate); }
-  .t1-route td:nth-child(1) { display: inline; }
-  .t1-col, .t1-col--b { display: contents; }
-  .t1-mail { grid-column: 1 / -1; order: 1; }
-  .t1-sheet { grid-column: 1 / -1; order: 2; }
-  .t1-route { order: 3; margin: 0; }
-  .t1-chat { order: 4; margin: 0; }
-  .t1-contract { grid-column: 1 / -1; order: 5; margin: 0; }
-  .t1-extra { display: none; }
+  .t1-srcs { gap: 0.55em; }
+  .t1-sheet, .t1-contract { grid-column: 1 / -1; }
   .t1-sheet .t1-table { font-size: 0.9em; }
   .t1-sheet .t1-table th, .t1-sheet .t1-table td { padding-inline: 0.3em; }
-  .t1-route thead { display: none; }
-  .t1-route tr, .t1-route td { display: block; padding: 0; border: 0; white-space: normal; }
-  .t1-route td:nth-child(1)::before { content: 'Route '; }
-  .t1-route td:nth-child(1) { font-weight: 700; }
-  .t1-route td:nth-child(2), .t1-route td:nth-child(3) { display: inline; color: var(--slate); }
-  .t1-route td:nth-child(2)::after { content: ', '; }
-  .t1-route td:nth-child(4) { margin-top: 0.3em; }
   .t1-msg { padding: 0.4em 0.55em; }
   .t1-doc { padding: 0.6em 0.75em 0.7em; }
   .t1-app { margin: -0.6em -0.75em 0.5em !important; padding: 0.3em 0.75em; }
@@ -357,7 +345,7 @@ html { scroll-behavior: smooth; }
 .t2-ws { position: relative; font-size: clamp(12.5px, 1.75cqw, 14.5px); line-height: 1.4; background: #fff; border: 1px solid var(--hair); border-radius: 0.7em; box-shadow: 0 1.6em 2.6em -2em rgba(23, 44, 58, 0.35); overflow: hidden; }
 .t2-ws-bar { position: relative; padding: 0.6em 1.1em; background: var(--ink); color: #fff; font-weight: 500; letter-spacing: 0.005em; white-space: nowrap; }
 .t2-ws-bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--terracotta); opacity: 0; }
-.t2-ws-body { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr); }
+.t2-ws-body { display: block; } /* one focused order; the other open orders sit under Order details */
 .t2-list { padding: 0.85em 0.7em; border-right: 1px solid var(--soft); background: color-mix(in srgb, var(--porcelain) 55%, #fff); }
 .t2-h { padding: 0 0.45em 0.45em; font-size: 0.8em; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
 .t2-orders { display: block; width: 100%; border-collapse: collapse; }
@@ -411,7 +399,7 @@ html { scroll-behavior: smooth; }
 .t2-disc { display: flex; justify-content: space-between; gap: 1em; padding: 0.5em 0; border-bottom: 1px solid var(--soft); color: var(--ink-soft); }
 .t2-disc span:last-child { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
 .t2-note { padding: 0.5em 0; border-bottom: 1px solid var(--soft); }
-.t2-others { display: none; margin-top: 0.7em; } /* shown only where the order list is hidden (narrow) */
+.t2-others { margin-top: 0.7em; }
 .t2-note-k { font-size: 0.8em; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
 .t2-others ul { list-style: none; margin: 0.3em 0 0; padding: 0; display: grid; gap: 0.2em; color: var(--ink-soft); }
 .t2-others b { color: var(--ink); font-weight: 700; margin-right: 0.3em; }
@@ -477,8 +465,6 @@ html { scroll-behavior: smooth; }
 /* ——— Narrow: the same three-to-one architecture, composed for the phone ——— */
 @container (max-width: 520px) {
   .t2-long { display: none !important; }
-  .t2-list { display: none; } /* the workspace opens on the selected order; other orders sit under Order details */
-  .t2-others { display: block; }
   .t2-short { display: inline; }
   .t2-systems, .t2-ws { font-size: 13px; }
   .t2-sys-name { padding: 0.35em 0.6em; font-size: 0.8em; }

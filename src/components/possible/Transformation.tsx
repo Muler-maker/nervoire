@@ -34,43 +34,37 @@ function Arrow({ left }: { left: boolean }) {
 function ManualWork() {
   return (
     <div className="t1-desk">
-      <div className="t1-col">
-        <article className="t1-doc t1-mail" data-pair="mail">
-          <p className="t1-app">Inbox</p>
-          <div className="t1-mail-head">
-            <span className="t1-av" aria-hidden="true">ML</span>
-            <p><b>Mara Lindqvist</b><span>Westbrook Hospital</span></p>
-            <time>09:42</time>
-          </div>
-          <p className="t1-subj">Delivery change for order MD-2048</p>
-          <p className="t1-body">Hi team,<br />Could we move order MD-2048 to Friday?<br />It is the 40 infusion pumps we ordered.<br />Please deliver to our new surgical wing.</p>
+      {/* The anchor: the request itself */}
+      <article className="t1-doc t1-mail" data-pair="mail">
+        <p className="t1-app">Inbox</p>
+        <div className="t1-mail-head">
+          <span className="t1-av" aria-hidden="true">ML</span>
+          <p><b>Mara Lindqvist</b><span>Westbrook Hospital</span></p>
+          <time>09:42</time>
+        </div>
+        <p className="t1-subj">Delivery change for order MD-2048</p>
+        <p className="t1-body">Hi team,<br />Could we move order MD-2048 to Friday?<br />It is the 40 infusion pumps we ordered.<br />Please deliver to our new surgical wing.</p>
+      </article>
+      {/* Four other places the team has to check by hand */}
+      <div className="t1-srcs">
+        <article className="t1-doc t1-sheet" data-pair="sheet">
+          <p className="t1-app">Stock · today</p>
+          <table className="t1-table t1-table--num">
+            <thead><tr><th>SKU</th><th>In stock</th><th>Reserved</th><th>Available</th></tr></thead>
+            <tbody><tr><td>IP-200</td><td>52</td><td>0</td><td>52</td></tr></tbody>
+          </table>
         </article>
         <article className="t1-doc t1-route" data-pair="route">
           <p className="t1-app">Route planning · Thursday</p>
-          <table className="t1-table">
-            <thead><tr><th>Route</th><th>Truck</th><th>Departs</th><th>Stop</th></tr></thead>
-            <tbody><tr><td>3</td><td>Truck 2</td><td>08:00</td><td>MD-2048 · Westbrook Hospital</td></tr></tbody>
-          </table>
+          <p className="t1-line"><b>Route 3</b> · Truck 2 · 08:00</p>
+          <p className="t1-line">MD-2048 · Westbrook Hospital</p>
         </article>
         <article className="t1-doc t1-chat" data-pair="chat">
           <p className="t1-app">Team chat · Logistics</p>
           <p className="t1-msg"><b>Dispatch</b>Is MD-2048 moving to Friday? Please confirm before we plan Route 3.</p>
         </article>
-      </div>
-      <div className="t1-col t1-col--b">
-        <article className="t1-doc t1-sheet" data-pair="sheet">
-          <p className="t1-app">Stock · today</p>
-          <table className="t1-table t1-table--num">
-            <thead><tr><th>SKU</th><th>Product</th><th>In stock</th><th>Reserved</th><th>Available</th></tr></thead>
-            <tbody>
-              <tr><td>IP-200</td><td>Infusion pump</td><td>52</td><td>0</td><td>52</td></tr>
-              <tr><td>PS-12</td><td>Pump stand</td><td>18</td><td>4</td><td>14</td></tr>
-            </tbody>
-          </table>
-        </article>
         <article className="t1-doc t1-contract" data-pair="contract">
-          <p className="t1-app">SA-17.pdf · page 3</p>
-          <div className="t1-doc-pair"><p className="t1-doc-t">Supply agreement SA-17</p><p className="t1-doc-m">Westbrook Hospital</p></div>
+          <p className="t1-app">SA-17.pdf · Westbrook Hospital</p>
           <p className="t1-doc-h">4. Delivery sites</p>
           <p className="t1-doc-l">4.1 Main building, Dock B</p>
           <p className="t1-doc-l">4.2 Outpatient centre, Gate 2</p>

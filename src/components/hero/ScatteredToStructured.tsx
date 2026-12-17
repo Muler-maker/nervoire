@@ -23,7 +23,7 @@ export type ScatteredToStructuredProps = {
   className?: string;
 };
 
-const DEFAULT_CROP: Crop = { x: 0, y: 140, w: 1920, h: 920 };
+const DEFAULT_CROP: Crop = { x: 0, y: 190, w: 1920, h: 830 }; // trims empty film space above the content now the captions sit above it
 
 // Mobile is recomposed, not shrunk: a 4:3 view whose camera follows the focus of each stage
 // (film time, centre x, centre y, width in film pixels; height follows the 4:3 view).
@@ -32,15 +32,15 @@ const CM_CY = 603;
 const MOBILE_QUERY = '(max-width: 640px)';
 const MOBILE_ASPECT = 4 / 3;
 const MOBILE_CAMERA: [number, number, number, number][] = [
-  [0, 960, 600, 1580], [4.6, 960, 600, 1580],          // complexity: the pile, slightly tighter
+  [0, 960, 600, 1700], [4.6, 960, 600, 1700],          // complexity: the whole pile, no card cut at the edge
   [5.9, 600, 600, 1080], [7.0, 600, 600, 1080],        // understanding: the email, close
   [7.9, 960, 600, 1700], [10.6, 960, 600, 1700],       // pull back while the values travel
-  [11.5, 1440, 600, 1060], [12.0, 1440, 600, 1060],    // the finished record, close
+  [11.5, 1440, 600, 780], [12.0, 1440, 600, 780],      // the finished record, close (the email stays fully out of frame)
   [12.9, 960, 580, 1760], [17.6, 960, 580, 1760],      // integration: the whole network
   [18.3, 1250, 600, 1320], [20.3, 1250, 560, 1320],    // intelligence: stock, then route
   [20.9, 960, 690, 1860], [21.5, 960, 690, 1860],      // workflow, task and notice
   [22.1, 680, 660, 1300], [23.6, 680, 660, 1300],      // the exception on the contract
-  [24.5, 960, 620, 1560],                              // clarity: the pieces gather…
+  [24.5, 960, 620, 1900],                              // clarity: the pieces gather (whole stage in view)…
   [26.1, 960, CM_CY, 920], [31.5, 960, CM_CY, 920],    // …into the phone dashboard, held
 ];
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -209,9 +209,7 @@ export function ScatteredToStructured({
 
   return (
     <figure className={`sts ${captions ? '' : 'sts--no-captions'} ${grid ? '' : 'sts--no-grid'} ${className}`}>
-      <div className="sts-view" ref={viewRef} role="img" aria-label={label} style={{ aspectRatio: mobile ? `${MOBILE_ASPECT}` : `${crop.w} / ${crop.h}` }}>
-        <div className="sts-host" ref={hostRef} aria-hidden="true" />
-      </div>
+      {/* The story and its controls come first: chapter, sentence, progress; then the film they describe. */}
       <figcaption className="sts-index" style={mobile ? undefined : { paddingInline: `${(Math.max(0, 100 - crop.x) / crop.w) * 100}%` }}>
         {/* Level 1: the chapter, quietly. */}
         <p className="sts-label" key={`l${stage}`} aria-hidden="true">
@@ -244,6 +242,9 @@ export function ScatteredToStructured({
           </div>
         </div>
       </figcaption>
+      <div className="sts-view" ref={viewRef} role="img" aria-label={label} style={{ aspectRatio: mobile ? `${MOBILE_ASPECT}` : `${crop.w} / ${crop.h}` }}>
+        <div className="sts-host" ref={hostRef} aria-hidden="true" />
+      </div>
     </figure>
   );
 }
