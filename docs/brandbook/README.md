@@ -1,6 +1,6 @@
 # Nervoire — Official Brandbook and Design System
 Version 1.0 | Stage 06 consolidated review | 2026-12-17
-Stages 01–05 approved. Final consolidation awaits review; website and public social channels are unchanged. Social activation is deferred until explicitly authorized.
+Stages 01–05 approved. Refined architectural geometry approved 2026-12-17; remaining final consolidation awaits review; website and public social channels are unchanged. Social activation is deferred until explicitly authorized.
 
 ## Authoritative chapters
 1. [Brand foundations](01-BRAND-FOUNDATIONS.md)
@@ -8,7 +8,7 @@ Stages 01–05 approved. Final consolidation awaits review; website and public s
 3. [Communication design](03-COMMUNICATION-DESIGN.md)
 4. [Digital product design](04-DIGITAL-PRODUCT-DESIGN.md)
 5. [Brand applications](05-BRAND-APPLICATIONS.md)
-6. [Design tokens](design-tokens.json) and [component specifications](06-COMPONENT-SPECIFICATIONS.md)
+6. [Design tokens](design-tokens.json) and [component specifications](06-COMPONENT-SPECIFICATIONS.md), plus [digital design system review](06-DIGITAL-DESIGN-SYSTEM-REVIEW.md)
 
 ## Brand asset inventory
 | Asset | Master path | Use |
@@ -23,3 +23,6 @@ Preserve master artwork, clear space one outgoing dot diameter, no recoloring/di
 
 ## Governance
 One source of truth: user-approved chapter decisions; more recent approved decisions supersede earlier conflicting details. Do not infer independent clients, teams, outcomes, capacity or public social presence. Preserve employer confidentiality, synthetic demo disclosures and actual business logic. Store private review materials separately; do not publish personal profile associations. Changes require review; new technical names and supporting token defaults remain Stage 06 review items. No website implementation or LinkedIn publication authorized by this documentation.
+
+
+**Approved geometry (2026-12-17): Sharp in structure. Softened in interaction.** Structural surfaces, navigation and product shells: 0 px; information panels: 0–2 px; buttons and inputs: 4 px; dropdowns, dialogs and popovers: 4–6 px. Use 2 px for compact rectangular status labels; circles only for functional signals, status dots and avatars. Prefer spacing, alignment and dividers to nested cards. Do not use pill controls by default. Accessibility and task needs take precedence.
