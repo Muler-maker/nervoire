@@ -28,7 +28,7 @@ export function ConnectedSystems() {
   const o = pricedOrder('MD-1187');
   const selected = o.id;
   const [open, setOpen] = useState(false);
-  // "Order details" gently repeats its hover state once it is fully in view, until the first interaction.
+  // "Order details" gently repeats its hover state three times once it is fully in view, or until the first interaction.
   const more = useRef<HTMLButtonElement>(null);
   const [hint, setHint] = useState(false);
   useEffect(() => {
@@ -100,7 +100,7 @@ export function ConnectedSystems() {
               <div><dt>Agreements</dt><dd><b>{o.agreement}</b><span>{o.discountPercent}% agreed discount · {o.paymentTerms}</span></dd></div>
             </dl>
 
-            <button type="button" ref={more} className={`t2-more${hint ? ' is-hint' : ''}`} onFocus={stopHint} onPointerDown={stopHint} aria-expanded={open} aria-controls="t2-details" onClick={() => { stopHint(); setOpen((v) => !v); }}>
+            <button type="button" ref={more} className={`t2-more${hint ? ' is-hint' : ''}`} onFocus={stopHint} onPointerDown={stopHint} onAnimationEnd={(e) => { if (e.animationName === 't2-more-hint') stopHint(); }} aria-expanded={open} aria-controls="t2-details" onClick={() => { stopHint(); setOpen((v) => !v); }}>
               {open ? 'Hide order details' : 'Order details'}
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>

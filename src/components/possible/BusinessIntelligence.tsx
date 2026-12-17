@@ -127,11 +127,6 @@ export function BusinessIntelligence() {
             <p className={`t4-status is-${status}`}>
               {status !== 'below' && <Check />}{statusText}
             </p>
-            {status !== 'below' && (
-              <p className="t4-qual">{s.margin < prev.margin - 0.0005
-                ? <>Margin at {money2(cost)}: {pct1(s.margin)}, still below the previous order’s {pct1(prev.margin)}. Profit recovers before margin does.</>
-                : <>Margin at {money2(cost)}: {pct1(s.margin)}, back to the previous order’s level.</>}</p>
-            )}
             {/* Announce changes of outcome only, never every step of a drag */}
             <p className="t4-sr" aria-live="polite">{status === 'below' ? '' : `Projected gross profit ${money(s.profit)}. ${statusText}.`}</p>
 
@@ -165,6 +160,12 @@ export function BusinessIntelligence() {
                 <p className="t4-scn">Hypothetical next order · {cur.quantity} packs × {money2(cur.agreedPrice)}</p>
                 <button type="button" className="t4-reset" disabled={!changed} onClick={() => setCost(initial)}>Reset</button>
               </div>
+              {/* Below the slider, so nothing above it moves while the visitor drags */}
+              {status !== 'below' && (
+              <p className="t4-qual">{s.margin < prev.margin - 0.0005
+                ? <>Margin at {money2(cost)}: {pct1(s.margin)}, still below the previous order’s {pct1(prev.margin)}. Profit recovers before margin does.</>
+                : <>Margin at {money2(cost)}: {pct1(s.margin)}, back to the previous order’s level.</>}</p>
+            )}
             </div>
           </section>
         </div>
