@@ -59,8 +59,8 @@
    were resting on it, until the visitor's first interaction. No rings, no extra shapes. */
 .cp.is-hint [data-hint] { animation: cp-hint 2.4s ease-in-out infinite; }
 @keyframes cp-hint {
-  0%, 100% { background: var(--terracotta); box-shadow: var(--elev-fill); transform: none; }
-  50%      { background: color-mix(in srgb, var(--terracotta) 92%, var(--ink)); box-shadow: var(--elev-fill-hover); transform: var(--lift); }
+  0%, 100% { background: var(--terracotta); box-shadow: var(--elev-fill); }
+  50%      { background: color-mix(in srgb, var(--terracotta) 92%, var(--ink)); box-shadow: var(--elev-fill-hover); } /* colour and shadow only: the target itself never moves */
 }
 .cp-nav button[aria-current='page'] { background: rgba(220, 232, 236, 0.13); color: #fff; box-shadow: inset 3px 0 0 var(--terracotta); }
 .cp-nav button[aria-current='page'] svg { color: var(--terracotta); }
