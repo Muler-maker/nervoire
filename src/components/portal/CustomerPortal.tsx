@@ -24,7 +24,7 @@ let cueSpent = false;
 export function CustomerPortal() {
   const [s, d] = useReducer(reducer, initialState);
   const [engaged, setEngaged] = useState(false);
-  // A quiet cue on the active Overview tab, showing where navigation lives: three finite pulses once the tab
+  // A quiet cue on "View order", the first meaningful action on the Overview: three finite pulses once it
   // is fully in view, then it settles. It stops on the first meaningful interaction and never restarts.
   // Under reduced motion the tab carries a steady accent instead, until the first interaction.
   const [hint, setHint] = useState<'waiting' | 'on' | 'static' | 'done'>(() => (cueSpent ? 'done' : 'waiting'));
@@ -40,7 +40,7 @@ export function CustomerPortal() {
   useEffect(() => {
     // Watch the "View order" button itself, and wait until it is fully on screen and clear of the bottom edge,
     // so the cue plays where the visitor is actually looking rather than while they are still scrolling.
-    const el = portal.current?.querySelector('.cp-nav li:first-child button');
+    const el = portal.current?.querySelector('[data-hint]');
     if (!el || typeof IntersectionObserver === 'undefined' || cueSpent) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const io = new IntersectionObserver((entries) => {
@@ -71,7 +71,8 @@ export function CustomerPortal() {
       <p className="t3-invite"><i className="t3-dot" aria-hidden="true" />Step into your customer’s shoes.</p>
 
       <div
-        className="cp"
+        className={`cp${hintClass}`}
+        onAnimationEnd={(e) => { if (e.animationName === 'cp-hint') setHint('done'); }}
         ref={portal}
         role="region"
         aria-label="Customer Portal demonstration for Northgate Clinic"
@@ -85,7 +86,7 @@ export function CustomerPortal() {
             <ul>
               {NAV.map((n) => (
                 <li key={n.key}>
-                  <button type="button" className={n.key === 'overview' ? hintClass.trim() || undefined : undefined} onAnimationEnd={(e) => { if (e.animationName === 'cp-hint') setHint('done'); }} aria-current={s.screen === n.key ? 'page' : undefined} onClick={() => d({ type: 'go', screen: n.key, ...(n.key === 'orders' ? { order: null } : {}) })}>
+                  <button type="button" aria-current={s.screen === n.key ? 'page' : undefined} onClick={() => d({ type: 'go', screen: n.key, ...(n.key === 'orders' ? { order: null } : {}) })}>
                     {Icon[n.key]()}<span className="cp-nav-long">{n.label}</span><span className="cp-nav-short">{n.short}</span>
                   </button>
                 </li>

@@ -71,7 +71,7 @@ export function Overview({ d }: P) {
           <div><p className="cp-k">Planned delivery</p><p className="cp-v">{MD.delivery}</p></div>
           <div><p className="cp-k">Your preferred window</p><p className="cp-v">Morning</p><p className="cp-hint">A preference, not a booked time slot</p></div>
         </div>
-        <button type="button" className="cp-btn cp-btn--primary" onClick={() => d({ type: 'go', screen: 'orders', order: MD.id })}>View order <Icon.arrow /></button>
+        <button type="button" className="cp-btn cp-btn--primary" data-hint onClick={() => d({ type: 'go', screen: 'orders', order: MD.id })}>View order <Icon.arrow /></button>
       </section>
 
       <section aria-labelledby="cp-quick-h">

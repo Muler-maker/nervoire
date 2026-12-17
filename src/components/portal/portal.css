@@ -55,21 +55,21 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .cp-nav button:hover { background: rgba(220, 232, 236, 0.07); color: #fff; }
-/* First-view cue on the active Overview tab: three soft terracotta rings, then it settles */
-.cp-nav button { position: relative; }
-.cp-nav button.is-hint::after, .cp-nav button.is-hint-static::after {
+/* First-view cue on "View order": three soft rings, then it settles. A pale terracotta reads on the slate panel. */
+.cp [data-hint] { position: relative; }
+.cp.is-hint [data-hint]::after, .cp.is-hint-static [data-hint]::after {
   content: '';
   position: absolute;
   inset: -2px;
-  border: 1.5px solid color-mix(in srgb, var(--terracotta) 70%, var(--glacier));
+  border: 1.5px solid color-mix(in srgb, var(--terracotta) 55%, var(--porcelain));
   border-radius: 10px;
   pointer-events: none;
 }
-.cp-nav button.is-hint::after { opacity: 0; animation: cp-hint 2s cubic-bezier(0.3, 0.5, 0.4, 1) 3; }
+.cp.is-hint [data-hint]::after { opacity: 0; animation: cp-hint 2s cubic-bezier(0.3, 0.5, 0.4, 1) 3; }
 @keyframes cp-hint {
-  0%   { inset: -2px; opacity: 0.9; border-radius: 10px; }
-  65%  { inset: -8px; opacity: 0; border-radius: 14px; }
-  100% { inset: -8px; opacity: 0; border-radius: 14px; }
+  0%   { inset: -2px; opacity: 0.85; border-radius: 10px; }
+  65%  { inset: -9px; opacity: 0; border-radius: 15px; }
+  100% { inset: -9px; opacity: 0; border-radius: 15px; }
 }
 .cp-nav button[aria-current='page'] { background: rgba(220, 232, 236, 0.13); color: #fff; box-shadow: inset 3px 0 0 var(--terracotta); }
 .cp-nav button[aria-current='page'] svg { color: var(--terracotta); }
