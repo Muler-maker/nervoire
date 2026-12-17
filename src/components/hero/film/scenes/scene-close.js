@@ -2,9 +2,9 @@
 /* eslint-disable */
 export default function (kit) {
 const { seg, eo, ei, eio, lerp, TextFx } = kit;
-const CL_CSS = '.close-frame p{margin:0}.close-frame{position:absolute;left:100px;top:230px;width:1720px;height:740px;background:var(--ground);border:1.5px solid var(--hair);border-radius:12px;box-shadow:0 40px 70px -44px rgba(23,44,58,.5);overflow:hidden;transform-origin:50% 50%}' +
+const CL_CSS = '.close-frame p{margin:0}.close-frame{position:absolute;left:100px;top:230px;width:1720px;height:740px;background:var(--ground);border:1.5px solid var(--hair);border-radius:0;box-shadow:0 16px 40px -8px rgba(23,44,58,.16);overflow:hidden;transform-origin:50% 50%}' +
   '.close-frame > *{position:absolute}.close-side{left:0;top:0;bottom:0;width:240px;background:var(--second);transform-origin:0 50%}' +
-  '.close-nav{position:absolute;left:16px;width:208px;height:46px;border-radius:8px;display:flex;align-items:center;padding-left:22px;box-sizing:border-box;font-size:28px;font-weight:500;color:var(--onink);line-height:1.2}' +
+  '.close-nav{position:absolute;left:16px;width:208px;height:46px;border-radius:0;display:flex;align-items:center;padding-left:22px;box-sizing:border-box;font-size:28px;font-weight:500;color:var(--onink);line-height:1.2}' +
   '.close-nav.on{background:color-mix(in srgb, var(--ground) 12%, var(--second));color:var(--ground)}.close-nav.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:2px;background:var(--accent)}' +
   '.close-h{font-size:30px;font-weight:700;line-height:1.2}' +
   // Completed work: three quiet rows, each with a check
@@ -12,21 +12,22 @@ const CL_CSS = '.close-frame p{margin:0}.close-frame{position:absolute;left:100p
   '.close-done{display:flex;align-items:flex-start;gap:26px}.close-done p{display:flex;flex-direction:column;gap:6px}.close-done b{font-size:34px;font-weight:700;line-height:1.2}.close-done span{font-size:29px;font-weight:500;color:var(--ink2);line-height:1.25}' +
   '.close-ok{width:48px;height:48px;border-radius:50%;background:var(--main);display:grid;place-items:center;flex:none;margin-top:2px}' +
   // The one decision: a dominant ink card
-  '.close-focus{left:960px;top:104px;width:720px;height:596px;background:var(--second);color:var(--ground);border-radius:12px;box-shadow:0 30px 50px -30px rgba(23,44,58,.6);transform-origin:50% 50%}' +
+  '.close-focus{left:960px;top:104px;width:720px;height:596px;background:var(--second);color:var(--ground);border-radius:2px;box-shadow:0 10px 26px -10px rgba(23,44,58,.3);transform-origin:50% 50%}' +
   '.close-focus > *{position:absolute}.close-fl{left:40px;width:170px;font-size:30px;font-weight:500;color:var(--onink);line-height:1.2}.close-fv{left:220px;font-size:30px;font-weight:500;line-height:1.2}';
 // Phones get their own composition of the same product: one column, only what carries the story.
-const CM_CSS = '.close-mob{position:absolute;left:550px;top:CMTOPpx;width:820px;box-sizing:border-box;padding:20px 28px 22px;background:var(--ground);border:1.5px solid var(--hair);border-radius:12px;box-shadow:0 40px 70px -44px rgba(23,44,58,.5);display:none;flex-direction:column;gap:14px;transform-origin:50% 50%}' +
+const CM_CSS = '.close-mob{position:absolute;left:550px;top:CMTOPpx;width:820px;box-sizing:border-box;padding:20px 28px 22px;background:var(--ground);border:1.5px solid var(--hair);border-radius:0;box-shadow:0 16px 40px -8px rgba(23,44,58,.16);display:none;flex-direction:column;gap:14px;transform-origin:50% 50%}' +
   '.is-mobile .close-mob{display:flex}.is-mobile .close-frame{display:none}.close-mob p{margin:0}' +
   '.cm-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1.5px solid var(--soft)}' +
   '.cm-done{display:flex;flex-direction:column;gap:10px}.cm-done p{display:flex;align-items:center;gap:16px;font-size:31px;font-weight:500;line-height:1.25}.cm-done p span{color:var(--ink2)}' +
-  '.cm-focus{background:var(--second);color:var(--ground);border-radius:10px;padding:22px 28px 24px;display:flex;flex-direction:column;box-shadow:0 30px 50px -30px rgba(23,44,58,.6);transform-origin:50% 50%}' +
+  '.cm-focus{background:var(--second);color:var(--ground);border-radius:2px;padding:22px 28px 24px;display:flex;flex-direction:column;box-shadow:0 10px 26px -10px rgba(23,44,58,.3);transform-origin:50% 50%}' +
   '.cm-fh{display:flex;align-items:center;justify-content:space-between}.cm-fh p{display:flex;align-items:baseline;gap:14px}.cm-fh b{font-size:38px;font-weight:700;line-height:1.2}.cm-fh small{font-size:30px;font-weight:500;color:var(--onink);line-height:1.2}' +
   '.cm-div{height:1.5px;margin:12px 0 10px;background:color-mix(in srgb, var(--ground) 16%, var(--second))}' +
   '.cm-cust{font-size:34px;font-weight:500;line-height:1.25}.cm-det{font-size:30px;font-weight:500;color:var(--onink);line-height:1.35;margin-top:2px}' +
   '.cm-wf{display:flex;justify-content:space-between;margin-top:16px;font-size:30px;font-weight:500;line-height:1.2}.cm-wf span:first-child{color:var(--onink)}' +
-  '.cm-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.cm-segs i{position:relative;height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb, var(--ground) 16%, var(--second))}.cm-segs b{position:absolute;inset:0;transform-origin:0 50%}' +
+  '.cm-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.cm-segs i{position:relative;height:8px;border-radius:2px;overflow:hidden;background:color-mix(in srgb, var(--ground) 16%, var(--second))}.cm-segs b{position:absolute;inset:0;transform-origin:0 50%}' +
   '.cm-x{position:relative;margin-top:20px;padding-left:26px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.cm-x p{font-size:34px;font-weight:700;line-height:1.3}' +
   '.cm-xbar{position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:3px;background:var(--accent);transform-origin:50% 0}' +
+  '.close-frame .chip.fill,.close-mob .chip.fill{background:#F3E4DF;border-color:#A2412A;color:#A2412A;font-weight:700}' + /* a review requirement is a functional risk state: risk text on risk surface, never colour alone */
   '.close-mob .chip{font-size:30px}.cm-ok{width:36px;height:36px;border-radius:50%;background:var(--main);display:grid;place-items:center;flex:none}';
 const CM_TOP = 280;
 const TICK = (sz) => '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" style="fill:none;stroke:var(--ground);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg>';
@@ -38,7 +39,7 @@ kit.scene('close', {
     const keys = ['inv', 'contract', 'cust', 'sched'];
     const segsF = [0, 1, 2, 3].map((i) => '<i class="seg4" style="left:' + (40 + i * 164) + 'px;top:392px;width:152px;overflow:hidden;background:color-mix(in srgb, var(--ground) 16%, var(--second))"><b class="lay fill close-sf" style="background:' + (i === 3 ? 'var(--accent)' : 'var(--glacier)') + ';transform-origin:0 50%"></b></i>').join('');
     const frame = '<div class="close-frame">' +
-      '<div class="close-side"><i style="position:absolute;left:28px;top:30px;width:30px;height:30px;border-radius:7px;background:var(--glacier)"></i>' +
+      '<div class="close-side"><i style="position:absolute;left:28px;top:30px;width:30px;height:30px;border-radius:2px;background:var(--glacier)"></i>' +
         '<div class="words" style="left:72px;top:26px"><p class="close-h" style="font-size:28px;color:var(--ground)">Operations</p></div>' +
         '<div class="close-nav on" style="top:110px">Overview</div><div class="close-nav" style="top:162px">Orders</div><div class="close-nav" style="top:214px">Customers</div>' +
         '<div class="close-nav" style="top:266px">Workflows</div>' +

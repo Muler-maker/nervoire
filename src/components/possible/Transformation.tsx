@@ -12,7 +12,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 type Mode = 'manual' | 'workflow';
 const PAIRS = ['mail', 'sheet', 'route', 'chat', 'contract'] as const;
 const DURATION = 1000;
-const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
+const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)'; // brandbook editorial easing
 
 const CAPTIONS: Record<Mode, string> = {
   manual: 'One request. Multiple manual tasks.',

@@ -10,7 +10,7 @@ Object.assign(W, {
     { id: 'doc', k: 'doc', w: 300, h: 380, s1: [1620, 650, 5], g: [230, 860, 6], to: 'contract' },
     { id: 'mail2', k: 'mail', w: 420, h: 240, s1: [700, 790, 6], g: [270, 300, -6], to: 'cust' },
     { id: 'cal', k: 'cal', w: 340, h: 150, s1: [1240, 320, -4], g: [1700, 300, -5], to: 'sched' },
-    { id: 'note', k: 'note', w: 250, h: 250, s1: [1450, 460, 8], g: [1600, 120, 10] },
+    { id: 'note', k: 'note', w: 250, h: 250, s1: [1450, 460, 8], g: [1600, 120, 8] },
     { id: 'rem', k: 'rem', w: 380, h: 110, s1: [380, 850, 3], g: [300, 1080, 6] },
     { id: 't1', k: 'toast', w: 380, h: 84, s1: [1330, 905, -2], g: [1350, 1100, -4] },
     { id: 't2', k: 'toast2', w: 460, h: 84, s1: [840, 300, 2], g: [760, 100, 3] },
@@ -48,37 +48,37 @@ Object.assign(W, {
     let b = '';
     if (d.k === 'mail') {
       // An earlier email, read but not yet answered: the reason for "Call Westbrook back".
-      b = '<rect width="' + w + '" height="56" style="fill:var(--glacier)"/><circle cx="30" cy="28" r="15" style="fill:var(--second)"/>' + T(30, 33, 'DO', { s: 12, wt: 700, c: 'var(--ground)', end: false }).replace('x="30"', 'x="21"') +
-        T(56, 25, 'Daniel Okafor', { s: 15, wt: 700 }) + T(56, 44, 'Westbrook Hospital · Procurement', { s: 12.5, c: 'var(--main)' }) + T(w - 18, 25, 'Yesterday 16:20', { s: 12.5, c: 'var(--main)', end: true }) +
+      b = '<rect width="' + w + '" height="56" style="fill:var(--a-mail-t)"/><rect width="' + w + '" height="4" style="fill:var(--a-mail)"/><circle cx="30" cy="28" r="15" style="fill:var(--second)"/>' + T(30, 33, 'DO', { s: 12, wt: 700, c: 'var(--ground)', end: false }).replace('x="30"', 'x="21"') +
+        T(56, 25, 'Daniel Okafor', { s: 15, wt: 700 }) + T(56, 44, 'Westbrook Hospital · Procurement', { s: 12.5, c: 'var(--stext)' }) + T(w - 18, 25, 'Yesterday 16:20', { s: 12.5, c: 'var(--stext)', end: true }) +
         T(24, 96, 'Re: Infusion set pricing', { s: 22, wt: 700 }) +
         T(24, 134, 'Could you call me back?', { s: 20, wt: 400 }) +
-        '<rect x="24" y="' + (h - 46) + '" width="84" height="28" rx="5" style="fill:var(--second)"/>' + T(66, h - 27, 'Reply', { s: 13, wt: 500, c: 'var(--ground)' }).replace('x="66"', 'x="49"');
+        '<rect x="24" y="' + (h - 46) + '" width="84" height="28" rx="4" style="fill:var(--second)"/>' + T(66, h - 27, 'Reply', { s: 13, wt: 500, c: 'var(--ground)' }).replace('x="66"', 'x="49"');
     } else if (d.k === 'note') {
       // A working note from earlier this morning.
-      b = '<rect x="' + (w / 2 - 42) + '" y="0" width="84" height="18" style="fill:var(--glacier)"/>' +
+      b = '<rect x="' + (w / 2 - 42) + '" y="0" width="84" height="18" style="fill:color-mix(in srgb, var(--a-note) 30%, var(--a-note-t))"/>' +
         T(24, 56, 'Today', { s: 21, wt: 700, rot: -1.5 }) +
         T(24, 112, 'Review PO-5512', { s: 24, rot: -1 }) + T(24, 168, 'Confirm MD-0932 Fri', { s: 24, rot: -0.8 });
     } else if (d.k === 'sheet') {
       // Stock levels at the start of the day: nothing yet reserved for MD-2048.
       const cols = [[18, 'SKU'], [128, 'Product'], [w - 18, 'In stock', 1]];
       const rows = [['IP-200', 'Infusion pump', '52'], ['PS-12', 'Pump stand', '18'], ['SP-10', 'Syringe pump', '14']];
-      b = '<rect width="' + w + '" height="52" style="fill:var(--main)"/>' + cols.map((c) => T(c[0], 34, c[1], { s: 20, wt: 700, c: 'var(--ground)', end: c[2] })).join('');
+      b = '<rect width="' + w + '" height="52" style="fill:var(--a-sheet-t)"/><rect width="' + w + '" height="5" style="fill:var(--a-sheet)"/><path d="M0 52H' + w + '" style="stroke:color-mix(in srgb, var(--a-sheet) 45%, var(--a-sheet-t));stroke-width:1.5"/>' + cols.map((c) => T(c[0], 36, c[1], { s: 20, wt: 700, c: 'var(--second)', end: c[2] })).join('');
       rows.forEach((r, i) => { const y = 52 + i * 76 + 48;
         b += T(18, y, r[0], { s: 22, wt: 700 }) + T(128, y, r[1], { s: 22, wt: 400 }) + T(w - 18, y, r[2], { s: 22, wt: 400, end: 1 }); });
       for (let r = 1; r < 3; r++) b += '<path d="M0 ' + (52 + r * 76) + 'H' + w + '" style="stroke:var(--hair);stroke-width:1.5"/>';
     } else if (d.k === 'doc') {
       // The page of the supply agreement that will matter later: where deliveries may go.
-      b = T(28, 54, 'Supply agreement', { s: 26, wt: 700 }) + T(28, 88, 'SA-17 · Westbrook', { s: 19, c: 'var(--main)' }) +
+      b = T(28, 54, 'Supply agreement', { s: 26, wt: 700 }) + T(28, 88, 'SA-17 · Westbrook', { s: 19, c: 'var(--stext)' }) +
         '<path d="M28 112H' + (w - 28) + '" style="stroke:var(--hair);stroke-width:1.5"/>' +
         T(28, 156, '4  Delivery sites', { s: 21, wt: 700 }) + T(28, 196, 'Main building, Dock B', { s: 19, wt: 400 }) + T(28, 232, 'Outpatient centre, Gate 2', { s: 19, wt: 400 }) +
         T(28, 284, 'Other sites need', { s: 19, wt: 400 }) + T(28, 312, 'written approval.', { s: 19, wt: 400 }) +
-        '<path d="M' + (w - 36) + ' 0V36H' + w + '" style="fill:var(--glacier)"/>';
+        '<path d="M' + (w - 36) + ' 0V36H' + w + '" style="fill:var(--a-doc-t);stroke:var(--a-doc);stroke-width:1.5"/><rect width="5" height="' + h + '" style="fill:var(--a-doc)"/>';
     }
     return '<svg class="lay" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' + b + '</svg>';
   },
   frag(cls, f) {
     let inner, kind = '';
-    if (f.k === 'cal') inner = '<div class="lay" style="left:0;top:0;bottom:0;width:88px;background:var(--second)"></div><div class="dot" style="left:38px;top:42px;background:var(--accent)"></div>' +
+    if (f.k === 'cal') inner = '<div class="lay" style="left:0;top:0;bottom:0;width:88px;background:var(--a-cal-t);border-right:5px solid var(--a-cal)"></div><div class="dot" style="left:36px;top:42px;background:var(--a-cal)"></div>' +
       '<div class="words" style="left:112px;top:32px;width:210px;gap:4px"><p class="c-title" style="font-size:28px">Route planning</p><p class="c-meta">Thursday, 08:00</p></div>';
     else if (f.k === 'rem') { kind = ' ice'; inner = '<div class="box" style="left:28px;top:40px"></div><div class="words" style="left:80px;top:34px;width:300px"><p class="c-title" style="font-size:28px">Call Westbrook back</p></div>'; }
     else if (f.k === 'toast') { kind = ' ink'; inner = '<div class="dot" style="left:28px;top:36px;background:var(--accent)"></div><div class="words" style="left:58px;top:23px;width:316px"><p class="c-title" style="font-size:27px;font-weight:500">New email · Westbrook</p></div>'; }

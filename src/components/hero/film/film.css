@@ -1,26 +1,28 @@
 /* The film's own stylesheet, scoped to .fs-stage. */
-.fs-stage { --ground:#F7F6F2; --main:#527D91; --second:#172C3A; --accent:#DE8067; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
-.fs-stage { --glacier:#DCE8EC; --hair:color-mix(in srgb, var(--second) 20%, var(--ground)); --ink2:color-mix(in srgb, var(--second) 30%, var(--main)); --note:color-mix(in srgb, var(--accent) 20%, var(--ground)); --tint:color-mix(in srgb, var(--glacier) 55%, var(--ground)); --soft:color-mix(in srgb, var(--hair) 50%, var(--ground)); --onink:color-mix(in srgb, var(--glacier) 72%, var(--second)) }
+.fs-stage { --ground:#F7F6F2; --main:#527D91; --second:#172C3A; --accent:#DE8067; --stext:#37596A;
+  /* 06B business artifact families: identifier + tint, Ink text on every tint */
+  --a-sheet:#39765D; --a-sheet-t:#E6EFE9; --a-doc:#A65B50; --a-doc-t:#F2E6E2; --a-mail:#527D91; --a-mail-t:#E5EDF2; --a-note:#887243; --a-note-t:#F1E9D3; --a-cal:#726A91; --a-cal-t:#ECE9F2; --a-task:#37596A; --a-task-t:#DCE8EC; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+.fs-stage { --glacier:#DCE8EC; --hair:color-mix(in srgb, var(--second) 20%, var(--ground)); --ink2:color-mix(in srgb, var(--second) 30%, var(--main)); --note:var(--a-note-t); --tint:color-mix(in srgb, var(--glacier) 55%, var(--ground)); --soft:color-mix(in srgb, var(--hair) 50%, var(--ground)); --onink:color-mix(in srgb, var(--glacier) 72%, var(--second)) }
 .fs-stage .ground { position:absolute; inset:0; background:var(--ground) }
 .fs-stage .words { position:absolute; margin:0; display:flex; flex-direction:column; gap:22px }
 .fs-stage .words > * { margin:0 }
 .fs-stage .line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:84px; line-height:1.12; font-weight:500; letter-spacing:-0.025em }
 .fs-stage .cap .line { font-size:56px }
 .fs-stage .sub { font-size:34px; color:var(--ink2); line-height:1.5; font-weight:400 }
-.fs-stage .kicker { font-size:28px; letter-spacing:0; color:var(--main); font-weight:500; line-height:1.3 }
+.fs-stage .kicker { font-size:28px; letter-spacing:0; color:var(--stext); font-weight:500; line-height:1.3 }
 .fs-stage .art { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
 .fs-stage .layer { position:absolute; inset:0; transform-origin:960px 600px }
 .fs-stage .lay { position:absolute; left:0; top:0 }
 .fs-stage .lay.fill { right:0; bottom:0 }
-.fs-stage .chip { font-size:28px; font-weight:500; padding:4px 16px; border:1.5px solid var(--hair); border-radius:999px; color:var(--ink2); line-height:1.2; background:var(--ground) }
+.fs-stage .chip { font-size:28px; font-weight:500; padding:4px 16px; border:1.5px solid var(--hair); border-radius:4px; color:var(--ink2); line-height:1.2; background:var(--ground) }
 .fs-stage .chip.hot { border-color:var(--accent); color:var(--second) }
 .fs-stage .chip.fill { background:var(--accent); border-color:var(--accent); color:var(--second) }
-.fs-stage .chip.flow { border-color:var(--main); color:var(--main) }
+.fs-stage .chip.flow { border-color:var(--main); color:var(--stext) }
 .fs-stage .rule { position:absolute; background:var(--accent); transform-origin:0 0 }
-.fs-stage .sheet { position:absolute; left:0; top:0; background:var(--ground); border:1.5px solid var(--hair); border-radius:6px; box-shadow:0 28px 44px -26px rgba(23,44,58,.45), 0 2px 4px rgba(23,44,58,.06); transform-origin:50% 50% }
-.fs-stage .sheet.is-note { background:var(--note); border-color:color-mix(in srgb, var(--accent) 35%, var(--ground)) }
+.fs-stage .sheet { position:absolute; left:0; top:0; background:var(--ground); border:1.5px solid var(--hair); border-radius:3px; box-shadow:0 12px 30px -6px rgba(23,44,58,.14), 0 2px 4px rgba(23,44,58,.05); transform-origin:50% 50% }
+.fs-stage .sheet.is-note { background:var(--note); border-color:color-mix(in srgb, var(--a-note) 30%, var(--a-note-t)) }
 .fs-stage .sheet.ink { background:var(--second); border-color:var(--second); color:var(--ground) }
-.fs-stage .sheet.ice { background:var(--glacier); border-color:var(--glacier) }
+.fs-stage .sheet.ice { background:var(--a-task-t); border-color:var(--a-task-t) }
 .fs-stage .mail-av { position:absolute; left:40px; top:34px; width:56px; height:56px; border-radius:50%; background:var(--second); color:var(--ground); font-size:28px; font-weight:500; display:flex; align-items:center; justify-content:center; line-height:1 }
 .fs-stage .m-name { font-size:28px; font-weight:700; line-height:34px }
 .fs-stage .m-co, .fs-stage .m-time { position:relative; isolation:isolate; font-size:28px; color:var(--ink2); line-height:34px }
@@ -28,8 +30,8 @@
 .fs-stage .m-subj { font-size:32px; font-weight:700; line-height:44px }
 .fs-stage .m-body { align-items:flex-start }
 .fs-stage .m-line { position:relative; isolation:isolate; font-size:30px; line-height:46px }
-.fs-stage .hl { position:absolute; left:-8px; right:-8px; top:5px; bottom:5px; background:color-mix(in srgb, var(--accent) 30%, var(--ground)); box-shadow:inset 0 -3px 0 var(--accent); border-radius:3px; transform-origin:0 50%; transform:scaleX(0); z-index:-1 }
-.fs-stage .pill { position:absolute; left:0; top:0; height:50px; padding:0 18px; display:flex; align-items:center; font-size:28px; font-weight:500; line-height:1.2; background:var(--accent); color:var(--second); border-radius:25px; box-shadow:0 16px 26px -14px rgba(23,44,58,.5) }
+.fs-stage .hl { position:absolute; left:-8px; right:-8px; top:5px; bottom:5px; background:color-mix(in srgb, var(--accent) 30%, var(--ground)); box-shadow:inset 0 -3px 0 var(--accent); border-radius:2px; transform-origin:0 50%; transform:scaleX(0); z-index:-1 }
+.fs-stage .pill { position:absolute; left:0; top:0; height:50px; padding:0 18px; display:flex; align-items:center; font-size:28px; font-weight:500; line-height:1.2; background:var(--accent); color:var(--second); border-radius:4px; box-shadow:0 8px 18px -8px rgba(23,44,58,.3) }
 .fs-stage .rec { background:var(--second); border-color:var(--second); color:var(--ground) }
 .fs-stage .r-title { font-size:30px; font-weight:700; line-height:40px }
 .fs-stage .r-rule { position:absolute; left:32px; right:32px; top:88px; height:1.5px; background:color-mix(in srgb, var(--ground) 18%, var(--second)) }
@@ -41,12 +43,12 @@
 .fs-stage .rec .chip.hot { background:var(--accent); border-color:var(--accent); color:var(--second) }
 .fs-stage .rel { display:flex; flex-direction:column; gap:4px; padding:26px 26px 22px; overflow:hidden; border:none }
 .fs-stage .rel::before { content:''; position:absolute; left:0; right:0; top:0; height:6px; background:var(--main) }
-.fs-stage .c-lab { margin:0; font-size:28px; font-weight:500; color:var(--main); line-height:1.2 }
+.fs-stage .c-lab { margin:0; font-size:28px; font-weight:500; color:var(--stext); line-height:1.2 }
 .fs-stage .c-title { margin:0; font-size:32px; font-weight:700; line-height:1.25 }
 .fs-stage .c-meta { margin:0; font-size:28px; font-weight:400; color:var(--ink2); line-height:1.45 }
 .fs-stage .c-flag { position:absolute; left:0; top:0; bottom:0; width:8px; background:var(--accent); transform-origin:50% 0; z-index:1 }
 .fs-stage .dot { position:absolute; width:12px; height:12px; border-radius:50% }
-.fs-stage .box { position:absolute; width:30px; height:30px; border-radius:6px; border:2px solid var(--main); box-sizing:border-box }
-.fs-stage .seg4 { position:absolute; height:10px; border-radius:5px; background:var(--glacier) }
+.fs-stage .box { position:absolute; width:30px; height:30px; border-radius:4px; border:2.5px solid var(--a-task); box-sizing:border-box }
+.fs-stage .seg4 { position:absolute; height:10px; border-radius:2px; background:var(--glacier) }
 .fs-stage .flow-rec-ph, .fs-stage .operate-rec-ph, .fs-stage .close-rec-ph { display:none }
 .fs-stage .r-row { border-radius: 4px }
