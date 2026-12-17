@@ -1,6 +1,6 @@
 # Nervoire — Official Brandbook and Design System
 Version 1.0 | Stage 06 consolidated review | 2026-12-17
-Stages 01–05 approved. Refined architectural geometry approved 2026-12-17; remaining final consolidation awaits review; website and public social channels are unchanged. Social activation is deferred until explicitly authorized.
+Stages 01–05 and Stage 06 creative direction approved. Final consolidated documentation is available for owner sign-off; technical verification gaps are tracked in Stage 06D; website and public social channels are unchanged. Social activation is deferred until explicitly authorized.
 
 ## Authoritative chapters
 1. [Brand foundations](01-BRAND-FOUNDATIONS.md)
@@ -13,8 +13,8 @@ Stages 01–05 approved. Refined architectural geometry approved 2026-12-17; rem
 ## Brand asset inventory
 | Asset | Master path | Use |
 |---|---|---|
-| Full lockup | [nervoire-full.svg](../../src/assets/nervoire-full.svg) | Primary identity; light surfaces; proposed min 300 px |
-| Compact lockup | [nervoire-header.svg](../../src/assets/nervoire-header.svg) | Header and constrained contexts; proposed min 160 px |
+| Full lockup | [nervoire-full.svg](../../src/assets/nervoire-full.svg) | Primary identity; light surfaces; recommended min 300 px |
+| Compact lockup | [nervoire-header.svg](../../src/assets/nervoire-header.svg) | Header and constrained contexts; recommended min 160 px |
 | Small mark | [favicon.svg](../../public/favicon.svg) | Small-format icon |
 | Existing PNG icons | [16px](../../public/favicon-16.png), [32px](../../public/favicon-32.png), [Apple](../../public/apple-touch-icon.png) | Browser and app icons |
 | Existing share artwork | [og-nervoire.png](../../public/og-nervoire.png) | Legacy social preview, verify before authorized activation |
@@ -30,4 +30,6 @@ One source of truth: user-approved chapter decisions; more recent approved decis
 
 ## Stage 06 detail
 - [Business artifact design language](06B-BUSINESS-ARTIFACTS.md): approved palette and direction, 2026-12-17.
-- [Motion and animation](06C-MOTION-REVIEW.md): motion direction approved 2026-12-17; Stage 06D verification pending.
+- [Motion and animation](06C-MOTION-REVIEW.md): motion direction approved 2026-12-17; see Stage 06D verification record.
+
+- [Stage 06D quality assurance and final consolidation](06D-QUALITY-ASSURANCE.md): document checks completed; browser and implementation gates remain open.
