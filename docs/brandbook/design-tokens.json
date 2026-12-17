@@ -227,5 +227,35 @@
       "radiusMin": "{primitive.radius.overlayMin}",
       "radiusMax": "{primitive.radius.overlayMax}"
     }
+  },
+  "artifact": {
+    "scope": "editorial business artifacts only; not brand or semantic status colors",
+    "text": "{primitive.color.ink}",
+    "palette": {
+      "spreadsheet": {
+        "identifier": "#39765D",
+        "tint": "#E6EFE9"
+      },
+      "contract": {
+        "identifier": "#A65B50",
+        "tint": "#F2E6E2"
+      },
+      "email": {
+        "identifier": "#527D91",
+        "tint": "#E5EDF2"
+      },
+      "note": {
+        "identifier": "#887243",
+        "tint": "#F1E9D3"
+      },
+      "calendar": {
+        "identifier": "#726A91",
+        "tint": "#ECE9F2"
+      },
+      "task": {
+        "identifier": "#37596A",
+        "tint": "#DCE8EC"
+      }
+    }
   }
 }
