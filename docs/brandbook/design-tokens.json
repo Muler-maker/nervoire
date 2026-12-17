@@ -32,9 +32,10 @@
       "control": 4,
       "panel": 2,
       "productMin": 0,
-      "productMax": 2,
+      "productMax": 0,
       "overlayMin": 4,
-      "overlayMax": 6
+      "overlayMax": 6,
+      "panelMin": 0
     },
     "typography": {
       "display": {
