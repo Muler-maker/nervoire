@@ -30,4 +30,4 @@ One source of truth: user-approved chapter decisions; more recent approved decis
 
 ## Stage 06 detail
 - [Business artifact design language](06B-BUSINESS-ARTIFACTS.md): approved palette and direction, 2026-12-17.
-- [Motion and animation](06C-MOTION-REVIEW.md): proposal awaiting review.
+- [Motion and animation](06C-MOTION-REVIEW.md): motion direction approved 2026-12-17; Stage 06D verification pending.
