@@ -33,7 +33,7 @@ export function WhatsPossible() {
           <Chapter n="01" label="Operational efficiency" />
           <div className="tf-copy">
             <h3 id="tf1-title" className="tf-title">Growth shouldn’t make your business harder to run.</h3>
-            <p className="tf-lede">Reduce manual work and give your teams more capacity.</p>
+            <p className="tf-lede">Automate routine work and give your teams more capacity.</p>
           </div>
           <div className="tf-demo">
             <Transformation />
