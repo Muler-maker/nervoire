@@ -3,3 +3,10 @@ dist/
 .DS_Store
 *.log
 .env*
+
+# Brand font binaries (Fontshare) are never committed — see docs/FONTS.md
+public/fonts/*.woff2
+public/fonts/*.woff
+public/fonts/*.ttf
+public/fonts/*.otf
+public/fonts/*.zip

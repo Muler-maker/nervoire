@@ -1,8 +1,5 @@
 /* Brand tokens */
-@font-face { font-family: 'Clash Display'; src: url('/fonts/ClashDisplay-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+/* Brand faces are loaded by the build (vite.config.ts, VITE_FONT_SOURCE), never from files in Git. See docs/FONTS.md. */
 
 :root {
   /* ——— Brandbook v1.0 tokens (docs/brandbook/design-tokens.json): primitive → semantic → component ——— */
