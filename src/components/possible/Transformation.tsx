@@ -184,6 +184,14 @@ export function Transformation() {
     workflow
       ? { duration: DURATION * 0.55, easing: EASE, delay: 60, fill: 'backwards' }   // the surface arrives early and anchors the pieces
       : { duration: DURATION * 0.5, easing: EASE, delay: DURATION * 0.35, fill: 'backwards' }); // and leaves once they have gone
+
+    // Never leave the visitor on a half-finished state: if the browser stalls or throttles animations
+    // (a hidden tab, a throttled frame), jump every piece to its end once the switch should be over.
+    const settle = () => root.getAnimations({ subtree: true }).forEach((an) => { try { an.finish(); } catch { an.cancel(); } });
+    const timer = window.setTimeout(settle, DURATION + 400);
+    const onHide = () => { if (document.hidden) settle(); };
+    document.addEventListener('visibilitychange', onHide);
+    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', onHide); };
   }, [workflow, mode]);
 
   return (
