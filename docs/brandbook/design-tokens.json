@@ -27,11 +27,14 @@
       "5xl": 64
     },
     "radius": {
-      "tag": 4,
-      "control": 6,
-      "panel": 8,
-      "productMin": 12,
-      "productMax": 14
+      "structural": 0,
+      "tag": 2,
+      "control": 4,
+      "panel": 2,
+      "productMin": 0,
+      "productMax": 2,
+      "overlayMin": 4,
+      "overlayMax": 6
     },
     "typography": {
       "display": {
@@ -156,16 +159,19 @@
       "secondary": {
         "background": "{semantic.color.background}",
         "foreground": "{semantic.color.text}",
-        "border": "{semantic.color.essentialBoundary}"
+        "border": "{semantic.color.essentialBoundary}",
+        "radius": "{primitive.radius.control}"
       },
       "emphasis": {
         "background": "{semantic.color.accent}",
         "foreground": "{semantic.color.onAccent}",
-        "border": "{semantic.color.text}"
+        "border": "{semantic.color.text}",
+        "radius": "{primitive.radius.control}"
       },
       "destructive": {
         "background": "{semantic.color.risk}",
-        "foreground": "{primitive.color.white}"
+        "foreground": "{primitive.color.white}",
+        "radius": "{primitive.radius.control}"
       },
       "focus": {
         "outlinePx": 2,
@@ -177,17 +183,20 @@
       "success": {
         "foreground": "{semantic.color.success}",
         "background": "{semantic.color.successSurface}",
-        "iconAndText": true
+        "iconAndText": true,
+        "radius": "{primitive.radius.tag}"
       },
       "risk": {
         "foreground": "{semantic.color.risk}",
         "background": "{semantic.color.riskSurface}",
-        "iconAndText": true
+        "iconAndText": true,
+        "radius": "{primitive.radius.tag}"
       },
       "neutral": {
         "foreground": "{semantic.color.text}",
         "background": "{semantic.color.structure}",
-        "iconAndText": true
+        "iconAndText": true,
+        "radius": "{primitive.radius.tag}"
       }
     },
     "panel": {
@@ -206,6 +215,16 @@
       "numberAlignment": "right",
       "preserveUnits": true,
       "headerScope": true
+    },
+    "shell": {
+      "radius": "{primitive.radius.structural}"
+    },
+    "navigation": {
+      "radius": "{primitive.radius.structural}"
+    },
+    "overlay": {
+      "radiusMin": "{primitive.radius.overlayMin}",
+      "radiusMax": "{primitive.radius.overlayMax}"
     }
   }
 }
