@@ -1,6 +1,6 @@
 {
-  "version": "1.0-final-review",
-  "status": "Approved creative direction; consolidated reference awaiting final owner sign-off. Not deployed; browser verification pending.",
+  "version": "1.0",
+  "status": "Owner-approved official reference, 2026-12-17. Not deployed; browser and implementation verification pending.",
   "primitive": {
     "color": {
       "ink": "#172C3A",
