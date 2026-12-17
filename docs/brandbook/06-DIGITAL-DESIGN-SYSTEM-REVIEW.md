@@ -1,6 +1,6 @@
 # Nervoire Digital Design System
-Version 1.0 — Proposed detail for final review
-Companion to the approved brand foundations and visual identity (Stages 01–05). Existing website, logo and public social channels are not modified. This document extends the Stage 06 component specifications; new numerical values, component choices and motion recipes require final approval before implementation.
+Version 1.0 — Consolidated reference for final owner approval
+Companion to the approved brand foundations and visual identity (Stages 01–05). Existing website, logo and public social channels are not modified. This document extends the Stage 06 component specifications; reference values and choices reflect the reviewed direction; validate application-specific details before separately authorized implementation.
 
 ## 1. Design languages
 **Modern Architectural Editorial:** marketing, website storytelling, capability presentations. Expressive typography, generous space, restrained motion and tangible business evidence.
@@ -64,7 +64,7 @@ Icons: a consistent outline family (e.g. Lucide), 16 px compact, 20 px standard,
 
 ## 4. Motion system
 Motion personality: calm, precise, directional, meaningful. It must explain a relationship, communicate a state or provide feedback. Never move content merely to look futuristic. Respect reduced motion and keyboard interactions.
-| Recipe | Proposed duration | Proposed easing | Purpose |
+| Recipe | Reference duration | Reference easing | Purpose |
 |---|---:|---|---|
 | Hover/focus color | 120 ms | ease-out | feedback without movement |
 | Press/release | 100–150 ms | ease-out | tactile response; no bounce |
@@ -85,8 +85,11 @@ Default product transitions 150 ms; limit animation to opacity/transform where p
 - Production verification: exact fonts/weights; 360/390/430 mobile, tablet/desktop; deterministic records; old green migration only if separately authorized. Do not imply compliance until tested.
 
 ## 6. Governance and approval
-Keep approved brandbook authoritative; this is a detailed companion proposal, not a code deployment. Examples use only illustrative synthetic data and cannot change actual orders. Technical default decisions newly proposed here: explicit typography breakpoints, button sizing, interaction recipes, icon size family, spacing/dimensions and motion recipes. Validate with actual browser and user tasks before implementation. If approved, integrate specific token changes into a versioned reference without rewriting the approved website or public social presence.
+Keep approved brandbook authoritative; this is a consolidated detailed companion, not a code deployment. Examples use only illustrative synthetic data and cannot change actual orders. Technical default decisions newly proposed here: explicit typography breakpoints, button sizing, interaction recipes, icon size family, spacing/dimensions and motion recipes. Validate with actual browser and user tasks before implementation. Tokens now include approved geometry, artifact palette and reference motion ranges; see Stage 06D for remaining verification. Do not rewrite the approved website or public social presence.
 
 
 ## Artifact and motion extensions
 The [approved business artifact design language](06B-BUSINESS-ARTIFACTS.md) adds a scoped third palette for source recognition, not brand or status. [Stage 06C motion review](06C-MOTION-REVIEW.md) develops the motion chapter and is approved in direction; Stage 06D verification pending. The approved website remains unchanged.
+
+
+[Stage 06D QA record](06D-QUALITY-ASSURANCE.md) documents the final consolidation and unresolved verification gates.
