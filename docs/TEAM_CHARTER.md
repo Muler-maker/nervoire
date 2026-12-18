@@ -1,5 +1,5 @@
 # Nervoire — Team Charter
-**Version 1.3 | 18 December 2026 | Internal working reference**
+**Version 1.4 | 18 December 2026 | Internal working reference**
 
 ## Purpose
 
@@ -55,13 +55,20 @@ AI and automation are important implementation capabilities, not the entire valu
 
 ## Customer-first review lens
 
-The customer-first belief, purpose, vision, mission and seven core values in [Brand Foundations v1.1](brandbook/01-BRAND-FOUNDATIONS.md) guide all major decisions. In addition to the three permanent strategic questions, ask:
+The customer-first belief, purpose, vision, mission and eight core values in [Brand Foundations v1.2](brandbook/01-BRAND-FOUNDATIONS.md) guide all major decisions. In addition to the three permanent strategic questions, ask:
 
 - Does this serve the interests of Nervoire’s client and, where relevant, create greater value for its customers?
 - Who benefits, what burden is removed, and what new effort or risk is introduced for customers, employees or other stakeholders?
 - What time savings, efficiency improvements, error reductions or other meaningful outcomes are we seeking, and how will they be measured against a baseline?
 
 Avoid shifting internal friction onto customers, compromising essential controls or overstating benefits. Internal improvements need not be customer-facing; preserve legitimate operational, quality, compliance and employee outcomes. Market differentiation and demand remain hypotheses until validated.
+
+## Demonstrated value review lens
+
+- Where practical, show the capability or business outcome through relevant evidence, meaningful demonstrations or a working prototype rather than asserting it.
+- Ask whether a prospective client can evaluate our business understanding, product thinking and technical delivery from what is shown.
+- Distinguish concepts, synthetic data, prototypes, tested functionality and verified client outcomes; never imply unverified results or implementation readiness.
+- Apply this lens to website concepts, proposals and sales engagements without promising unlimited free bespoke work or authorizing unapproved website implementation.
 
 ## How the team works
 
@@ -78,7 +85,7 @@ Minor refinements can be reviewed by the relevant roles alone. Major decisions u
 
 ## Non-negotiable standards
 
-- Use the current [Brandbook](brandbook/README.md) (foundations v1.1; design system v1.0) as the approved brand reference. Later owner-approved decisions supersede conflicting legacy material.
+- Use the current [Brandbook](brandbook/README.md) (foundations v1.2; design system v1.0) as the approved brand reference. Later owner-approved decisions supersede conflicting legacy material.
 - Preserve the approved core identity, positioning and narrative unless Dan authorizes changes.
 - Prioritize customer needs, business value, simplicity, accessibility and practical functionality over technological spectacle.
 - Create a premium, professional and sophisticated experience: Modern Architectural Editorial for marketing; Functional Architectural for digital products.
@@ -100,4 +107,4 @@ For material recommendations, provide:
 
 The team advises; Dan decides; Claude implements authorized website work.
 
-**Document continuity:** This charter supersedes the team-role section of the December 16 project continuity pack. It adds the Design System Architect and Premium Brand & Design Advisor as permanent perspectives while retaining the original team and working principles. Version 1.2 integrates the owner-approved customer-first review lens and digital product design and development positioning, in alignment with Brand Foundations v1.1. Version 1.3 adds the Strategic Business Consultant as a permanent independent review perspective; it leaves the approved strategic compass unchanged. It does not authorize changes to the live website.
+**Document continuity:** This charter supersedes the team-role section of the December 16 project continuity pack. It adds the Design System Architect and Premium Brand & Design Advisor as permanent perspectives while retaining the original team and working principles. Version 1.2 integrates the owner-approved customer-first review lens and digital product design and development positioning, in alignment with Brand Foundations v1.1. Version 1.3 adds the Strategic Business Consultant as a permanent independent review perspective; it leaves the approved strategic compass unchanged. Version 1.4 integrates the Demonstrated value core value and Show, don't tell review lens from Brand Foundations v1.2. It does not authorize changes to the live website.
