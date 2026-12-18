@@ -1,5 +1,5 @@
 # Nervoire — Brandbook / 01 Brand foundations
-Status: APPROVED by Dan Amit; strategic foundations revised 2026-12-18 (Brandbook v1.1). Scope: strategic foundations only. This chapter governs subsequent stages; no website or asset changes are authorized by this document.
+Status: APPROVED by Dan Amit; strategic foundations revised 2026-12-18 (Brandbook v1.2). Scope: strategic foundations only. This chapter governs subsequent stages; no website or asset changes are authorized by this document.
 
 ## Strategic compass
 - Value proposition: From business challenges to working digital solutions. Measurable business outcomes: time saved, improved operational efficiency and reduced error rates; where relevant, easier and more reliable customer experiences.
@@ -38,6 +38,11 @@ Intelligent (thoughtful, not pretentious); precise (meticulous, not rigid); conf
 5. **Craftsmanship.** Build thoughtful, coherent, intuitive and dependable digital products.
 6. **Integrity.** Protect trust, communicate honestly and make responsible decisions.
 7. **Accountability.** Take responsibility for delivery, reliability and measurable business outcomes.
+8. **Demonstrated value.** Make our understanding, capabilities and potential solutions tangible through relevant demonstrations, working prototypes and verified results. Let customers evaluate what we can do rather than relying on claims alone.
+
+## Demonstrated value — application principle
+
+**Show, don't tell.** Wherever practical, substantiate important claims about Nervoire's capabilities through a meaningful experience or reliable evidence. Demonstrate understanding of business workflows through coherent operational logic; demonstrate product thinking through relevant solution concepts; demonstrate design and implementation through functional prototypes and tested products. The website itself should exemplify the capabilities it presents, and sales engagements should make proposed solutions tangible before customers commit to full implementation where scope and feasibility permit. Distinguish conceptual illustrations, synthetic demonstrations, working prototypes, production-ready solutions and verified customer outcomes. Do not imply that an illustrative or AI-generated concept has been implemented, validated or delivered to a customer. Protect confidentiality and use independently developed demonstrations and synthetic data. This principle does not authorize new website functionality or guarantee free bespoke prototypes.
 
 ## Customer-first application
 Nervoire puts its clients’ interests first and helps clients better serve their own customers. Consider employees and other affected users as well: do not transfer unnecessary effort or risk onto them or onto customers to improve an internal metric. Operational improvement supports customer value; internal efficiency, reliability, compliance and employee capacity can also be worthwhile outcomes independently. Preserve necessary controls, human judgment, quality, safety, feasibility and sustainable business value. During discovery, establish meaningful baselines and agreed measures of time, efficiency, error rates and, where relevant, customer outcomes. Never promise unverified results. Recommend existing tools when they are a better fit than custom development. Technology adapts to the business and its people.
@@ -55,3 +60,5 @@ B2B benchmarks: Zühlke (industry and engineering), TTP (commercially grounded p
 2026-12-17 — Dan approved Stage 01 as proposed in conversation. New approved decisions: internal essence, promise, five traits, six values, refined desired perceptions and direct-continuity positioning. Existing name, slogan, palette and overall position retained. Stage 02 may now be developed for separate approval. No implementation change authorized until relevant review.
 
 2026-12-18 — Owner approved the customer-centered foundations revision following multidisciplinary review: explicit foundational belief, revised purpose, vision and mission, seven values (six retained plus Customer value first), measurable outcomes and digital product design and development positioning. The three permanent strategic questions, essence, brand promise, slogan, visual identity and approved website copy remain intact. This revision incorporates and supersedes the prospective foundation wording in the 17 December customer-first amendment. No new website or visual implementation authorized.
+
+2026-12-18 — Following the differentiation workshop, Dan identified demonstrating capabilities rather than merely claiming them as a core value and requested that it be documented. Version 1.2 records this as **Demonstrated value**, with the application principle **Show, don't tell.** The seven existing values, strategic compass, approved visual identity and website copy remain unchanged. New interactive website concepts and commercial commitments require separate approval.
