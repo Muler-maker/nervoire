@@ -13,7 +13,7 @@ The hero and four existing transformations are approved design foundations. Pres
 | Task | Reference |
 |---|---|
 | Brand, visual style or new components | `docs/brandbook/README.md`, relevant chapter and `src/styles/tokens.css` |
-| Customer-centered content or methodology | `docs/brandbook/Nervoire_Customer_First_Brand_Amendment_v1.0.md` |
+| Customer-centered content or methodology | `docs/brandbook/01-BRAND-FOUNDATIONS.md`, `docs/TEAM_CHARTER.md` |
 | Fictional scenarios, orders, contracts or calculations | Relevant records in `docs/business-universe/` (MASTER_DATA.json, BUSINESS_RULES.md, STORY_TIMELINE.md, DEMO_GUIDELINES.md, BUSINESS_PROFILE.md) |
 | Font changes or deployment font configuration | `docs/FONTS.md` |
 | Final visual refinement and acceptance | `docs/implementation/NERVOIRE_FINAL_VISUAL_REFINEMENT_PLAN.md` |
