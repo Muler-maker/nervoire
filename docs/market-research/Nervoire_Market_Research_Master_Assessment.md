@@ -1,16 +1,28 @@
 # Nervoire — Market Research & Strategic Assessment
 
-**Checkpoint v1.0 | 18 December 2026 | Israel-first desk research**
+**Checkpoint v2.0 (editorial revision; evidence unchanged) | 18 December 2026 | Israel-first desk research**
 
 **Decision status:** Secondary research and account mapping complete; discovery protocol prepared; interviews and outreach deferred by Dan. No confirmed demand, client commitment or approved pricing. This assessment consolidates earlier working documents and does not amend the brandbook or website.
 
-## Executive summary
+## Executive decision: where to start and what to prove
 
-Nervoire should test a focused entry into established B2B businesses whose complex customer-facing work crosses existing operational systems, teams and communications channels. Specialized equipment distribution with technical service, and calibration/testing businesses, are leading hypotheses. Industrial manufacturing, freight and commercial-stage life sciences are viable adjacent segments, subject to narrower scope and feasibility.
+**Start with one customer-facing workflow, demonstrate measurable improvement, and expand only when justified by evidence.** Customers are a business's most valuable asset. Technology should help businesses create more value for them.
 
-The strongest accessible starting offer is improving a single workflow and connecting it to reliable existing data. A customer portal is the flagship demonstration of a better customer experience, not a mandatory first sale. Build a new operational foundation only if justified by diagnosis. AI is an implementation enabler; analytics and advisory are part of the delivery process or bounded standalone offerings. Competitors already provide comparable capabilities, so differentiation must be demonstrated in actual business outcomes, product thinking and delivery credibility.
+| Question | Research recommendation |
+|---|---|
+| Where to start? | Industrial equipment distribution, medical/scientific distribution, and calibration/testing/technical services are equally high-priority fit hypotheses in Israel. Manufacturing, logistics and commercial life sciences are adjacent opportunities. |
+| What to sell first? | A bounded workflow automation or integration engagement, improving a single recurring request or handoff. Use reliable existing systems wherever possible. |
+| What to demonstrate? | A connected customer portal as the flagship proof of capability: customer requests, authorized status and approved documents. Do not assume it must be the first sale or an unmet need. |
+| How to differentiate? | Combine business understanding, product thinking, solution architecture and hands-on implementation. Demonstrate the customer experience, time savings, efficiency and error reduction; do not claim unique capabilities. |
+| When to expand? | Only after diagnosing the need and demonstrating measurable value. Build operational foundations only if necessary; choose AI/BI when useful, not by default. |
 
-The research identified broad evidence of digitization and specific commissioning requests, but no measured market share, qualified addressable spend, account-level willingness to pay or conversion forecast. It is enough to inform product demonstrations and commercial hypotheses, not to certify product-market fit.
+**Observed:** Public commissioning briefs provide more direct signals for automation and integration than niche portal requests in this purposive search. Existing portals and competitors show category use and supply, not unmet demand.
+
+**Hypothesized:** Segment fit, customer qualification, engagement structure, proposed prices and differentiation.
+
+**Unknown:** Account-specific pains, willingness to pay, budgets, buyer access, qualified addressable spend, conversion and actual return on investment.
+
+The research supports focused demonstrations and commercial tests, not a declaration of product-market fit. Interviews remain deferred; no outreach has been initiated.
 
 ## Strategic compass
 
@@ -113,6 +125,10 @@ Later evidence sequence: desk hypothesis → actual recurring problem → quanti
 
 Status: Phases 1–4 complete as desk research; 5.1 mapping, 5.2 qualification, 5.3 preparation complete; interview execution deferred; Phase 5.4 validation synthesis and go-to-market strategy pending. All decisions above, apart from the explicit deferral, are research recommendations subject to approval.
 
+## Editorial revision note
+
+Version 2.0 reorganizes the executive messaging, distinguishes the first engagement from the flagship demonstration, and makes evidence/assumptions and commercial sensitivities easier to read. The underlying phase files, company database, qualifications, pricing hypotheses and deferral decision are unchanged. No new market research or approvals are implied.
+
 ## Supporting research / archive index
 
 | Document | Scope |
@@ -124,7 +140,7 @@ Status: Phases 1–4 complete as desk research; 5.1 mapping, 5.2 qualification, 
 | [Phase 5.1](Nervoire_Market_Research_Phase_5_1.xlsx) | 60-company database and links |
 | [Phase 5.2](Nervoire_Market_Research_Phase_5_2.md) | Candidate qualification and shortlist |
 | [Phase 5.3](Nervoire_Market_Research_Phase_5_3.md) | Interview/recruitment preparation, execution deferred |
-| [English executive assessment](Nervoire_Market_Research_Executive_Assessment_EN.pdf) | Branded five-page executive report |
-| [Hebrew executive assessment](Nervoire_Market_Research_Executive_Assessment_HE.pdf) | Hebrew-language executive report |
+| [English executive assessment](Nervoire_Market_Research_Executive_Assessment_EN.pdf) | Branded six-page executive report, v2.0 |
+| [Hebrew executive assessment](Nervoire_Market_Research_Executive_Assessment_HE.pdf) | Hebrew-language executive report, v2.0 |
 
 Limitations: Sourced public evidence as collected on 18 December 2026, with distinct historical reporting periods; some vendor and directory data may be stale or self-reported. No independent ROI audits, paid customer interviews, awarded prices, market-share data, confirmed buyer access or qualified demand. No new external market research conducted for this consolidation. No employer data, credentials, private contacts, outreach or website implementation changes are included.
