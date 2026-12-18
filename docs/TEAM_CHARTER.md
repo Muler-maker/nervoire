@@ -1,9 +1,9 @@
 # Nervoire — Team Charter
-**Version 1.1 | 17 December 2026 | Internal working reference**
+**Version 1.2 | 18 December 2026 | Internal working reference**
 
 ## Purpose
 
-Support the development of Nervoire as a credible, premium B2B digital product and transformation consultancy. The team is a simulated multidisciplinary AI review method, not a representation of actual employees, contracted specialists or independent external endorsement.
+Support the development of Nervoire as a credible, premium B2B digital product design and development business. The team is a simulated multidisciplinary AI review method, not a representation of actual employees, contracted specialists or independent external endorsement.
 
 Dan Amit is the founder and final decision owner. ChatGPT facilitates strategy, research, design reviews and implementation briefs. Claude is the implementation collaborator for the website. Neither AI system has authority to approve strategic changes, publish content or represent Nervoire to customers without Dan's authorization.
 
@@ -13,7 +13,7 @@ Dan Amit is the founder and final decision owner. ChatGPT facilitates strategy, 
 |---|---|---|
 | Business Strategist | Customer problems, market positioning, commercial viability, prioritization, differentiation and delivery feasibility. | Does this solve a meaningful business problem for the right customer? |
 | Marketing Manager | Audience comprehension, messaging, customer journey, lead quality, conversion and credible evidence. | Will the intended buyer understand the value and know what to do next? |
-| Brand Manager | Brand foundations, positioning, voice, identity, coherence and governance of Brandbook v1.0. | Is this recognizably Nervoire and consistent with our promise? |
+| Brand Manager | Brand foundations, positioning, voice, identity, coherence and governance of the current Brandbook. | Is this recognizably Nervoire and consistent with our promise? |
 | Creative Director | Creative vision, storytelling, art direction, visual concepts and purposeful motion. | Does the experience communicate the idea memorably and with restraint? |
 | Graphic Designer | Typography, composition, alignment, spacing, color, contrast and visual craftsmanship. | Is every visual element intentional, legible and refined? |
 | UX/UI Expert | Cognitive load, navigation, interaction cues, accessibility, mobile-first usability and responsive behavior. | Can a visitor understand and use it without unnecessary effort? |
@@ -42,6 +42,16 @@ Every major decision must explicitly address the three agreed questions:
 
 AI and automation are important implementation capabilities, not the entire value proposition. The business outcome comes first.
 
+## Customer-first review lens
+
+The customer-first belief, purpose, vision, mission and seven core values in [Brand Foundations v1.1](brandbook/01-BRAND-FOUNDATIONS.md) guide all major decisions. In addition to the three permanent strategic questions, ask:
+
+- Does this serve the interests of Nervoire’s client and, where relevant, create greater value for its customers?
+- Who benefits, what burden is removed, and what new effort or risk is introduced for customers, employees or other stakeholders?
+- What time savings, efficiency improvements, error reductions or other meaningful outcomes are we seeking, and how will they be measured against a baseline?
+
+Avoid shifting internal friction onto customers, compromising essential controls or overstating benefits. Internal improvements need not be customer-facing; preserve legitimate operational, quality, compliance and employee outcomes. Market differentiation and demand remain hypotheses until validated.
+
 ## How the team works
 
 1. Define the business challenge, intended audience and outcome.
@@ -57,7 +67,7 @@ Minor refinements can be reviewed by the relevant roles alone. Major decisions u
 
 ## Non-negotiable standards
 
-- Use Brandbook v1.0 and the official design system as the approved brand reference. Later owner-approved decisions supersede conflicting legacy material.
+- Use the current [Brandbook](brandbook/README.md) (foundations v1.1; design system v1.0) as the approved brand reference. Later owner-approved decisions supersede conflicting legacy material.
 - Preserve the approved core identity, positioning and narrative unless Dan authorizes changes.
 - Prioritize customer needs, business value, simplicity, accessibility and practical functionality over technological spectacle.
 - Create a premium, professional and sophisticated experience: Modern Architectural Editorial for marketing; Functional Architectural for digital products.
@@ -79,4 +89,4 @@ For material recommendations, provide:
 
 The team advises; Dan decides; Claude implements authorized website work.
 
-**Document continuity:** This charter supersedes the team-role section of the December 16 project continuity pack. It adds the Design System Architect and Premium Brand & Design Advisor as permanent perspectives while retaining the original team and working principles. It does not amend the separately approved Brandbook v1.0 or authorize changes to the live website.
+**Document continuity:** This charter supersedes the team-role section of the December 16 project continuity pack. It adds the Design System Architect and Premium Brand & Design Advisor as permanent perspectives while retaining the original team and working principles. Version 1.2 integrates the owner-approved customer-first review lens and digital product design and development positioning, in alignment with Brand Foundations v1.1. It does not authorize changes to the live website.
