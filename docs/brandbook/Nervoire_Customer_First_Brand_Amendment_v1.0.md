@@ -1,5 +1,7 @@
 # Nervoire — Customer-first brand amendment
-17 December 2026 | Strategic decision record | Owner: Dan Amit
+17 December 2026 | Historical strategic decision record | Owner: Dan Amit
+
+**Status update (2026-12-18):** The customer-first principle is incorporated into the approved [Brand Foundations v1.1](01-BRAND-FOUNDATIONS.md). The purpose, vision, mission, values and positioning in that chapter supersede earlier proposed wording below; the original amendment is preserved as a decision record. The current team review lens appears in [Team Charter v1.2](../TEAM_CHARTER.md).
 
 ## Core brand belief
 
