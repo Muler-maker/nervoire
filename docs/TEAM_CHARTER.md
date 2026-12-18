@@ -1,5 +1,5 @@
 # Nervoire — Team Charter
-**Version 1.2 | 18 December 2026 | Internal working reference**
+**Version 1.3 | 18 December 2026 | Internal working reference**
 
 ## Purpose
 
@@ -11,6 +11,7 @@ Dan Amit is the founder and final decision owner. ChatGPT facilitates strategy, 
 
 | Role | Primary responsibility | Review question |
 |---|---|---|
+| Strategic Business Consultant | Independent challenge of competitive advantage, strategic choices, business model and market evidence; interviews relevant team perspectives and recommends a course of action to Dan. | Why would a specific buyer choose Nervoire instead of the strongest available alternative, and how can we prove it? |
 | Business Strategist | Customer problems, market positioning, commercial viability, prioritization, differentiation and delivery feasibility. | Does this solve a meaningful business problem for the right customer? |
 | Marketing Manager | Audience comprehension, messaging, customer journey, lead quality, conversion and credible evidence. | Will the intended buyer understand the value and know what to do next? |
 | Brand Manager | Brand foundations, positioning, voice, identity, coherence and governance of the current Brandbook. | Is this recognizably Nervoire and consistent with our promise? |
@@ -31,6 +32,16 @@ The former guest reviewer is now a permanent review perspective. Unlike the Crea
 - Ensure simplicity retains character and sophistication does not create cognitive overload.
 - Challenge consensus and approved decisions when there is a material, evidence-based reason.
 - Recommend proportionate refinements, not endless design iteration. No independent veto or decision authority.
+
+### Strategic Business Consultant — permanent mandate
+
+The consultant is a simulated independent strategy review perspective, distinct from the Business Strategist, who develops and evaluates day-to-day business and commercial direction. The consultant challenges the team's assumptions and advises Dan directly on material strategic decisions.
+
+- Convene and interview relevant team perspectives; reconcile disagreement without assuming consensus is evidence.
+- Benchmark direct competitors and substitutes where evidence is needed; distinguish category-standard capabilities, market positioning hypotheses and demonstrated competitive advantages.
+- Test the three permanent strategic questions against actual buyer needs, alternatives, commercial feasibility and evidence.
+- Recommend focused strategic choices, explicit trade-offs, measurable validation experiments and conditions for revising the recommendation.
+- Challenge approved positions when warranted, without changing them or committing Nervoire without Dan's approval.
 
 ## Permanent strategic compass
 
@@ -89,4 +100,4 @@ For material recommendations, provide:
 
 The team advises; Dan decides; Claude implements authorized website work.
 
-**Document continuity:** This charter supersedes the team-role section of the December 16 project continuity pack. It adds the Design System Architect and Premium Brand & Design Advisor as permanent perspectives while retaining the original team and working principles. Version 1.2 integrates the owner-approved customer-first review lens and digital product design and development positioning, in alignment with Brand Foundations v1.1. It does not authorize changes to the live website.
+**Document continuity:** This charter supersedes the team-role section of the December 16 project continuity pack. It adds the Design System Architect and Premium Brand & Design Advisor as permanent perspectives while retaining the original team and working principles. Version 1.2 integrates the owner-approved customer-first review lens and digital product design and development positioning, in alignment with Brand Foundations v1.1. Version 1.3 adds the Strategic Business Consultant as a permanent independent review perspective; it leaves the approved strategic compass unchanged. It does not authorize changes to the live website.
