@@ -1,9 +1,9 @@
 # Nervoire — Official Brandbook and Design System
-Version 1.1 (strategic foundations); visual identity and design system v1.0 unchanged | Owner-approved official reference | 2026-12-18
+Version 1.2 (strategic foundations); visual identity and design system v1.0 unchanged | Owner-approved official reference | 2026-12-18
 Stages 01–05 and Stage 06 creative direction approved. Final consolidated documentation approved by Dan Amit on 2026-12-17; technical verification gaps are tracked in Stage 06D; website and public social channels are unchanged. Social activation is deferred until explicitly authorized.
 
 ## Authoritative chapters
-1. [Brand foundations](01-BRAND-FOUNDATIONS.md) — revised customer-first foundations and seven core values, 2026-12-18; supersedes the proposed wording in the [17 December customer-first amendment](Nervoire_Customer_First_Brand_Amendment_v1.0.md).
+1. [Brand foundations](01-BRAND-FOUNDATIONS.md) — revised customer-first foundations and eight core values (including Demonstrated value), 2026-12-18; supersedes the proposed wording in the [17 December customer-first amendment](Nervoire_Customer_First_Brand_Amendment_v1.0.md).
 2. [Core visual identity](02-CORE-VISUAL-IDENTITY.md), including [approved success color decision](02-APPROVED-PALETTE-DECISION.md)
 3. [Communication design](03-COMMUNICATION-DESIGN.md)
 4. [Digital product design](04-DIGITAL-PRODUCT-DESIGN.md)
@@ -38,3 +38,5 @@ One source of truth: user-approved chapter decisions; more recent approved decis
 2026-12-17 — Owner approved Nervoire Brandbook v1.0 and its consolidated design system. Brandbook development is closed. Browser/accessibility, print and usage-rights checks remain implementation acceptance gates. Website brand-compliance audit is the next phase; no website or social changes authorized by this sign-off.
 
 2026-12-18 — Owner approved revision v1.1 of the strategic foundations only. The foundational belief, purpose, vision, mission, customer-first core value, measurable outcome language and digital product design and development positioning are consolidated in Chapter 01. The v1.0 visual identity, design system, existing website copy and previous implementation acceptance gates remain unchanged. The 17 December consolidated PDF is a historical v1.0 snapshot; Chapter 01 is authoritative for current foundations.
+
+2026-12-18 — Strategic foundations v1.2 records the owner-requested eighth core value, **Demonstrated value** (application principle: Show, don't tell). The existing values, visual identity, design system, strategic compass and approved website copy remain unchanged. New website functionality is not authorized by this revision.
